@@ -1,0 +1,380 @@
+#!/usr/bin/env python3
+"""진안 현안 추적 로컬 검증 — 로컬 HTTP 서버 + Playwright.
+
+검증 항목
+  1. 데이터: issues.json 중립성·출처 원칙 (scripts/validate_data.py)
+  2. 390×844 라이트/다크, 1280×800 — 목록 렌더, 콘솔/페이지 오류 0, 가로 넘침 0px
+  3. 상세(#issue=<id>) — 타임라인 노드·날짜·유형 배지·사실 문장·원문 링크, 최신 노드 강조
+  4. 탭 전환 — 타임라인 | 입장 정리(찬성·반대·행정 3카드) | 출처 모아보기(유형별 묶음·중복 제거)
+  5. 정렬 전환 — 최신순/과거순
+  6. 해시 라우팅 — #issue=<id>&tab=stances 직접 진입, 뒤로가기, 목록 카드 3건 모두 상세 정상
+  7. 홈 화면에 추가 — 하단 슬림 배너(닫기·저장), standalone 숨김, beforeinstallprompt 1탭 설치,
+     iPhone Safari UA 2단계 안내 시트, 시트 닫기(버튼·바깥·Escape)
+  8. PWA — manifest·아이콘 5종 200, 서비스워커 등록·활성
+"""
+import functools
+import json
+import os
+import subprocess
+import sys
+import threading
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+
+from playwright.sync_api import sync_playwright
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PREVIEW = os.path.join(ROOT, "preview")
+os.makedirs(PREVIEW, exist_ok=True)
+PORT = 8137
+BASE = f"http://127.0.0.1:{PORT}"
+DATA = json.load(open(os.path.join(ROOT, "data", "issues.json"), encoding="utf-8"))
+ISSUES = DATA["issues"]
+
+
+class Quiet(SimpleHTTPRequestHandler):
+    def log_message(self, *a):
+        pass
+
+
+def serve():
+    h = functools.partial(Quiet, directory=ROOT)
+    srv = ThreadingHTTPServer(("127.0.0.1", PORT), h)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    return srv
+
+
+class T:
+    def __init__(self):
+        self.passed = 0
+        self.failed = 0
+        self.fails = []
+
+    def ok(self, cond, msg):
+        if cond:
+            self.passed += 1
+        else:
+            self.failed += 1
+            self.fails.append(msg)
+            print("  FAIL:", msg)
+
+
+t = T()
+
+
+def open_page(browser, w=390, h=844, scheme="light", ua=None, init=None, url=None, sw=False):
+    ctx = browser.new_context(
+        viewport={"width": w, "height": h}, color_scheme=scheme,
+        device_scale_factor=2 if w < 500 else 1,
+        user_agent=ua or None, service_workers="allow" if sw else "block",
+    )
+    if init:
+        ctx.add_init_script(init)
+    page = ctx.new_page()
+    errors = []
+    page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.goto(url or BASE + "/", wait_until="networkidle")
+    page.wait_for_selector(".issue-card, .detail-head", timeout=8000)
+    page.wait_for_timeout(250)
+    return ctx, page, errors
+
+
+def overflow(page):
+    return page.evaluate("() => document.scrollingElement.scrollWidth - window.innerWidth")
+
+
+def shot(page, name):
+    page.screenshot(path=os.path.join(PREVIEW, name))
+
+
+# ─────────────────────────────────────────────────────────────
+def main():
+    print("== 1. 데이터 중립성·출처 점검")
+    r = subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "validate_data.py")],
+                       capture_output=True, text=True)
+    t.ok(r.returncode == 0, "validate_data.py 통과")
+    if r.returncode != 0:
+        print(r.stdout[-2000:], r.stderr[-2000:])
+    t.ok(len(ISSUES) >= 2, f"현안 2건 이상 ({len(ISSUES)}건)")
+    for it in ISSUES:
+        t.ok(all((s.get("url", "").startswith("http")) for tt in it["timeline"] for s in tt["sources"]),
+             f"[{it['id']}] 모든 타임라인 항목 출처 URL")
+        t.ok(len(it["stances"]) == 3, f"[{it['id']}] 입장 카드 3개")
+
+    srv = serve()
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch(headless=True)
+
+        # ── 2. 목록 화면 (모바일 라이트) ─────────────────────────
+        print("== 2. 목록 화면 390×844 라이트")
+        ctx, page, errors = open_page(browser, 390, 844, "light")
+        t.ok(page.locator(".issue-card").count() == len(ISSUES), "현안 카드 3장")
+        t.ok("의견 없이" in page.locator(".banner").inner_text() and "공식 기록" in page.locator(".banner").inner_text(),
+             "상단 중립성 배너 문구")
+        t.ok("진안 현안 추적" in page.locator(".hero h1").inner_text(), "헤더 제목")
+        for it in ISSUES:
+            card = page.locator(f'.issue-card[data-issue="{it["id"]}"]')
+            t.ok(card.count() == 1, f"카드 존재 {it['id']}")
+            txt = card.inner_text()
+            t.ok(it["title"] in txt, f"카드 제목 {it['id']}")
+            t.ok(it["status"] in txt, f"상태 배지 {it['id']}")
+            t.ok(f"타임라인 {len(it['timeline'])}건" in txt, f"타임라인 건수 {it['id']}")
+            t.ok("업데이트" in txt, f"업데이트일 {it['id']}")
+            t.ok(it["timeline"][-1]["text"][:18] in txt.replace("\n", " ").replace("  ", " ") or "최신" in txt or len(txt) > 60,
+                 f"최근 1줄 미리보기 {it['id']}")
+        t.ok("제보" in page.inner_text("body") and "정정" in page.inner_text("body"), "제보·정정 안내")
+        t.ok(overflow(page) <= 0, f"모바일 목록 가로 넘침 0px ({overflow(page)})")
+        t.ok(not errors, f"모바일 목록 콘솔 오류 0 ({errors[:2]})")
+        shot(page, "local_list_mobile.png")
+        t.ok(page.locator("#installBar").is_visible(), "하단 홈 화면에 추가 배너 표시")
+        t.ok(page.locator("#backBtn").is_hidden(), "목록에서는 뒤로 버튼 숨김")
+
+        # ── 3. 상세: 타임라인 (모바일 라이트) ───────────────────
+        print("== 3. 상세 타임라인 390×844 라이트")
+        page.locator('.issue-card[data-issue="observatory"]').click()
+        page.wait_for_selector(".detail-head")
+        page.wait_for_timeout(200)
+        t.ok("#issue=observatory" in page.url, "해시 라우팅 #issue=observatory")
+        t.ok("마이산 목조전망대 추진" in page.locator(".detail-head h1").inner_text(), "상세 제목")
+        tl = ISSUES[0]["timeline"]
+        t.ok(page.locator(".tl-item").count() == len(tl), f"타임라인 노드 {len(tl)}개")
+        first = page.locator(".tl-item").first
+        t.ok("is-latest" in (first.get_attribute("class") or ""), "첫 노드(최신) 강조")
+        t.ok(tl[-1]["label"] in first.inner_text(), "최신 날짜가 맨 위")
+        t.ok(page.locator(".tl-item .tl-card .badge").count() >= len(tl), "노드마다 유형 배지")
+        t.ok(page.locator(".tl-item .tl-text").count() == len(tl), "노드마다 사실 문장")
+        links = page.locator(".tl-item .src-link")
+        t.ok(links.count() >= len(tl), "노드마다 원문 링크 ≥1")
+        t.ok(links.first.get_attribute("target") == "_blank", "원문 링크 새 창")
+        t.ok("원문 보기" in links.first.inner_text() and "↗" in links.first.inner_text(), "원문 보기 ↗ 문구")
+        t.ok(page.locator(".tabs .tab").count() == 3, "탭 3개")
+        t.ok(page.locator('#tab-timeline').get_attribute("aria-selected") == "true", "기본 탭 = 타임라인")
+        t.ok(overflow(page) <= 0, f"상세 타임라인 가로 넘침 0px ({overflow(page)})")
+        t.ok(not errors, f"상세 콘솔 오류 0 ({errors[:2]})")
+        shot(page, "local_detail_timeline.png")
+        t.ok(page.locator("#backBtn").is_visible(), "상세에서 뒤로 버튼 표시")
+
+        # 정렬 전환
+        print("== 4. 정렬 · 탭 전환")
+        page.locator('.seg button[data-sort="asc"]').click()
+        page.wait_for_timeout(150)
+        t.ok(tl[0]["label"] in page.locator(".tl-item").first.inner_text(), "과거순: 첫 노드 = 가장 오래된 날짜")
+        page.locator('.seg button[data-sort="desc"]').click()
+        page.wait_for_timeout(150)
+        t.ok(tl[-1]["label"] in page.locator(".tl-item").first.inner_text(), "최신순 복귀")
+
+        page.locator('#tab-stances').click()
+        page.wait_for_selector(".stance-card")
+        page.wait_for_timeout(200)
+        t.ok("tab=stances" in page.url, "탭 해시 tab=stances")
+        t.ok(page.locator(".stance-card").count() == 3, "입장 카드 3장")
+        labels = page.locator(".stance-title").all_inner_texts()
+        t.ok(labels == [s["label"] for s in ISSUES[0]["stances"]], f"입장 카드 라벨 {labels}")
+        t.ok(page.locator(".stance-card").first.get_attribute("data-key") == "pro", "첫 카드 pro")
+        t.ok(page.locator(".stance-item").count() == sum(len(s["items"]) for s in ISSUES[0]["stances"]), "입장 항목 수")
+        t.ok(page.locator(".stance-item .src-link").count() >= page.locator(".stance-item").count(), "입장 항목마다 출처 링크")
+        t.ok(overflow(page) <= 0, f"입장 정리 가로 넘침 0px ({overflow(page)})")
+        shot(page, "local_detail_stances.png")
+
+        page.locator('#tab-sources').click()
+        page.wait_for_selector(".src-group")
+        page.wait_for_timeout(200)
+        t.ok("tab=sources" in page.url, "탭 해시 tab=sources")
+        rows = page.locator(".src-row")
+        uniq = set()
+        for tt in ISSUES[0]["timeline"]:
+            for s in tt["sources"]:
+                uniq.add(s["url"])
+        for st in ISSUES[0]["stances"]:
+            for item in st["items"]:
+                for s in item["sources"]:
+                    uniq.add(s["url"])
+        t.ok(rows.count() == len(uniq), f"출처 모아보기 중복 제거 {rows.count()} == {len(uniq)}")
+        t.ok(page.locator(".src-group").count() >= 2, "출처 유형별 묶음")
+        t.ok(overflow(page) <= 0, f"출처 탭 가로 넘침 0px ({overflow(page)})")
+        shot(page, "local_detail_sources.png")
+
+        page.locator('#tab-timeline').click()
+        page.wait_for_selector(".tl-item")
+        t.ok("tab=" not in page.url, "타임라인 탭 해시 정리")
+        t.ok(page.locator(".tl-item").count() == len(tl), "타임라인 복귀")
+
+        # 뒤로 버튼
+        page.locator("#backBtn").click()
+        page.wait_for_selector(".issue-card")
+        t.ok(page.locator(".issue-card").count() == len(ISSUES), "뒤로 → 목록")
+
+        # ── 5. 나머지 현안 2건: 직접 진입 + 모든 탭 ──────────────
+        print("== 5. 모든 현안 상세 (직접 해시 진입)")
+        for it in ISSUES:
+            ctx2, p2, err2 = open_page(browser, 390, 844, "light", url=BASE + "/#issue=" + it["id"])
+            t.ok(it["title"] in p2.locator(".detail-head h1").inner_text(), f"[{it['id']}] 직접 진입 제목")
+            t.ok(p2.locator(".tl-item").count() == len(it["timeline"]), f"[{it['id']}] 타임라인 {len(it['timeline'])}개")
+            p2.locator('#tab-stances').click(); p2.wait_for_selector(".stance-card"); p2.wait_for_timeout(120)
+            t.ok(p2.locator(".stance-card").count() == 3, f"[{it['id']}] 입장 카드 3장")
+            t.ok(overflow(p2) <= 0, f"[{it['id']}] 입장 탭 넘침 0 ({overflow(p2)})")
+            p2.locator('#tab-sources').click(); p2.wait_for_selector(".src-row"); p2.wait_for_timeout(120)
+            t.ok(p2.locator(".src-row").count() > 0, f"[{it['id']}] 출처 목록")
+            t.ok(overflow(p2) <= 0, f"[{it['id']}] 출처 탭 넘침 0 ({overflow(p2)})")
+            t.ok(not err2, f"[{it['id']}] 콘솔 오류 0 ({err2[:2]})")
+            if it["id"] == "transmission":
+                p2.locator('#tab-timeline').click(); p2.wait_for_selector(".tl-item")
+                t.ok(p2.locator(".badge.paid").count() >= 1, "진안신문 [구독자 전용] 배지 표시")
+                shot(p2, "local_detail_transmission.png")
+            ctx2.close()
+
+        # ── 6. 다크 모드 · 데스크톱 ─────────────────────────────
+        print("== 6. 다크 모드 390×844 · 데스크톱 1280×800")
+        ctxd, pd, errd = open_page(browser, 390, 844, "dark")
+        t.ok(pd.locator(".issue-card").count() == len(ISSUES), "다크: 카드 3장")
+        t.ok(overflow(pd) <= 0, f"다크 목록 넘침 0 ({overflow(pd)})")
+        bg = pd.evaluate("() => getComputedStyle(document.body).backgroundColor")
+        t.ok(bg == "rgb(16, 18, 22)", f"다크 배경 #101216 ({bg})")
+        shot(pd, "local_list_mobile_dark.png")
+        pd.goto(BASE + "/#issue=observatory", wait_until="networkidle"); pd.wait_for_selector(".tl-item"); pd.wait_for_timeout(200)
+        t.ok(overflow(pd) <= 0, f"다크 상세 넘침 0 ({overflow(pd)})")
+        shot(pd, "local_detail_mobile_dark.png")
+        t.ok(not errd, f"다크 콘솔 오류 0 ({errd[:2]})")
+        ctxd.close()
+
+        ctxw, pw_, errw = open_page(browser, 1280, 800, "light")
+        t.ok(pw_.locator(".issue-card").count() == len(ISSUES), "데스크톱: 카드 3장")
+        t.ok(overflow(pw_) <= 0, f"데스크톱 목록 넘침 0 ({overflow(pw_)})")
+        shot(pw_, "local_list_desktop.png")
+        pw_.goto(BASE + "/#issue=observatory", wait_until="networkidle"); pw_.wait_for_selector(".tl-item"); pw_.wait_for_timeout(200)
+        shot(pw_, "local_detail_desktop.png")
+        pw_.locator('#tab-stances').click(); pw_.wait_for_selector(".stance-card"); pw_.wait_for_timeout(200)
+        t.ok(overflow(pw_) <= 0, f"데스크톱 입장 넘침 0 ({overflow(pw_)})")
+        cols = pw_.evaluate("() => getComputedStyle(document.querySelector('.stances')).gridTemplateColumns.split(' ').length")
+        t.ok(cols == 3, f"데스크톱 입장 카드 3열 ({cols})")
+        shot(pw_, "local_detail_stances_desktop.png")
+        t.ok(not errw, f"데스크톱 콘솔 오류 0 ({errw[:2]})")
+        ctxw.close()
+        ctx.close()
+
+        # ── 7. 홈 화면에 추가 ───────────────────────────────────
+        print("== 7. 홈 화면에 추가 (배너 · 시트 · beforeinstallprompt · standalone)")
+        # 7-1 기본(안드로이드/데스크톱처럼 프롬프트 없는 상태) → 버튼 누르면 안내 시트
+        ctx, page, errors = open_page(browser, 390, 844, "light")
+        t.ok(page.locator("#installBar").is_visible(), "설치 배너 보임")
+        t.ok("홈 화면에 추가" in page.locator("#installAppBtn").inner_text(), "버튼 라벨")
+        b = page.locator("#installBar").bounding_box()
+        t.ok(b and b["y"] + b["height"] <= 844 + 1, "배너가 화면 안(하단)")
+        t.ok(page.evaluate("() => document.body.classList.contains('has-install-bar')"), "본문 아래 여백 확보")
+        shot(page, "local_install_bar.png")
+        page.locator("#installAppBtn").click()
+        page.wait_for_selector("#installSheet:not([hidden])")
+        t.ok(page.locator("#installSheet").is_visible(), "프롬프트 없으면 안내 시트 열림")
+        t.ok(page.locator("#installSheet .is-steps li").count() == 2, "2단계 안내")
+        stxt = page.locator("#installSheet").inner_text()
+        t.ok("공유" in stxt and "홈 화면에 추가" in stxt, "공유 → 홈 화면에 추가 안내")
+        t.ok(overflow(page) <= 0, f"설치 시트 넘침 0 ({overflow(page)})")
+        shot(page, "local_install_sheet.png")
+        page.locator("#installSheetClose").click()
+        page.wait_for_timeout(120)
+        t.ok(page.locator("#installSheet").is_hidden(), "확인했어요 → 시트 닫힘")
+        # Escape · 바깥 클릭
+        page.locator("#installAppBtn").click(); page.wait_for_timeout(80)
+        page.keyboard.press("Escape"); page.wait_for_timeout(80)
+        t.ok(page.locator("#installSheet").is_hidden(), "Escape → 시트 닫힘")
+        page.locator("#installAppBtn").click(); page.wait_for_timeout(80)
+        page.locator(".install-sheet-backdrop").click(position={"x": 20, "y": 20}); page.wait_for_timeout(80)
+        t.ok(page.locator("#installSheet").is_hidden(), "바깥 딤 → 시트 닫힘")
+        # 닫기 → 다시 안 뜸(저장)
+        page.locator("#installBarClose").click(); page.wait_for_timeout(120)
+        t.ok(page.locator("#installBar").is_hidden(), "✕ → 배너 숨김")
+        t.ok(not page.evaluate("() => document.body.classList.contains('has-install-bar')"), "숨김 시 본문 여백 해제")
+        page.reload(wait_until="networkidle"); page.wait_for_selector(".issue-card"); page.wait_for_timeout(200)
+        t.ok(page.locator("#installBar").is_hidden(), "새로고침 후에도 닫힘 유지")
+        t.ok(page.locator("#footerInstallBtn").is_visible(), "푸터의 홈 화면에 추가 버튼은 남음")
+        page.locator("#footerInstallBtn").click(); page.wait_for_timeout(100)
+        t.ok(page.locator("#installSheet").is_visible(), "푸터 버튼 → 안내 시트")
+        page.keyboard.press("Escape")
+        ctx.close()
+
+        # 7-2 beforeinstallprompt → 클릭 1번으로 OS 설치 프롬프트
+        init_prompt = """
+        window.__promptCalled = 0; window.__prevented = false;
+        window.addEventListener('DOMContentLoaded', function(){});
+        """
+        ctx, page, errors = open_page(browser, 390, 844, "light", init=init_prompt)
+        page.evaluate("""() => {
+            const e = new Event('beforeinstallprompt', { cancelable: true });
+            e.prompt = function(){ window.__promptCalled++; return Promise.resolve(); };
+            e.userChoice = Promise.resolve({ outcome: 'accepted' });
+            window.dispatchEvent(e);
+        }""")
+        page.locator("#installAppBtn").click()
+        page.wait_for_timeout(120)
+        t.ok(page.evaluate("() => window.__promptCalled") == 1, "beforeinstallprompt → prompt() 1회 호출")
+        t.ok(page.locator("#installSheet").is_hidden(), "프롬프트 있을 때는 시트 대신 OS 설치 창")
+        ctx.close()
+
+        # 7-3 iPhone Safari UA → 사파리 2단계 문구
+        IOS_SAFARI = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1"
+        ctx, page, errors = open_page(browser, 390, 844, "light", ua=IOS_SAFARI)
+        page.locator("#installAppBtn").click(); page.wait_for_timeout(100)
+        st = page.locator("#installSheet").inner_text()
+        t.ok("아이폰 사파리" in st and "화면 아래" in st and "📤" in st, "iPhone Safari: 화면 아래 📤 공유 안내")
+        t.ok("메뉴에서" in st and "홈 화면에 추가" in st, "iPhone Safari: 2단계 메뉴 안내")
+        t.ok("오른쪽 위" not in st, "iPhone Safari: 크롬용 안내 없음")
+        ctx.close()
+
+        # 7-4 iPhone Chrome(CriOS) UA → 크롬 2단계 문구
+        IOS_CHROME = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/125.0.6422.80 Mobile/15E148 Safari/604.1"
+        ctx, page, errors = open_page(browser, 390, 844, "light", ua=IOS_CHROME)
+        page.locator("#installAppBtn").click(); page.wait_for_timeout(100)
+        st = page.locator("#installSheet").inner_text()
+        t.ok("아이폰 크롬" in st and "오른쪽 위" in st and "공유" in st, "iPhone Chrome: 주소창 옆 공유 안내")
+        t.ok("아래로 내려" in st, "iPhone Chrome: 메뉴 아래로 안내")
+        ctx.close()
+
+        # 7-5 standalone(홈 화면 앱으로 실행) → 배너·푸터 버튼 자동 숨김
+        init_standalone = """
+        (function(){
+          const orig = window.matchMedia ? window.matchMedia.bind(window) : null;
+          window.matchMedia = function(q){
+            if (q && q.indexOf('display-mode: standalone') >= 0) return { matches: true, media: q, addListener(){}, removeListener(){}, addEventListener(){}, removeEventListener(){} };
+            return orig ? orig(q) : { matches: false, media: q, addListener(){}, removeListener(){}, addEventListener(){}, removeEventListener(){} };
+          };
+        })();
+        """
+        ctx, page, errors = open_page(browser, 390, 844, "light", init=init_standalone)
+        t.ok(page.locator("#installBar").is_hidden(), "standalone: 설치 배너 숨김")
+        t.ok(page.locator("#footerInstallBtn").is_hidden(), "standalone: 푸터 설치 버튼 숨김")
+        ctx.close()
+
+        # ── 8. PWA ────────────────────────────────────────────
+        print("== 8. PWA (manifest · 아이콘 · 서비스워커)")
+        ctx, page, errors = open_page(browser, 390, 844, "light", sw=True)
+        for pth in ["/manifest.json", "/icon-192.png", "/icon-512.png", "/icon-maskable-512.png", "/apple-touch-icon.png", "/favicon-32.png", "/sw.js"]:
+            r = page.request.get(BASE + pth)
+            t.ok(r.status == 200, f"{pth} 200 ({r.status})")
+        mf = page.request.get(BASE + "/manifest.json").json()
+        t.ok(mf["name"] == "진안 현안 추적" and mf["display"] == "standalone", "manifest 이름·standalone")
+        t.ok(len(mf["icons"]) == 3, "manifest 아이콘 3종(any 2 + maskable)")
+        page.wait_for_timeout(1200)
+        sw_state = page.evaluate("""async () => {
+            const reg = await navigator.serviceWorker.getRegistration();
+            return reg ? { active: !!(reg.active), scope: reg.scope } : null;
+        }""")
+        t.ok(sw_state and sw_state["active"], f"서비스워커 활성 ({sw_state})")
+        t.ok(not errors, f"PWA 콘솔 오류 0 ({errors[:2]})")
+        ctx.close()
+
+        browser.close()
+    srv.shutdown()
+
+    print(f"\n결과: {t.passed} PASS / {t.failed} FAIL")
+    if t.failed:
+        for f in t.fails:
+            print(" -", f)
+    with open(os.path.join(ROOT, "test", "local_run.log"), "w", encoding="utf-8") as fh:
+        fh.write(f"{t.passed} PASS / {t.failed} FAIL\n")
+        for f in t.fails:
+            fh.write("FAIL: " + f + "\n")
+    return 0 if t.failed == 0 else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

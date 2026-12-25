@@ -1,0 +1,95 @@
+# 진안 현안 추적 — issue.jin-an.kr
+
+진안의 주요 현안을 **의견 없이 공식 기록과 보도 출처만 시간순으로** 정리한 타임라인 웹앱(PWA)입니다.
+비용 0원(무료 GitHub 저장소 · Azure Static Web Apps Free)으로 돌아갑니다.
+
+- 주소: <https://issue.jin-an.kr>
+- 저장소: <https://github.com/haebollag/jinan-issue>
+- 만든 곳: 지역청년문화 사회적협동조합 해볼락
+
+## 중립성 4원칙 (화면에 그대로 적혀 있습니다)
+
+1. **의견·해석·감정어 배제** — 중립적 사실 문장만 적습니다. 가치판단 표현은 데이터 검증기(`scripts/validate_data.py`)가 기계적으로 걸러냅니다.
+2. **모든 타임라인 항목에 팩트 + 출처 링크** — 실제 웹 검색으로 확인한 출처만 등록합니다. 지어낸 날짜·인용·추측은 0건입니다.
+3. **찬성 / 반대 / 행정(군청·군의회) 입장 병기** — 각 현안마다 확인된 공식 입장만 나란히 둡니다. 항목마다 출처 링크가 붙습니다.
+4. **진안신문(`janews.co.kr`) 페이월 준수** — 본문을 옮기지 않고 **제목 + 날짜 + 원문 링크 + `구독자 전용` 배지**만 씁니다. 무료 공개 기사와 공공 1차 기록(군청 공지·나라장터·군의회 회의록)을 뼈대로 삼았습니다.
+
+## 수록 현안 (2026-12-25 기준)
+
+| id | 현안 | 타임라인 | 출처(중복 제거) | 최신 기록 |
+|---|---|---|---|---|
+| `observatory` | 마이산 목조전망대 추진 (진안고원 친환경 목조전망대) | 14건 | 17곳 | 2026-12-23 |
+| `transmission` | 진안 송전탑(초고압 송전선로) 건설 갈등 | 18건 | 26곳 | 2026-12-17 |
+| `hongsamspa` | 진안 홍삼스파 리모델링 논란 | 8건 | 9곳 | 2026-11-18 |
+
+출처 유형 배지: `공공`(군청·나라장터 등) / `의회`(진안군의회 회의록·방송) / `언론` / `구독자 전용`(진안신문).
+
+## 구조
+
+```
+index.html                 단일 페이지 앱 (인라인 CSS/JS, 외부 의존성 0)
+manifest.json · sw.js      PWA (네트워크 우선, data/*.json 은 no-store)
+staticwebapp.config.json   CSP · HSTS · nosniff · X-Frame-Options DENY · 캐시 규칙
+icons (5종)                scripts/make_icons.py 로 Pillow 직접 렌더링
+data/issues.json           현안·타임라인·입장·출처 데이터 (여기만 고치면 화면이 바뀝니다)
+scripts/validate_data.py   데이터 검증 (날짜 형식·출처 링크·입장 카드 3개·금지 표현)
+test/test_verify.py        로컬 HTTP + Playwright 검증
+test/verify_live.py        라이브 주소 검증
+preview/                   검증 스크린샷
+```
+
+## 화면 (A안 화이트 미니멀 패밀리 룩 + issue 차별화)
+
+- 팔레트: 라이트 `#F7F8FA` / 카드 `#FFFFFF` / 테두리 `#E9ECF0` / 본문 `#191F28` / 보조 `#6B7684` — 다크 자동 `#101216` / `#191C22` / `#272B33` / `#F2F4F7` / `#9AA1AC`
+- 포인트: 딥 슬레이트 `#334155` · 인디고 `#4F46E5` (찬성/반대/행정은 차분한 배지 톤으로 균형 유지 — 자극적인 빨강·파랑 없음)
+- **상단 중립성 배너(초슬림 1줄)**: “의견 없이 **공식 기록과 보도 출처**만 시간순으로 정리합니다.”
+- **메인 화면**: 현안 카드(`진행 중` 상태 배지 · 제목 · 핵심 1줄 요약 · 타임라인 건수 · 마지막 업데이트일 · 최근 1줄 미리보기) + 정리 원칙 + 제보/정정 안내
+- **현안 상세** (`#issue=<id>`, 모바일 390×844 우선): 탭 **`타임라인`(기본) | `입장 정리` | `출처 모아보기`**
+  - 타임라인: 왼쪽 세로 연결선(2px) + 날짜 노드 점(최신은 인디고) · `날짜` · `출처 유형 배지` · `사실 1~2줄` · `원문 보기 ↗` · 최신순/과거순 전환
+  - 입장 정리: 3카드(찬성·추진 측 / 반대·우려 측 / 행정·의회). PC(≥960px)에서는 3열 균등 배치. 각 항목에 출처 링크
+  - 출처 모아보기: 유형별 묶음, 중복 제거, 제목 링크 + 발행처 · 날짜
+- **홈 화면에 추가**(PWA 설치): 하단 슬림 배너(닫기 가능 · 닫으면 다시 안 뜸 · standalone 실행 중 자동 숨김) + 푸터의 `홈 화면에 추가` 버튼
+  - Android Chrome/Edge/Samsung Internet: `beforeinstallprompt` 이벤트가 있으면 버튼 클릭 1번으로 OS 설치 창 호출
+  - iPhone/iPad Safari·Chrome: 클릭하면 `📤 공유 → 홈 화면에 추가` 2컷 안내 시트 (카카오톡 인앱 브라우저는 ‘Safari로 열기’ 안내)
+
+## 새 현안 · 타임라인 추가하기
+
+`data/issues.json` 의 `issues` 배열에 항목을 하나 더 넣고 `python3 scripts/validate_data.py` 를 통과시키면 끝입니다.
+
+```json
+{
+  "id": "새-현안",
+  "title": "제목", "subtitle": "부제", "status": "진행 중", "summary": "핵심 1줄 요약",
+  "facts": [ { "label": "사업비", "value": "…" } ],
+  "timeline": [
+    { "date": "2026-12-01", "label": "2026.12.01", "type": "공공",
+      "text": "확인된 사실 1~2줄.",
+      "sources": [ { "publisher": "진안군청", "title": "공지 제목", "date": "2026-12-01", "url": "https://…" } ] }
+  ],
+  "stances": [
+    { "key": "pro", "label": "찬성·추진 측", "note": "…", "items": [ { "text": "…", "sources": [ … ] } ] },
+    { "key": "con", "label": "반대·우려 측", "note": "…", "items": [ … ] },
+    { "key": "admin", "label": "행정·의회", "note": "…", "items": [ … ] }
+  ]
+}
+```
+
+- `type` 은 `공공` / `의회` / `언론` / `구독자 전용` 중 하나. `구독자 전용` 은 진안신문 링크에만 쓰고 문장은 1줄(제목 수준)로 둡니다.
+- `meta.updated_at` 을 고치면 목록 위 ‘마지막 정리’ 날짜가 바뀝니다.
+
+## 로컬에서 돌려 보기
+
+```bash
+python3 -m http.server 8000          # 저장소 루트에서 → http://localhost:8000
+python3 scripts/validate_data.py     # 데이터 검증
+LD_LIBRARY_PATH=/workspace/.local/sysroot/usr/lib/x86_64-linux-gnu \
+  python3 test/test_verify.py        # Playwright 로컬 검증
+python3 test/verify_live.py          # https://issue.jin-an.kr 라이브 검증
+```
+
+## 배포
+
+- GitHub `haebollag/jinan-issue` (public, `main`) → Azure Static Web Apps `jinan-issue` (Free, centralus)
+- Azure가 추가한 워크플로 `.github/workflows/azure-static-web-apps-*.yml` 이 `main` 푸시마다 배포
+- 가비아 DNS(`jin-an.kr`): `CNAME issue → <azure-default-host>` 1건만 추가 (기존 `bus`·`pay`·`calendar`·`apply`·apex 불변)
+- Azure 사용자 지정 도메인 `issue.jin-an.kr` + SSL 인증서 자동 발급
