@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""진안 현안 추적 라이브 검증 — https://issue.jin-an.kr
+"""진안 현안 따라가기 라이브 검증 — https://issue.jin-an.kr
 
   1. HTTP 200 · http→https 리다이렉트 · TLS 인증서 CN/SAN/유효기간 · HSTS
   2. index.html 이 로컬 배포본과 동일 (sha256)
@@ -9,6 +9,7 @@
   5-0. ①안 컴팩트 카드 — 카드 3장 844px 첫 화면 노출, 높이 ~136px(≤150), one_liner 원문·말줄임 없음,
        기록 N건 · 출처 M곳 · 원형 › 버튼, 안내 카드 첫 화면 노출, 금지 표현 0건
   5-1. 상단 진안신문 링크 — 문구·href·target·rel, 1줄, 배너 바로 아래
+  5-2. 새 이름 — 헤더 제목 '진안 현안 따라가기' 1줄·말줄임 없음(390), manifest name, sw 캐시 v6, 스크린샷 live_issue_renamed_mobile.png
   6. 증거 스크린샷: preview/live_issue_compact_mobile.png(· _dark) · live_issue_spa_hyatt_mobile.png · live_issue_spa_hyatt_detail.png · live_issue_mobile.png · live_issue_timeline.png · live_issue_desktop.png · live_issue_janews_bar.png
 """
 BANNED = ["졸속", "강행", "무책임", "파행", "날치기", "밀실", "꼼수", "혈세", "먹튀", "무법천지"]
@@ -127,7 +128,8 @@ def main():
     print("== 2. index.html = 로컬 배포본")
     local = open(os.path.join(ROOT, "index.html"), "rb").read()
     t.ok(sha(body) == sha(local), f"index.html sha256 일치 ({sha(body)[:12]} vs {sha(local)[:12]})")
-    t.ok(b"<title>\xec\xa7\x84\xec\x95\x88 \xed\x98\x84\xec\x95\x88 \xec\xb6\x94\xec\xa0\x81</title>" in body, "title 진안 현안 추적")
+    t.ok(("진안 현안 " + "추적").encode() not in body, "구 명칭(진안 현안 추적) 잔여 0건 (index.html)")
+    t.ok(b"<title>\xec\xa7\x84\xec\x95\x88 \xed\x98\x84\xec\x95\x88 \xeb\x94\xb0\xeb\x9d\xbc\xea\xb0\x80\xea\xb8\xb0</title>" in body, "title 진안 현안 따라가기")
 
     print("== 3. data/issues.json")
     code, ctype, dbody = curl(BASE + "/data/issues.json")
@@ -149,6 +151,10 @@ def main():
     for pth in ["/manifest.json", "/sw.js", "/icon-192.png", "/icon-512.png", "/icon-maskable-512.png", "/apple-touch-icon.png", "/favicon-32.png"]:
         c, ct, _ = curl(BASE + pth)
         t.ok(c == "200", f"{pth} 200 ({c})")
+    mj = json.loads(curl(BASE + "/manifest.json")[2].decode("utf-8"))
+    t.ok(mj.get("name") == "진안 현안 따라가기" and mj.get("short_name") == "진안 현안", f"라이브 manifest name·short_name ({mj.get('name')} / {mj.get('short_name')})")
+    swb = curl(BASE + "/sw.js")[2]
+    t.ok(b"jinan-issue-v6" in swb and b"jinan-issue-v5" not in swb, "라이브 sw.js 캐시 v6")
 
     print("== 5. Playwright 라이브")
     with sync_playwright() as pw:
@@ -191,6 +197,14 @@ def main():
         page.screenshot(path=os.path.join(PREVIEW, "live_issue_janews_bar.png"),
                         clip={"x": 0, "y": 0, "width": 390, "height": 300})
         t.ok(overflow(page) <= 0, f"라이브 목록 모바일 넘침 0 ({overflow(page)})")
+        # 새 이름(진안 현안 따라가기) — 390에서 1줄·말줄임 없음
+        h1 = page.locator(".hero h1")
+        t.ok(h1.inner_text() == "진안 현안 따라가기", f"라이브: 헤더 제목 ({h1.inner_text()!r})")
+        h1h = text_block_height(page, ".hero h1")
+        t.ok(0 < h1h <= 26, f"라이브: 헤더 제목 1줄 ({h1h}px)")
+        h1ov = h1.evaluate("e => e.scrollWidth - e.clientWidth")
+        t.ok(h1ov <= 1, f"라이브: 헤더 제목 말줄임 없음 (overflow {h1ov}px)")
+        page.screenshot(path=os.path.join(PREVIEW, "live_issue_renamed_mobile.png"))
         t.ok(page.locator("#installBar").is_visible(), "라이브: 홈 화면에 추가 배너")
 
         # ①안 컴팩트 카드
@@ -279,6 +293,7 @@ def main():
         # 데스크톱
         ctx, page, errs = open_page(1280, 800, "light")
         t.ok(page.locator(".issue-card").count() == len(issues), "라이브 데스크톱: 카드")
+        t.ok(page.locator(".hero h1").inner_text() == "진안 현안 따라가기", "라이브 데스크톱: 헤더 제목")
         t.ok(page.locator("#janewsBar").is_visible(), "라이브 데스크톱: 진안신문 링크 보임")
         wnh = text_block_height(page, "#janewsBar")
         t.ok(0 < wnh <= 24, f"라이브 데스크톱: 진안신문 링크 1줄 ({wnh}px)")

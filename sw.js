@@ -1,8 +1,8 @@
-/* 진안 현안 추적 서비스워커 — 네트워크 우선(network-first), 오프라인일 때만 캐시 사용.
+/* 진안 현안 따라가기 서비스워커 — 네트워크 우선(network-first), 오프라인일 때만 캐시 사용.
  * 같은 출처(same-origin) GET만 다룬다. 외부 링크는 건드리지 않는다.
  * data/issues.json 은 HTTP 캐시를 건너뛰고(no-store) 매번 새로 받는다.
  */
-const CACHE = 'jinan-issue-v5';
+const CACHE = 'jinan-issue-v6';
 const SHELL = [
   '/', '/index.html', '/manifest.json',
   '/icon-192.png', '/icon-512.png', '/icon-maskable-512.png',

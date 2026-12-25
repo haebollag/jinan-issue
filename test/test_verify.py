@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""진안 현안 추적 로컬 검증 — 로컬 HTTP 서버 + Playwright.
+"""진안 현안 따라가기 로컬 검증 — 로컬 HTTP 서버 + Playwright.
 
 검증 항목
   1. 데이터: issues.json 중립성·출처 원칙 (scripts/validate_data.py)
@@ -133,7 +133,7 @@ def main():
         t.ok(page.locator(".issue-card").count() == len(ISSUES), "현안 카드 3장")
         t.ok("의견 없이" in page.locator(".banner").inner_text() and "공식 기록" in page.locator(".banner").inner_text(),
              "상단 중립성 배너 문구")
-        t.ok("진안 현안 추적" in page.locator(".hero h1").inner_text(), "헤더 제목")
+        t.ok("진안 현안 따라가기" in page.locator(".hero h1").inner_text(), "헤더 제목")
         # 상단 ‹ 진안 포털 링크
         pl = page.locator(".portal-link")
         t.ok(pl.count() == 1 and pl.is_visible(), "상단 진안 포털 링크 있음")
@@ -524,10 +524,10 @@ def main():
             r = page.request.get(BASE + pth)
             t.ok(r.status == 200, f"{pth} 200 ({r.status})")
         mf = page.request.get(BASE + "/manifest.json").json()
-        t.ok(mf["name"] == "진안 현안 추적" and mf["display"] == "standalone", "manifest 이름·standalone")
+        t.ok(mf["name"] == "진안 현안 따라가기" and mf["display"] == "standalone", "manifest 이름·standalone")
         t.ok(len(mf["icons"]) == 3, "manifest 아이콘 3종(any 2 + maskable)")
         swtxt = page.request.get(BASE + "/sw.js").text()
-        t.ok("jinan-issue-v5" in swtxt and "jinan-issue-v4" not in swtxt, "서비스워커 캐시 버전 v5 (v4 문자열 없음)")
+        t.ok("jinan-issue-v6" in swtxt and "jinan-issue-v5" not in swtxt, "서비스워커 캐시 버전 v6 (v5 문자열 없음)")
         page.wait_for_timeout(1200)
         sw_state = page.evaluate("""async () => {
             const reg = await navigator.serviceWorker.getRegistration();

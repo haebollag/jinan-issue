@@ -1,4 +1,4 @@
-# 진안 현안 추적 — issue.jin-an.kr
+# 진안 현안 따라가기 — issue.jin-an.kr
 
 진안의 주요 현안을 **의견 없이 공식 기록과 보도 출처만 시간순으로** 정리한 타임라인 웹앱(PWA)입니다.
 비용 0원(무료 GitHub 저장소 · Azure Static Web Apps Free)으로 돌아갑니다.
@@ -28,7 +28,7 @@
 
 ```
 index.html                 단일 페이지 앱 (인라인 CSS/JS, 외부 의존성 0)
-manifest.json · sw.js      PWA (네트워크 우선, data/*.json 은 no-store, 캐시 jinan-issue-v4)
+manifest.json · sw.js      PWA (네트워크 우선, data/*.json 은 no-store, 캐시 jinan-issue-v6)
 staticwebapp.config.json   CSP · HSTS · nosniff · X-Frame-Options DENY · 캐시 규칙
 icons (5종)                scripts/make_icons.py 로 Pillow 직접 렌더링
 data/issues.json           현안·타임라인·입장·출처 데이터 (여기만 고치면 화면이 바뀝니다)
