@@ -129,6 +129,18 @@ def main():
         t.ok("의견 없이" in page.locator(".banner").inner_text() and "공식 기록" in page.locator(".banner").inner_text(),
              "상단 중립성 배너 문구")
         t.ok("진안 현안 추적" in page.locator(".hero h1").inner_text(), "헤더 제목")
+        # 상단 ‹ 진안 포털 링크
+        pl = page.locator(".portal-link")
+        t.ok(pl.count() == 1 and pl.is_visible(), "상단 진안 포털 링크 있음")
+        t.ok(pl.get_attribute("href") == "https://jin-an.kr", "포털 링크 href=https://jin-an.kr")
+        t.ok(pl.get_attribute("target") is None, "포털 링크는 현재 창 이동(target 없음)")
+        t.ok("진안 포털" in pl.inner_text(), "포털 링크 문구")
+        plb = pl.bounding_box()
+        t.ok(plb and plb["height"] <= 30, f"포털 링크 슬림 (높이 {round(plb['height']) if plb else None}px)")
+        t.ok(pl.evaluate("el => el.getBoundingClientRect().bottom <= document.querySelector('.hero').getBoundingClientRect().top + 1"),
+             "포털 링크는 헤더 위")
+        t.ok(pl.evaluate("el => { const r = el.getBoundingClientRect(); return r.left < 40 && r.top < 160; }"),
+             "포털 링크는 상단 좌측")
         for it in ISSUES:
             card = page.locator(f'.issue-card[data-issue="{it["id"]}"]')
             t.ok(card.count() == 1, f"카드 존재 {it['id']}")
@@ -410,7 +422,7 @@ def main():
         t.ok(mf["name"] == "진안 현안 추적" and mf["display"] == "standalone", "manifest 이름·standalone")
         t.ok(len(mf["icons"]) == 3, "manifest 아이콘 3종(any 2 + maskable)")
         swtxt = page.request.get(BASE + "/sw.js").text()
-        t.ok("jinan-issue-v2" in swtxt, "서비스워커 캐시 버전 v2")
+        t.ok("jinan-issue-v3" in swtxt, "서비스워커 캐시 버전 v3")
         page.wait_for_timeout(1200)
         sw_state = page.evaluate("""async () => {
             const reg = await navigator.serviceWorker.getRegistration();

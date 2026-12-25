@@ -28,7 +28,7 @@
 
 ```
 index.html                 단일 페이지 앱 (인라인 CSS/JS, 외부 의존성 0)
-manifest.json · sw.js      PWA (네트워크 우선, data/*.json 은 no-store, 캐시 jinan-issue-v2)
+manifest.json · sw.js      PWA (네트워크 우선, data/*.json 은 no-store, 캐시 jinan-issue-v3)
 staticwebapp.config.json   CSP · HSTS · nosniff · X-Frame-Options DENY · 캐시 규칙
 icons (5종)                scripts/make_icons.py 로 Pillow 직접 렌더링
 data/issues.json           현안·타임라인·입장·출처 데이터 (여기만 고치면 화면이 바뀝니다)
@@ -42,6 +42,7 @@ preview/                   검증 스크린샷
 
 - 팔레트: 라이트 `#F7F8FA` / 카드 `#FFFFFF` / 테두리 `#E9ECF0` / 본문 `#191F28` / 보조 `#6B7684` — 다크 자동 `#101216` / `#191C22` / `#272B33` / `#F2F4F7` / `#9AA1AC`
 - 포인트: 딥 슬레이트 `#334155` · 인디고 `#4F46E5` (찬성/반대/행정은 차분한 배지 톤으로 균형 유지 — 자극적인 빨강·파랑 없음)
+- **상단 ‹ 진안 포털 링크**: 헤더 위 왼쪽의 높이 26px 슬림 링크 `‹ 진안 포털` → <https://jin-an.kr> (현재 창에서 이동, 다크모드 대응)
 - **상단 중립성 배너(초슬림 1줄)**: “의견 없이 **공식 기록과 보도 출처**만 시간순으로 정리합니다.”
 - **상단 진안신문 링크(배너 바로 아래 초슬림 1줄)**: “진안 소식은 **진안신문**에서 ↗” → <https://www.janews.co.kr/> (새 창, `target="_blank" rel="noopener noreferrer"`) — 흰 표면 + 인디고 강조, 호버 시 연한 인디고. 모바일 390·PC 1280 모두 1줄, 목록·상세 상시 노출
 - **메인 화면**: 현안 카드(`진행 중` 상태 배지 · 제목 · 핵심 1줄 요약 · 타임라인 건수 · 마지막 업데이트일 · 최근 1줄 미리보기) + 정리 원칙 + 제보/정정 안내
@@ -90,7 +91,7 @@ python3 test/verify_live.py          # https://issue.jin-an.kr 라이브 검증
 
 ## 검증 결과 (2026-12-25)
 
-- 로컬 (`test/test_verify.py`): **156 PASS / 0 FAIL** — 390×844 라이트·다크, 1280×800, 가로 넘침 0px, 콘솔 오류 0, 상단 진안신문 링크(문구·href·target·rel·1줄·배너 바로 아래), 탭·정렬·해시 라우팅, 홈 화면에 추가(배너·시트·beforeinstallprompt·standalone), 서비스워커(캐시 v2)
+- 로컬 (`test/test_verify.py`): **163 PASS / 0 FAIL** — 390×844 라이트·다크, 1280×800, 가로 넘침 0px, 콘솔 오류 0, 상단 진안신문 링크(문구·href·target·rel·1줄·배너 바로 아래), 상단 ‹ 진안 포털 링크, 탭·정렬·해시 라우팅, 홈 화면에 추가(배너·시트·beforeinstallprompt·standalone), 서비스워커(캐시 v3)
 - 라이브 (`test/verify_live.py`): **63 PASS / 0 FAIL** — TLS `CN=issue.jin-an.kr`(DigiCert/GeoTrust, 2026-12-25~2027-06-25), HTTP 200, HSTS·CSP·nosniff·X-Frame-Options DENY, `index.html`·`data/issues.json` sha256 로컬과 일치
 - 증거: `preview/live_issue_janews_bar.png`(· dark) · `preview/live_issue_mobile.png` · `preview/live_issue_timeline.png` · `preview/live_issue_desktop.png` (외 light/dark/install_sheet 포함)
 

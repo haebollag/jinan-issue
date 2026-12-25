@@ -178,6 +178,12 @@ def main():
         t.ok(0 < lnh <= 22, f"라이브: 진안신문 링크 1줄 ({lnh}px)")
         nbb = nb.bounding_box(); bnb = page.locator(".banner").bounding_box()
         t.ok(nbb and bnb and abs(nbb["y"] - (bnb["y"] + bnb["height"])) < 1, "라이브: 중립성 배너 바로 아래")
+        pl = page.locator(".portal-link")
+        t.ok(pl.count() == 1 and pl.is_visible() and pl.get_attribute("href") == "https://jin-an.kr" and pl.get_attribute("target") is None,
+             "라이브: 상단 ‹ 진안 포털 링크(https://jin-an.kr · 현재 창 이동)")
+        t.ok(pl.bounding_box()["height"] <= 30, f"라이브: 포털 링크 슬림 높이 {pl.bounding_box()['height']:.0f}px")
+        page.screenshot(path=os.path.join(PREVIEW, "live_issue_back_to_portal.png"),
+                        clip={"x": 0, "y": 0, "width": 390, "height": 330})
         page.screenshot(path=os.path.join(PREVIEW, "live_issue_janews_bar.png"),
                         clip={"x": 0, "y": 0, "width": 390, "height": 300})
         t.ok(overflow(page) <= 0, f"라이브 목록 모바일 넘침 0 ({overflow(page)})")
