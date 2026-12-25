@@ -4,7 +4,7 @@
     "short_name": "진안 현안",
     "url": "https://issue.jin-an.kr",
     "banner": "의견 없이 공식 기록과 보도 출처만 시간순으로 정리합니다.",
-    "updated_at": "2026-12-25",
+    "updated_at": "2026-12-26",
     "owner": "지역청년문화 사회적협동조합 해볼락",
     "contact": "사실과 다른 내용이나 추가할 기록이 있으면 해볼락(haebollag.com)으로 알려 주세요. 확인 후 반영합니다."
   },
@@ -17,10 +17,22 @@
       "one_liner": "성뫼산에 130억 목조전망대 짓는 사업 · 설계 단계",
       "summary": "진안읍 성뫼산 월랑공원에 총사업비 130억 원 규모의 ‘진안고원 친환경 목조전망대’를 짓는 사업. 2025년 6월 군의회 심의를 통과한 뒤 2026년 10월 설계공모를 공고하고 기본·실시설계 단계에 있다.",
       "facts": [
-        { "label": "사업명", "value": "진안고원 친환경 목조전망대 조성사업" },
-        { "label": "위치", "value": "진안읍 군하리 253-8·단양리 252-1 (월랑공원·성뫼산)" },
-        { "label": "사업비", "value": "총 130억 원 (국비·지특 65억 + 군비 65억)" },
-        { "label": "일정", "value": "2025~2028년 목표 (2026년 12월 기준 1년 지연 전망)" }
+        {
+          "label": "사업명",
+          "value": "진안고원 친환경 목조전망대 조성사업"
+        },
+        {
+          "label": "위치",
+          "value": "진안읍 군하리 253-8·단양리 252-1 (월랑공원·성뫼산)"
+        },
+        {
+          "label": "사업비",
+          "value": "총 130억 원 (국비·지특 65억 + 군비 65억)"
+        },
+        {
+          "label": "일정",
+          "value": "2025~2028년 목표 (2026년 12월 기준 1년 지연 전망)"
+        }
       ],
       "timeline": [
         {
@@ -29,7 +41,12 @@
           "type": "언론",
           "text": "진안군이 전북특별자치도에 ‘진안고원 친환경 목조전망대’ 사업을 자율편성사업으로 신청했다.",
           "sources": [
-            { "publisher": "전북일보", "title": "진안고원목조전망대 조성사업 3대2 ‘표결’로 군의회 통과", "date": "2025-06-19", "url": "https://www.jjan.kr/article/20250619580153" }
+            {
+              "publisher": "전북일보",
+              "title": "진안고원목조전망대 조성사업 3대2 ‘표결’로 군의회 통과",
+              "date": "2025-06-19",
+              "url": "https://www.jjan.kr/article/20250619580153"
+            }
           ]
         },
         {
@@ -38,7 +55,12 @@
           "type": "언론",
           "text": "진안군의회가 2025년도 본예산 심의에서 10개 사업 13억 8천만 원을 삭감했다. 삭감액에는 ‘친환경 목조 전망대 조성 기본·실시설계 용역비’ 5억 원이 포함됐다.",
           "sources": [
-            { "publisher": "전북민주언론시민연합(말하라)", "title": "진안군 성뫼산 목조 전망대 사업. 과도한 예산, 사업성 우려에 주민과 진안군의회 모두 의견 엇갈려", "date": "2025-06-20", "url": "https://www.malhara.or.kr/426713" }
+            {
+              "publisher": "전북민주언론시민연합(말하라)",
+              "title": "진안군 성뫼산 목조 전망대 사업. 과도한 예산, 사업성 우려에 주민과 진안군의회 모두 의견 엇갈려",
+              "date": "2025-06-20",
+              "url": "https://www.malhara.or.kr/426713"
+            }
           ]
         },
         {
@@ -47,7 +69,12 @@
           "type": "언론",
           "text": "군의회 산업건설위원회가 주민 의견 수렴 절차 등을 논의한 뒤 이 사업을 추후 재논의하기로 했다.",
           "sources": [
-            { "publisher": "전북민주언론시민연합(말하라)", "title": "진안군 성뫼산 목조 전망대 사업. 과도한 예산, 사업성 우려에 주민과 진안군의회 모두 의견 엇갈려", "date": "2025-06-20", "url": "https://www.malhara.or.kr/426713" }
+            {
+              "publisher": "전북민주언론시민연합(말하라)",
+              "title": "진안군 성뫼산 목조 전망대 사업. 과도한 예산, 사업성 우려에 주민과 진안군의회 모두 의견 엇갈려",
+              "date": "2025-06-20",
+              "url": "https://www.malhara.or.kr/426713"
+            }
           ]
         },
         {
@@ -56,8 +83,18 @@
           "type": "언론",
           "text": "진안군청 강당에서 ‘진안고원 친환경 목조전망대 조성 사업 주민설명회’가 열렸다. 읍·면 주민과 기관·단체 관계자 등 190여 명이 참석했다.",
           "sources": [
-            { "publisher": "새전북신문", "title": "진안고원 친환경 목조전망대 추진", "date": "2025-06-10", "url": "http://www.sjbnews.com/news/news.php?number=852066" },
-            { "publisher": "B tv news", "title": "[주민통신원] 진안에 130억 원 규모 목조전망대", "date": "2025-06-10", "url": "https://news.skbroadband.com/news/articleView.html?idxno=204127" }
+            {
+              "publisher": "새전북신문",
+              "title": "진안고원 친환경 목조전망대 추진",
+              "date": "2025-06-10",
+              "url": "http://www.sjbnews.com/news/news.php?number=852066"
+            },
+            {
+              "publisher": "B tv news",
+              "title": "[주민통신원] 진안에 130억 원 규모 목조전망대",
+              "date": "2025-06-10",
+              "url": "https://news.skbroadband.com/news/articleView.html?idxno=204127"
+            }
           ]
         },
         {
@@ -66,7 +103,12 @@
           "type": "언론",
           "text": "군의회 산업건설위원회가 ‘진안고원 친환경 목조전망대 공유재산관리계획안’을 거수 표결로 가결했다. 찬성 3명(김명갑·김민규·손동규), 반대 2명(이루라·이명진)이었다.",
           "sources": [
-            { "publisher": "전북일보", "title": "진안고원목조전망대 조성사업 3대2 ‘표결’로 군의회 통과", "date": "2025-06-19", "url": "https://www.jjan.kr/article/20250619580153" }
+            {
+              "publisher": "전북일보",
+              "title": "진안고원목조전망대 조성사업 3대2 ‘표결’로 군의회 통과",
+              "date": "2025-06-19",
+              "url": "https://www.jjan.kr/article/20250619580153"
+            }
           ]
         },
         {
@@ -75,9 +117,24 @@
           "type": "언론",
           "text": "제300회 제1차 정례회 제2차 본회의에서 안건의 사전 공고 의무(지방자치법 제55조)가 지켜지지 않았다는 지적으로 본회의를 정회하고 산업건설위원회에서 다시 심의했다. 재심의도 3:2였고 안건은 원안대로 가결됐다. 예산결산특별위원회에서도 용역비 5억 원(제2회 추경)이 4:2로 통과됐다.",
           "sources": [
-            { "publisher": "전북일보", "title": "공고절차 안 밟은 진안군 목조전망대 사업, 논란 끝에 본회의 통과", "date": "2025-06-25", "url": "https://www.jjan.kr/article/20250625580307" },
-            { "publisher": "오마이뉴스", "title": "위법인데 의회에 사업승인 요구한 진안군, 이를 승인한 의회", "date": "2025-06-27", "url": "https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0003143993" },
-            { "publisher": "무진장뉴스", "title": "진안군의회, 제300회 제1차 정례회 폐회", "date": "2025-06-26", "url": "https://mjjnews.net/news/article.html?no=49950" }
+            {
+              "publisher": "전북일보",
+              "title": "공고절차 안 밟은 진안군 목조전망대 사업, 논란 끝에 본회의 통과",
+              "date": "2025-06-25",
+              "url": "https://www.jjan.kr/article/20250625580307"
+            },
+            {
+              "publisher": "오마이뉴스",
+              "title": "위법인데 의회에 사업승인 요구한 진안군, 이를 승인한 의회",
+              "date": "2025-06-27",
+              "url": "https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0003143993"
+            },
+            {
+              "publisher": "무진장뉴스",
+              "title": "진안군의회, 제300회 제1차 정례회 폐회",
+              "date": "2025-06-26",
+              "url": "https://mjjnews.net/news/article.html?no=49950"
+            }
           ]
         },
         {
@@ -86,7 +143,12 @@
           "type": "언론",
           "text": "JTV 전주방송이 용역보고서의 경제성 분석을 보도했다. 2029년 방문객 6만 6,000명, 2057년 24만여 명을 전제로 비용편익비율을 1.95로 산정했고, 군의회에서 이 수치에 대한 지적이 나왔다.",
           "sources": [
-            { "publisher": "JTV 전주방송", "title": "130억 ‘목조 전망대’...타당성 조사도 부실", "date": "2025-08-14", "url": "https://v.daum.net/v/20250814213054231" }
+            {
+              "publisher": "JTV 전주방송",
+              "title": "130억 ‘목조 전망대’...타당성 조사도 부실",
+              "date": "2025-08-14",
+              "url": "https://v.daum.net/v/20250814213054231"
+            }
           ]
         },
         {
@@ -95,7 +157,12 @@
           "type": "언론",
           "text": "군의회 행정사무감사에서 이명진 의원이 용역보고서를 근거로 ▲ 시설·장비 내구연수 30년, 10년마다 조성비의 15% 재투자, 30년 후 잔존가치 없음 ▲ 운영기간 총비용 약 302억 원 ▲ 비용편익비율 1.95(정읍 목조전망대 1.09, 대전 보문산 1.38과 비교) 등을 제시했다.",
           "sources": [
-            { "publisher": "전북일보", "title": "“진안군 추진 성뫼산 목조전망대, 설치 30년 후 경제성 상실”", "date": "2025-11-16", "url": "https://www.jjan.kr/article/20251116500171" }
+            {
+              "publisher": "전북일보",
+              "title": "“진안군 추진 성뫼산 목조전망대, 설치 30년 후 경제성 상실”",
+              "date": "2025-11-16",
+              "url": "https://www.jjan.kr/article/20251116500171"
+            }
           ]
         },
         {
@@ -104,7 +171,12 @@
           "type": "공공",
           "text": "진안군이 홈페이지에 8월 31일 주민설명회 개최를 안내했다. 기본계획(안)과 공공건축기획용역 내용을 설명하는 자리였다.",
           "sources": [
-            { "publisher": "진안군청 공지사항", "title": "진안고원 친환경 목조전망대 조성사업 주민설명회를 개최합니다!", "date": "2026-08-13", "url": "https://www.jinan.go.kr/board/view.jinan?boardId=BBS_0000026&dataSid=214478&paging=ok&startPage=34" }
+            {
+              "publisher": "진안군청 공지사항",
+              "title": "진안고원 친환경 목조전망대 조성사업 주민설명회를 개최합니다!",
+              "date": "2026-08-13",
+              "url": "https://www.jinan.go.kr/board/view.jinan?boardId=BBS_0000026&dataSid=214478&paging=ok&startPage=34"
+            }
           ]
         },
         {
@@ -113,8 +185,18 @@
           "type": "언론",
           "text": "진안군청 3층 강당에서 주민설명회가 열려 주민·관계자·전문가 등 150여 명이 참석했다. 군은 배치·규모·동선·공간구성 등 기본계획(안)을 공개했다.",
           "sources": [
-            { "publisher": "투데이안", "title": "‘진안고원 친환경 목조전망대’ 조성 주민설명회 개최", "date": "2026-08-31", "url": "https://www.todayan.com/news/articleView.html?idxno=628178" },
-            { "publisher": "jbnow", "title": "[심동선의 긴급진단] 진안 목조전망대의 허와 실…‘관광 명소’인가, ‘재정 부담’인가?", "date": "2026-09-04", "url": "https://www.jbnow.kr/news/article.html?no=1777" }
+            {
+              "publisher": "투데이안",
+              "title": "‘진안고원 친환경 목조전망대’ 조성 주민설명회 개최",
+              "date": "2026-08-31",
+              "url": "https://www.todayan.com/news/articleView.html?idxno=628178"
+            },
+            {
+              "publisher": "jbnow",
+              "title": "[심동선의 긴급진단] 진안 목조전망대의 허와 실…‘관광 명소’인가, ‘재정 부담’인가?",
+              "date": "2026-09-04",
+              "url": "https://www.jbnow.kr/news/article.html?no=1777"
+            }
           ]
         },
         {
@@ -123,7 +205,12 @@
           "type": "공공",
           "text": "진안군이 ‘진안고원 친환경 목조전망대 조성사업 설계공모’를 공고했다(진안군 공고 제2026-1146호). 대지 19,878㎡·연면적 1,300㎡, 목구조 비율 50% 이상(목재의 50% 이상 국산), 총공사비(예정) 84억 5,000만 원, 설계비(예정) 4억 6,046만 1,000원, 용역기간 270일. 작품 제출 12월 7일, 심사 12월 16일, 결과 발표 12월 17일 예정이었다.",
           "sources": [
-            { "publisher": "나라장터(진안군 공고 제2026-1146호)", "title": "진안고원 친환경 목조전망대 조성사업 설계공모 공고", "date": "2026-10-22", "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01785631&bidPbancOrd=000&fileSeq=1&fileType=&prcmBsneSeCd=05" }
+            {
+              "publisher": "나라장터(진안군 공고 제2026-1146호)",
+              "title": "진안고원 친환경 목조전망대 조성사업 설계공모 공고",
+              "date": "2026-10-22",
+              "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01785631&bidPbancOrd=000&fileSeq=1&fileType=&prcmBsneSeCd=05"
+            }
           ]
         },
         {
@@ -132,7 +219,12 @@
           "type": "언론",
           "text": "군이 설계공모 심사위원회를 열었다. 당선작이 정해지면 기본 및 실시설계 용역 계약을 맺을 방침이라고 밝혔다.",
           "sources": [
-            { "publisher": "한국신용신문", "title": "집행률 2.2% 진안군 130억 목조전망대, 연말 2.5억 또 얹어", "date": "2026-12-23", "url": "https://www.creditnews.kr/news/articleView.html?idxno=34123" }
+            {
+              "publisher": "한국신용신문",
+              "title": "집행률 2.2% 진안군 130억 목조전망대, 연말 2.5억 또 얹어",
+              "date": "2026-12-23",
+              "url": "https://www.creditnews.kr/news/articleView.html?idxno=34123"
+            }
           ]
         },
         {
@@ -141,8 +233,18 @@
           "type": "공공",
           "text": "설계용역 입찰(공고 R26BK01785631) 결과 주식회사 건축사사무소본시가 낙찰자로 공개됐다.",
           "sources": [
-            { "publisher": "공공일감(나라장터 공고 정리)", "title": "진안고원 친환경 목조전망대 조성사업 설계용역 — 낙찰·계약 정보", "date": "2026-12-23", "url": "https://work.00data.kr/projects/R26BK01785631" },
-            { "publisher": "스코어러", "title": "진안고원 친환경 목조전망대 설계공모 — 입상작", "date": "2026-10-22", "url": "https://scorer.co.kr/competition/6984" }
+            {
+              "publisher": "공공일감(나라장터 공고 정리)",
+              "title": "진안고원 친환경 목조전망대 조성사업 설계용역 — 낙찰·계약 정보",
+              "date": "2026-12-23",
+              "url": "https://work.00data.kr/projects/R26BK01785631"
+            },
+            {
+              "publisher": "스코어러",
+              "title": "진안고원 친환경 목조전망대 설계공모 — 입상작",
+              "date": "2026-10-22",
+              "url": "https://scorer.co.kr/competition/6984"
+            }
           ]
         },
         {
@@ -151,7 +253,12 @@
           "type": "언론",
           "text": "진안군이 제3회 추가경정예산안에 목조전망대 조성 사업 군비 2억 5,000만 원을 증액 편성했다. 2026년 예산현액 9억 6,622만 5,000원 중 12월 22일 기준 지출은 2,119만 2,910원(집행률 2.2%)이고, 2025년 5억 원 중 지출은 3,377만 5,000원(6.8%)이다. 예결위는 표결(삭감 2·편성 4)로 가결했고, 산림과장은 완공 목표(2028년 말)에 대해 “한 해 더 걸릴 것 같다”고 답했다.",
           "sources": [
-            { "publisher": "한국신용신문", "title": "집행률 2.2% 진안군 130억 목조전망대, 연말 2.5억 또 얹어", "date": "2026-12-23", "url": "https://www.creditnews.kr/news/articleView.html?idxno=34123" }
+            {
+              "publisher": "한국신용신문",
+              "title": "집행률 2.2% 진안군 130억 목조전망대, 연말 2.5억 또 얹어",
+              "date": "2026-12-23",
+              "url": "https://www.creditnews.kr/news/articleView.html?idxno=34123"
+            }
           ]
         }
       ],
@@ -164,27 +271,57 @@
             {
               "text": "사업 목적 — 마이산에 집중된 관광객을 진안읍으로 연결하는 관광 허브 조성, 기후대응·탄소중립을 위한 장수명 국산목재 활용, 진안읍과 마이산을 조망하는 랜드마크 구축.",
               "sources": [
-                { "publisher": "나라장터(설계공모 공고문)", "title": "진안고원 친환경 목조전망대 조성사업 설계공모 공고", "date": "2026-10-22", "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01785631&bidPbancOrd=000&fileSeq=1&fileType=&prcmBsneSeCd=05" },
-                { "publisher": "투데이안", "title": "‘진안고원 친환경 목조전망대’ 조성 주민설명회 개최", "date": "2026-08-31", "url": "https://www.todayan.com/news/articleView.html?idxno=628178" }
+                {
+                  "publisher": "나라장터(설계공모 공고문)",
+                  "title": "진안고원 친환경 목조전망대 조성사업 설계공모 공고",
+                  "date": "2026-10-22",
+                  "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01785631&bidPbancOrd=000&fileSeq=1&fileType=&prcmBsneSeCd=05"
+                },
+                {
+                  "publisher": "투데이안",
+                  "title": "‘진안고원 친환경 목조전망대’ 조성 주민설명회 개최",
+                  "date": "2026-08-31",
+                  "url": "https://www.todayan.com/news/articleView.html?idxno=628178"
+                }
               ]
             },
             {
               "text": "규모·일정 — 2025년부터 2028년까지 4년간 총사업비 130억 원(지특 65억·군비 65억)을 투입해 전망대와 카페·갤러리 등 복합문화공간을 조성하는 사업.",
               "sources": [
-                { "publisher": "투데이안", "title": "‘진안고원 친환경 목조전망대’ 조성 주민설명회 개최", "date": "2026-08-31", "url": "https://www.todayan.com/news/articleView.html?idxno=628178" }
+                {
+                  "publisher": "투데이안",
+                  "title": "‘진안고원 친환경 목조전망대’ 조성 주민설명회 개최",
+                  "date": "2026-08-31",
+                  "url": "https://www.todayan.com/news/articleView.html?idxno=628178"
+                }
               ]
             },
             {
               "text": "경제성 — 용역보고서에서 비용편익비율(B/C) 1.95, 2029년 방문객 6만 6,000명에서 2057년 24만 8,941명으로 늘어난다는 전망을 제시하며 경제성 기준(1.0 초과)을 충족했다고 밝혔다.",
               "sources": [
-                { "publisher": "B tv news", "title": "[주민통신원] 진안에 130억 원 규모 목조전망대", "date": "2025-06-10", "url": "https://news.skbroadband.com/news/articleView.html?idxno=204127" },
-                { "publisher": "JTV 전주방송", "title": "130억 ‘목조 전망대’...타당성 조사도 부실", "date": "2025-08-14", "url": "https://v.daum.net/v/20250814213054231" }
+                {
+                  "publisher": "B tv news",
+                  "title": "[주민통신원] 진안에 130억 원 규모 목조전망대",
+                  "date": "2025-06-10",
+                  "url": "https://news.skbroadband.com/news/articleView.html?idxno=204127"
+                },
+                {
+                  "publisher": "JTV 전주방송",
+                  "title": "130억 ‘목조 전망대’...타당성 조사도 부실",
+                  "date": "2025-08-14",
+                  "url": "https://v.daum.net/v/20250814213054231"
+                }
               ]
             },
             {
               "text": "설계공모 — 2026년 10월 22일 공고. 연면적 1,300㎡, 목구조 비율 50% 이상·국산 목재 50% 이상, 총공사비(예정) 84억 5,000만 원.",
               "sources": [
-                { "publisher": "나라장터(설계공모 공고문)", "title": "진안고원 친환경 목조전망대 조성사업 설계공모 공고", "date": "2026-10-22", "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01785631&bidPbancOrd=000&fileSeq=1&fileType=&prcmBsneSeCd=05" }
+                {
+                  "publisher": "나라장터(설계공모 공고문)",
+                  "title": "진안고원 친환경 목조전망대 조성사업 설계공모 공고",
+                  "date": "2026-10-22",
+                  "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01785631&bidPbancOrd=000&fileSeq=1&fileType=&prcmBsneSeCd=05"
+                }
               ]
             }
           ]
@@ -197,34 +334,74 @@
             {
               "text": "이명진 의원(2025-06-05 설명회) — 213억 원을 들인 홍삼스파(리모델링 78억 원 추가)와 46억 원을 들인 운일암반일암 구름다리의 이용률을 언급하며, 대규모 사업 전 주민 의견 수렴이 필요하다고 밝혔다.",
               "sources": [
-                { "publisher": "B tv news", "title": "[주민통신원] 진안에 130억 원 규모 목조전망대", "date": "2025-06-10", "url": "https://news.skbroadband.com/news/articleView.html?idxno=204127" },
-                { "publisher": "전북민주언론시민연합(말하라)", "title": "진안군 성뫼산 목조 전망대 사업. 과도한 예산, 사업성 우려에 주민과 진안군의회 모두 의견 엇갈려", "date": "2025-06-20", "url": "https://www.malhara.or.kr/426713" }
+                {
+                  "publisher": "B tv news",
+                  "title": "[주민통신원] 진안에 130억 원 규모 목조전망대",
+                  "date": "2025-06-10",
+                  "url": "https://news.skbroadband.com/news/articleView.html?idxno=204127"
+                },
+                {
+                  "publisher": "전북민주언론시민연합(말하라)",
+                  "title": "진안군 성뫼산 목조 전망대 사업. 과도한 예산, 사업성 우려에 주민과 진안군의회 모두 의견 엇갈려",
+                  "date": "2025-06-20",
+                  "url": "https://www.malhara.or.kr/426713"
+                }
               ]
             },
             {
               "text": "일부 주민(2025-06-05 설명회) — 사업의 타당성과 이해가 부족하다는 의견이 나왔고, 설명회 중간에 자리를 뜨는 주민이 상당했다는 의원 지적이 있었다.",
               "sources": [
-                { "publisher": "프레시안", "title": "'성뫼산 목조전망대 조성 사업' 진안군의회서 의원간 '이견' 표출", "date": "2025-06-18", "url": "https://www.pressian.com/pages/articles/2025061815304119670" },
-                { "publisher": "전북민주언론시민연합(말하라)", "title": "진안군 성뫼산 목조 전망대 사업. 과도한 예산, 사업성 우려에 주민과 진안군의회 모두 의견 엇갈려", "date": "2025-06-20", "url": "https://www.malhara.or.kr/426713" }
+                {
+                  "publisher": "프레시안",
+                  "title": "'성뫼산 목조전망대 조성 사업' 진안군의회서 의원간 '이견' 표출",
+                  "date": "2025-06-18",
+                  "url": "https://www.pressian.com/pages/articles/2025061815304119670"
+                },
+                {
+                  "publisher": "전북민주언론시민연합(말하라)",
+                  "title": "진안군 성뫼산 목조 전망대 사업. 과도한 예산, 사업성 우려에 주민과 진안군의회 모두 의견 엇갈려",
+                  "date": "2025-06-20",
+                  "url": "https://www.malhara.or.kr/426713"
+                }
               ]
             },
             {
               "text": "이명진·이루라 의원(2025-06-25) — 지방자치법 제55조 공고 의무를 위반한 안건은 의결할 수 없다는 입장을 밝혔다.",
               "sources": [
-                { "publisher": "전북일보", "title": "공고절차 안 밟은 진안군 목조전망대 사업, 논란 끝에 본회의 통과", "date": "2025-06-25", "url": "https://www.jjan.kr/article/20250625580307" },
-                { "publisher": "오마이뉴스", "title": "위법인데 의회에 사업승인 요구한 진안군, 이를 승인한 의회", "date": "2025-06-27", "url": "https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0003143993" }
+                {
+                  "publisher": "전북일보",
+                  "title": "공고절차 안 밟은 진안군 목조전망대 사업, 논란 끝에 본회의 통과",
+                  "date": "2025-06-25",
+                  "url": "https://www.jjan.kr/article/20250625580307"
+                },
+                {
+                  "publisher": "오마이뉴스",
+                  "title": "위법인데 의회에 사업승인 요구한 진안군, 이를 승인한 의회",
+                  "date": "2025-06-27",
+                  "url": "https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0003143993"
+                }
               ]
             },
             {
               "text": "이명진 의원(2025-11-14 행정사무감사) — 내구연수 30년, 10년마다 조성비의 15% 재투자, 30년 후 잔존가치 없음이라는 용역보고서 내용을 근거로 설치 30년 후에는 경제성이 없다고 지적했다. 운영기간 총비용은 약 302억 원으로 제시됐다.",
               "sources": [
-                { "publisher": "전북일보", "title": "“진안군 추진 성뫼산 목조전망대, 설치 30년 후 경제성 상실”", "date": "2025-11-16", "url": "https://www.jjan.kr/article/20251116500171" }
+                {
+                  "publisher": "전북일보",
+                  "title": "“진안군 추진 성뫼산 목조전망대, 설치 30년 후 경제성 상실”",
+                  "date": "2025-11-16",
+                  "url": "https://www.jjan.kr/article/20251116500171"
+                }
               ]
             },
             {
               "text": "지역 언론(2026-09-04) — 준공 후 인건비·전기료·유지관리비·재투자비를 포함한 장기 손익과, 관광객이 매년 5% 늘어난다는 전제(2029년 6만 6,000명 → 2057년 24만 8,000명)의 현실성을 검증해야 한다는 지적.",
               "sources": [
-                { "publisher": "jbnow", "title": "[심동선의 긴급진단] 진안 목조전망대의 허와 실…‘관광 명소’인가, ‘재정 부담’인가?", "date": "2026-09-04", "url": "https://www.jbnow.kr/news/article.html?no=1777" }
+                {
+                  "publisher": "jbnow",
+                  "title": "[심동선의 긴급진단] 진안 목조전망대의 허와 실…‘관광 명소’인가, ‘재정 부담’인가?",
+                  "date": "2026-09-04",
+                  "url": "https://www.jbnow.kr/news/article.html?no=1777"
+                }
               ]
             }
           ]
@@ -237,26 +414,51 @@
             {
               "text": "진안군(2025-06-25) — 산림과장은 공고 절차가 지켜지지 않은 사실이 확인된 뒤 “다음 회기부터는 철저하게 절차 이행을 하겠다”며 이번 안건의 승인을 요청했다.",
               "sources": [
-                { "publisher": "전북일보", "title": "공고절차 안 밟은 진안군 목조전망대 사업, 논란 끝에 본회의 통과", "date": "2025-06-25", "url": "https://www.jjan.kr/article/20250625580307" },
-                { "publisher": "오마이뉴스", "title": "위법인데 의회에 사업승인 요구한 진안군, 이를 승인한 의회", "date": "2025-06-27", "url": "https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0003143993" }
+                {
+                  "publisher": "전북일보",
+                  "title": "공고절차 안 밟은 진안군 목조전망대 사업, 논란 끝에 본회의 통과",
+                  "date": "2025-06-25",
+                  "url": "https://www.jjan.kr/article/20250625580307"
+                },
+                {
+                  "publisher": "오마이뉴스",
+                  "title": "위법인데 의회에 사업승인 요구한 진안군, 이를 승인한 의회",
+                  "date": "2025-06-27",
+                  "url": "https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0003143993"
+                }
               ]
             },
             {
               "text": "진안군의회(2025-06-25) — 산업건설위원회 1차 심사 3:2, 재심의 3:2, 본회의 가결. 의장 동창옥은 폐회사에서 “회기 전 안건에 대해서는 지방자치법 제55조에 의거 절차 진행을 개선해 달라”고 당부했다.",
               "sources": [
-                { "publisher": "무진장뉴스", "title": "진안군의회, 제300회 제1차 정례회 폐회", "date": "2025-06-26", "url": "https://mjjnews.net/news/article.html?no=49950" }
+                {
+                  "publisher": "무진장뉴스",
+                  "title": "진안군의회, 제300회 제1차 정례회 폐회",
+                  "date": "2025-06-26",
+                  "url": "https://mjjnews.net/news/article.html?no=49950"
+                }
               ]
             },
             {
               "text": "진안군(2026-12-23) — 산림과장은 “본예산에 세웠으면 더 좋았겠지만 시기적으로 여유가 있어 정리 추경에 불가피하게 세웠다”, “건축기획 용역을 늦게 추진했고 기간도 중간에 늘렸다”고 설명했다. 완공 목표에 대해서는 “한 해는 더 걸릴 것 같다”고 답했다.",
               "sources": [
-                { "publisher": "한국신용신문", "title": "집행률 2.2% 진안군 130억 목조전망대, 연말 2.5억 또 얹어", "date": "2026-12-23", "url": "https://www.creditnews.kr/news/articleView.html?idxno=34123" }
+                {
+                  "publisher": "한국신용신문",
+                  "title": "집행률 2.2% 진안군 130억 목조전망대, 연말 2.5억 또 얹어",
+                  "date": "2026-12-23",
+                  "url": "https://www.creditnews.kr/news/articleView.html?idxno=34123"
+                }
               ]
             },
             {
               "text": "진안군의회 예산결산특별위원회(2026-12-23) — 비공개 계수조정을 거쳐 표결(삭감 2·편성 4)로 증액분을 가결했다.",
               "sources": [
-                { "publisher": "한국신용신문", "title": "집행률 2.2% 진안군 130억 목조전망대, 연말 2.5억 또 얹어", "date": "2026-12-23", "url": "https://www.creditnews.kr/news/articleView.html?idxno=34123" }
+                {
+                  "publisher": "한국신용신문",
+                  "title": "집행률 2.2% 진안군 130억 목조전망대, 연말 2.5억 또 얹어",
+                  "date": "2026-12-23",
+                  "url": "https://www.creditnews.kr/news/articleView.html?idxno=34123"
+                }
               ]
             }
           ]
@@ -271,9 +473,18 @@
       "one_liner": "345kV 송전선로 3개 노선 입지선정위원회 진행 중",
       "summary": "한국전력이 추진하는 345kV 초고압 송전선로 사업의 사업구역에 진안군이 포함되면서 2024년 9월 보도 이후 주민 대책위 활동과 군·군의회 대응이 이어지고 있다. 2026년 12월 현재 3개 노선의 입지선정위원회가 진행 중이다.",
       "facts": [
-        { "label": "사업", "value": "345kV 신정읍-신계룡 / 신임실-신계룡 / 신장수-무주영동 (+ 기설 신장수-신옥천 증설)" },
-        { "label": "사업자", "value": "한국전력공사" },
-        { "label": "현황", "value": "2026년 12월 기준 입지선정위원회·주민 의견 수렴 진행 중" }
+        {
+          "label": "사업",
+          "value": "345kV 신정읍-신계룡 / 신임실-신계룡 / 신장수-무주영동 (+ 기설 신장수-신옥천 증설)"
+        },
+        {
+          "label": "사업자",
+          "value": "한국전력공사"
+        },
+        {
+          "label": "현황",
+          "value": "2026년 12월 기준 입지선정위원회·주민 의견 수렴 진행 중"
+        }
       ],
       "timeline": [
         {
@@ -282,7 +493,12 @@
           "type": "언론",
           "text": "한국전력 중부건설본부가 부귀면행정복지센터에서 ‘신정읍-신계룡 345kV 송전선로’ 주민설명회를 열었다. 주민 100여 명이 참석했고, 진안 구간은 부귀면 5개 리(오룡·궁항·봉암·황금·거석), 정천면 봉학리, 주천면 대불·무릉리로 설명됐다.",
           "sources": [
-            { "publisher": "전북일보", "title": "한전 중부건설본부, 진안 부귀면 경유예정 345KV 송전선로 주민설명회...주민들 열띤 질문 공세", "date": "2024-08-29", "url": "https://www.jjan.kr/article/20240829580290" }
+            {
+              "publisher": "전북일보",
+              "title": "한전 중부건설본부, 진안 부귀면 경유예정 345KV 송전선로 주민설명회...주민들 열띤 질문 공세",
+              "date": "2024-08-29",
+              "url": "https://www.jjan.kr/article/20240829580290"
+            }
           ]
         },
         {
@@ -291,7 +507,12 @@
           "type": "언론",
           "text": "전북민주언론시민연합이 진안신문 9월 2일·9월 9일 보도를 소개했다. 진안군이 사업구역에 포함된 송전선로 계획이 주민에게 알려지지 않은 채 진행되고 있다는 내용이었다.",
           "sources": [
-            { "publisher": "전북의소리", "title": "계속 생겨나는 송전선로 건설 계획, 잘 알려지지 않아", "date": "2024-09-20", "url": "http://www.jbsori.com/news/articleView.html?idxno=14446" }
+            {
+              "publisher": "전북의소리",
+              "title": "계속 생겨나는 송전선로 건설 계획, 잘 알려지지 않아",
+              "date": "2024-09-20",
+              "url": "http://www.jbsori.com/news/articleView.html?idxno=14446"
+            }
           ]
         },
         {
@@ -300,7 +521,12 @@
           "type": "언론",
           "text": "진안군이 전춘성 군수 주재로 송전선로 대책회의를 열었다. 신정읍-신계룡 2단계 입지선정위원회에 대응하고, 향후 송전선로 사업 진행 상황을 주민에게 선제적으로 알리기로 했다.",
           "sources": [
-            { "publisher": "프레시안", "title": "진안군, 신정읍-신계룡 등 3개의 송전선로 건설 대책회의 개최", "date": "2024-09-23", "url": "https://www.pressian.com/pages/articles/2024092310555817614" }
+            {
+              "publisher": "프레시안",
+              "title": "진안군, 신정읍-신계룡 등 3개의 송전선로 건설 대책회의 개최",
+              "date": "2024-09-23",
+              "url": "https://www.pressian.com/pages/articles/2024092310555817614"
+            }
           ]
         },
         {
@@ -309,7 +535,12 @@
           "type": "언론",
           "text": "부귀면 주민대책위원회가 결성됐다.",
           "sources": [
-            { "publisher": "전북일보", "title": "“청정진안고원 말살하는 송전탑 계획 전면 백지화하라”...송전탑 반대 진안군 대책위 공식 출범, 지난 4일 발대식", "date": "2025-04-06", "url": "https://www.jjan.kr/article/20250406580244" }
+            {
+              "publisher": "전북일보",
+              "title": "“청정진안고원 말살하는 송전탑 계획 전면 백지화하라”...송전탑 반대 진안군 대책위 공식 출범, 지난 4일 발대식",
+              "date": "2025-04-06",
+              "url": "https://www.jjan.kr/article/20250406580244"
+            }
           ]
         },
         {
@@ -318,7 +549,12 @@
           "type": "언론",
           "text": "진안군이 안천면행정복지센터에서 신장수-무주영동 선로 관련 6개 읍·면 주민 70여 명을 대상으로 설명회를 열었다. 군이 연 설명회는 8월 29일 이후 11차례였다.",
           "sources": [
-            { "publisher": "전북일보", "title": "진안군, 안천면서 신장수-무주영동 고압송전선로 건설 관련 주민설명회 개최", "date": "2024-11-27", "url": "https://www.jjan.kr/article/20241127580187" }
+            {
+              "publisher": "전북일보",
+              "title": "진안군, 안천면서 신장수-무주영동 고압송전선로 건설 관련 주민설명회 개최",
+              "date": "2024-11-27",
+              "url": "https://www.jjan.kr/article/20241127580187"
+            }
           ]
         },
         {
@@ -327,7 +563,12 @@
           "type": "언론",
           "text": "송전탑 반대 진안군 대책위원회가 진안군청 광장에서 발대식을 열었다. 19개 단체·200여 명이 참석했고, 상임대표에 박시진(진안군농민회장), 공동대표에 박영춘·김진화를 선출했다. 대책위는 진행 중인 송전탑 건설계획 중단, 주민과 충분한 합의 선행, 대체 방안(기업 지방 이전·선로 지중화) 검토를 요구했다.",
           "sources": [
-            { "publisher": "전북일보", "title": "“청정진안고원 말살하는 송전탑 계획 전면 백지화하라”...송전탑 반대 진안군 대책위 공식 출범, 지난 4일 발대식", "date": "2025-04-06", "url": "https://www.jjan.kr/article/20250406580244" }
+            {
+              "publisher": "전북일보",
+              "title": "“청정진안고원 말살하는 송전탑 계획 전면 백지화하라”...송전탑 반대 진안군 대책위 공식 출범, 지난 4일 발대식",
+              "date": "2025-04-06",
+              "url": "https://www.jjan.kr/article/20250406580244"
+            }
           ]
         },
         {
@@ -336,8 +577,18 @@
           "type": "언론",
           "text": "‘송전탑건설 백지화 전북대책위’가 전북도청 앞에서 출범했다. 전북 8개 시·군 주민 150여 명이 참석했고 진안군대책위도 함께했다. 9·10차 전력기본계획에 따른 송전탑 건설 백지화와 지중화·해저 HVDC 등 대안 논의를 요구했다.",
           "sources": [
-            { "publisher": "경향신문", "title": "“전력 소비 분산·전기요금 차등제해야”···‘송전탑 건설 백지화 전북 대책위’ 출범", "date": "2025-05-07", "url": "https://www.khan.co.kr/article/202505071343001" },
-            { "publisher": "KBS", "title": "송전탑 법정 공방 속 ‘전면 백지화’ 전북 대책위 출범", "date": "2025-05-08", "url": "https://news.kbs.co.kr/news/pc/view/view.do?ncd=8247908" }
+            {
+              "publisher": "경향신문",
+              "title": "“전력 소비 분산·전기요금 차등제해야”···‘송전탑 건설 백지화 전북 대책위’ 출범",
+              "date": "2025-05-07",
+              "url": "https://www.khan.co.kr/article/202505071343001"
+            },
+            {
+              "publisher": "KBS",
+              "title": "송전탑 법정 공방 속 ‘전면 백지화’ 전북 대책위 출범",
+              "date": "2025-05-08",
+              "url": "https://news.kbs.co.kr/news/pc/view/view.do?ncd=8247908"
+            }
           ]
         },
         {
@@ -346,7 +597,12 @@
           "type": "언론",
           "text": "한전의 주민설명회가 열린 같은 시각 진안문화의 집 앞에서 진안대책위가 집회를 열었다. 대전지방법원은 ‘신정읍~신계룡 입지선정위원회 결의 효력정지 가처분 신청’에 대한 1심 인용 결정을 2심에서 취소했고, 일부 주민이 항고했다.",
           "sources": [
-            { "publisher": "전라일보", "title": "“주민 동의 없는 송전탑 건설은 불법”...진안대책위, 설명회 강행에 반발", "date": "2025-08-21", "url": "http://www.jeollailbo.com/news/articleView.html?idxno=776242" }
+            {
+              "publisher": "전라일보",
+              "title": "“주민 동의 없는 송전탑 건설은 불법”...진안대책위, 설명회 강행에 반발",
+              "date": "2025-08-21",
+              "url": "http://www.jeollailbo.com/news/articleView.html?idxno=776242"
+            }
           ]
         },
         {
@@ -355,7 +611,12 @@
           "type": "언론",
           "text": "진안군의회 송전선로대책특별위원회(위원장 이명진)와 진안대책위가 진안문화의집 마이홀에서 공동 주민설명회를 열었다. 군민 300여 명이 참석했다.",
           "sources": [
-            { "publisher": "프레시안", "title": "진안군의회 송전선로대책특위, ‘송전선로 경과’ 주민설명회 개최", "date": "2025-12-18", "url": "https://www.pressian.com/pages/articles/2025121810202358473" }
+            {
+              "publisher": "프레시안",
+              "title": "진안군의회 송전선로대책특위, ‘송전선로 경과’ 주민설명회 개최",
+              "date": "2025-12-18",
+              "url": "https://www.pressian.com/pages/articles/2025121810202358473"
+            }
           ]
         },
         {
@@ -364,7 +625,12 @@
           "type": "의회",
           "text": "군의회 송전선로대책특별위원회 제3차 회의에서 농촌활력과가 업무를 보고했다. 신정읍-신계룡 입지선정위원회는 3차례, 신임실-신계룡은 2차례 회의를 열었고, 신장수-무주영동은 한 차례도 열지 못했다. 광양-신장수 노선은 진안이 빠진 것으로 확인됐다고 보고했다. 제2변전소 최적 후보지는 진안읍 운산리 664번지 일원이며, 154kV 기설 선로에 연결하는 4회선 송전탑 4기를 약 1km 구간에 짓기로 결정됐다고 보고했다.",
           "sources": [
-            { "publisher": "진안군의회 회의록", "title": "제9대 제3차 송전선로대책특별위원회 회의록 (2026.03.17)", "date": "2026-03-17", "url": "http://jinan.council.or.kr/CLRecords/Retrieval2/index.php?daesu=9&hfile=9J0140305012.html" }
+            {
+              "publisher": "진안군의회 회의록",
+              "title": "제9대 제3차 송전선로대책특별위원회 회의록 (2026.03.17)",
+              "date": "2026-03-17",
+              "url": "http://jinan.council.or.kr/CLRecords/Retrieval2/index.php?daesu=9&hfile=9J0140305012.html"
+            }
           ]
         },
         {
@@ -373,8 +639,18 @@
           "type": "언론",
           "text": "진안·장수·무주 대책위가 연대해 부귀면 다목적구장에서 ‘용인반도체 국가산단 재검토·송전탑 반대 전국 대행진’ 출정 기자회견을 열고, 부귀면 소재지·진안읍내·방곡고개까지 트럭 30여 대로 차량 행진을 했다. 정부에 용인 반도체 국가산단과 장거리 초고압 송전망 계획의 원점 재검토, 사회적 논의기구 구성 등을 요구했다.",
           "sources": [
-            { "publisher": "한국시민기자협회", "title": "진안대책위, 장수.무주대책위와 함께 송전탑 반대 트럭 대행진 진행", "date": "2026-08-08", "url": "http://www.civilreporter.co.kr/news/articleView.html?idxno=541221" },
-            { "publisher": "무주신문", "title": "트럭 30여 대 무주 달렸다…무주·진안·장수 대책위 연대 전국 송전탑 반대 대행진", "date": "2026-08-05", "url": "https://www.mujupaper.com/news/articleView.html?idxno=2485" }
+            {
+              "publisher": "한국시민기자협회",
+              "title": "진안대책위, 장수.무주대책위와 함께 송전탑 반대 트럭 대행진 진행",
+              "date": "2026-08-08",
+              "url": "http://www.civilreporter.co.kr/news/articleView.html?idxno=541221"
+            },
+            {
+              "publisher": "무주신문",
+              "title": "트럭 30여 대 무주 달렸다…무주·진안·장수 대책위 연대 전국 송전탑 반대 대행진",
+              "date": "2026-08-05",
+              "url": "https://www.mujupaper.com/news/articleView.html?idxno=2485"
+            }
           ]
         },
         {
@@ -383,7 +659,12 @@
           "type": "구독자 전용",
           "text": "진안신문이 송전탑반대 진안군 대책위원회 신승원 집행위원장 인터뷰 기사를 게재했다.",
           "sources": [
-            { "publisher": "진안신문", "title": "“주민도 모르게 결정된 송전선로, 받아들일 수 없다”", "date": "2026-08-18", "url": "https://www.janews.co.kr/news/articleView.html?idxno=54320" }
+            {
+              "publisher": "진안신문",
+              "title": "“주민도 모르게 결정된 송전선로, 받아들일 수 없다”",
+              "date": "2026-08-18",
+              "url": "https://www.janews.co.kr/news/articleView.html?idxno=54320"
+            }
           ]
         },
         {
@@ -392,7 +673,12 @@
           "type": "언론",
           "text": "부귀면 신궁마을 주민들이 진안군의회에 ‘초고압 송전탑 설치 계획 철회 또는 송전선로 변경 요청’ 청원을 제출했다. 송전선로 건설 시 건강·생활환경·재산권 피해 우려를 이유로 철회나 노선 변경, 주민 의견 반영을 요구했다.",
           "sources": [
-            { "publisher": "연합뉴스", "title": "진안군의회 ‘1호 주민청원’ 채택…송전탑 철회·노선 변경 요구", "date": "2026-09-15", "url": "https://www.yna.co.kr/view/AKR20260915127200055" }
+            {
+              "publisher": "연합뉴스",
+              "title": "진안군의회 ‘1호 주민청원’ 채택…송전탑 철회·노선 변경 요구",
+              "date": "2026-09-15",
+              "url": "https://www.yna.co.kr/view/AKR20260915127200055"
+            }
           ]
         },
         {
@@ -401,9 +687,24 @@
           "type": "의회",
           "text": "군의회가 제309회 제1차 정례회 제3차 본회의에서 개원 이후 첫 주민청원을 채택하고, ‘345kV 신정읍-신계룡 송전선로 건설사업 전면 재검토 및 주민수용성 확보 촉구 건의안’(대표발의 이명진)을 가결했다. 건의안은 후보 노선 원점 재검토, 대체 노선 포함 합리적 대안 마련, 정보 투명 공개·주민 협의, 지중화 포함 피해 최소화 방안 검토를 촉구했다.",
           "sources": [
-            { "publisher": "진안군의회 회의록", "title": "제10대 제309회 제3차 본회의 회의록 (2026.09.15)", "date": "2026-09-15", "url": "http://jinan.council.or.kr/CLRecords/Retrieval2/index.php?daesu=10&hfile=10A0110309031.html" },
-            { "publisher": "연합뉴스", "title": "진안군의회 ‘1호 주민청원’ 채택…송전탑 철회·노선 변경 요구", "date": "2026-09-15", "url": "https://www.yna.co.kr/view/AKR20260915127200055" },
-            { "publisher": "투데이안", "title": "진안군의회, 345kV 신정읍-신계룡 송전선로 건설사업 전면 재검토 촉구", "date": "2026-09-17", "url": "https://www.todayan.com/news/articleView.html?idxno=630368" }
+            {
+              "publisher": "진안군의회 회의록",
+              "title": "제10대 제309회 제3차 본회의 회의록 (2026.09.15)",
+              "date": "2026-09-15",
+              "url": "http://jinan.council.or.kr/CLRecords/Retrieval2/index.php?daesu=10&hfile=10A0110309031.html"
+            },
+            {
+              "publisher": "연합뉴스",
+              "title": "진안군의회 ‘1호 주민청원’ 채택…송전탑 철회·노선 변경 요구",
+              "date": "2026-09-15",
+              "url": "https://www.yna.co.kr/view/AKR20260915127200055"
+            },
+            {
+              "publisher": "투데이안",
+              "title": "진안군의회, 345kV 신정읍-신계룡 송전선로 건설사업 전면 재검토 촉구",
+              "date": "2026-09-17",
+              "url": "https://www.todayan.com/news/articleView.html?idxno=630368"
+            }
           ]
         },
         {
@@ -412,8 +713,18 @@
           "type": "언론",
           "text": "진안군이 문화의집 마이홀에서 ‘345kV 송전선로 건설사업 주민보고회’를 열었다. 신설 3개 노선과 기설 신장수-신옥천 선로 용량 증대 사업의 현황을 설명했고, 신정읍-신계룡은 후보 경과지 2개 안(부귀면만 통과하는 안, 주천면까지 통과하는 안)이 정해진 상태라고 밝혔다.",
           "sources": [
-            { "publisher": "전라일보", "title": "진안군, 345kV 송전선로 주민보고회 개최", "date": "2026-09-29", "url": "http://www.jeollailbo.com/news/articleView.html?idxno=812322" },
-            { "publisher": "전주MBC", "title": "진안군, 송전선로 추진 상황 공개", "date": "2026-09-29", "url": "https://www.jmbc.co.kr/news/view/68336" }
+            {
+              "publisher": "전라일보",
+              "title": "진안군, 345kV 송전선로 주민보고회 개최",
+              "date": "2026-09-29",
+              "url": "http://www.jeollailbo.com/news/articleView.html?idxno=812322"
+            },
+            {
+              "publisher": "전주MBC",
+              "title": "진안군, 송전선로 추진 상황 공개",
+              "date": "2026-09-29",
+              "url": "https://www.jmbc.co.kr/news/view/68336"
+            }
           ]
         },
         {
@@ -422,8 +733,18 @@
           "type": "공공",
           "text": "진안군이 10월 26일 ‘345kV 신임실-신계룡 송전선로 건설사업 주민공청회’를 연다고 안내했다. 2026년 10월 기준 최적경과대역 6개 안에 진안군 전역이 포함돼 있고, 어느 마을을 통과할지는 정해지지 않았다고 설명했다.",
           "sources": [
-            { "publisher": "진안군 공지(팩트로그 게재)", "title": "345kV 신임실-신계룡 송전선로 건설사업 주민공청회 안내", "date": "2026-10-15", "url": "https://www.factlog.kr/345kv-%ec%8b%a0%ec%9e%84%ec%8b%a4-%ec%8b%a0%ea%b3%84%eb%a3%a1-%ec%86%a1%ec%a0%84%ec%84%a0%eb%a1%9c-%ea%b1%b4%ec%84%a4%ec%82%ac%ec%97%85-%ec%a3%bc%eb%af%bc%ea%b3%b5%ec%b2%ad%ed%9a%8c-%ec%95%88%eb%82%b4/" },
-            { "publisher": "아이뉴스24", "title": "진안군, 신임실~신계룡 송전선로 주민공청회 연다", "date": "2026-10-20", "url": "https://www.inews24.com/view/2017009" }
+            {
+              "publisher": "진안군 공지(팩트로그 게재)",
+              "title": "345kV 신임실-신계룡 송전선로 건설사업 주민공청회 안내",
+              "date": "2026-10-15",
+              "url": "https://www.factlog.kr/345kv-%ec%8b%a0%ec%9e%84%ec%8b%a4-%ec%8b%a0%ea%b3%84%eb%a3%a1-%ec%86%a1%ec%a0%84%ec%84%a0%eb%a1%9c-%ea%b1%b4%ec%84%a4%ec%82%ac%ec%97%85-%ec%a3%bc%eb%af%bc%ea%b3%b5%ec%b2%ad%ed%9a%8c-%ec%95%88%eb%82%b4/"
+            },
+            {
+              "publisher": "아이뉴스24",
+              "title": "진안군, 신임실~신계룡 송전선로 주민공청회 연다",
+              "date": "2026-10-20",
+              "url": "https://www.inews24.com/view/2017009"
+            }
           ]
         },
         {
@@ -432,7 +753,12 @@
           "type": "언론",
           "text": "신장수~무주영동 입지선정위원회 제7차 회의에서 후보 경과대역 중첩률을 40%로 의결했다(표결 10%안 8명·40%안 25명·60%안 2명).",
           "sources": [
-            { "publisher": "무주신문", "title": "무주 관통 송전선로, 이제 경로 선택만 남아…중첩률 40% 결정", "date": "2026-11-13", "url": "https://www.mujupaper.com/news/articleView.html?idxno=2812" }
+            {
+              "publisher": "무주신문",
+              "title": "무주 관통 송전선로, 이제 경로 선택만 남아…중첩률 40% 결정",
+              "date": "2026-11-13",
+              "url": "https://www.mujupaper.com/news/articleView.html?idxno=2812"
+            }
           ]
         },
         {
@@ -441,8 +767,18 @@
           "type": "언론",
           "text": "신장수~무주영동 입지선정위원회 제8차 회의(충북 영동)가 최적경과대역으로 ‘장수-금산안’(A-2·B-2안, 각 22:11)을 확정했다. 진안군은 동향면·안천읍·진안읍 3개 읍면 10개 리가 포함됐다. 9차 회의(2027년 1월 27일)부터 후보경과지 선정을 시작한다.",
           "sources": [
-            { "publisher": "뉴시스", "title": "신장수~무주영동 송전선 최적경과대역 ‘장수~금산안’ 결정", "date": "2026-12-17", "url": "https://www.newsis.com/view/NISX20261217_0003913072" },
-            { "publisher": "뉴스1", "title": "345㎸ 신장수~무주영동 송전선 최적경과대역 ‘장수~금산안’ 확정", "date": "2026-12-17", "url": "https://www.news1.kr/local/sejong-chungbuk/6390304" }
+            {
+              "publisher": "뉴시스",
+              "title": "신장수~무주영동 송전선 최적경과대역 ‘장수~금산안’ 결정",
+              "date": "2026-12-17",
+              "url": "https://www.newsis.com/view/NISX20261217_0003913072"
+            },
+            {
+              "publisher": "뉴스1",
+              "title": "345㎸ 신장수~무주영동 송전선 최적경과대역 ‘장수~금산안’ 확정",
+              "date": "2026-12-17",
+              "url": "https://www.news1.kr/local/sejong-chungbuk/6390304"
+            }
           ]
         }
       ],
@@ -455,26 +791,51 @@
             {
               "text": "사업 목적 — 제10차 전력수급기본계획·장기 송변전설비 계획에 따라 신규 부하와 재생에너지 접속 용량 증가에 대비한 안정적인 전력 공급. 신정읍-신계룡은 호남에서 생산된 전력을 수도권 반도체 클러스터 등 대규모 수요처로 공급하기 위해 2029년 12월 준공을 목표로 추진.",
               "sources": [
-                { "publisher": "아주경제", "title": "진안군, 345kV 송전선로 건설 ‘주민과 함께 대응’", "date": "2026-09-29", "url": "https://www.ajunews.com/view/20260929150414862" },
-                { "publisher": "전라일보", "title": "진안군, 345kV 송전선로 주민보고회 개최", "date": "2026-09-29", "url": "http://www.jeollailbo.com/news/articleView.html?idxno=812322" }
+                {
+                  "publisher": "아주경제",
+                  "title": "진안군, 345kV 송전선로 건설 ‘주민과 함께 대응’",
+                  "date": "2026-09-29",
+                  "url": "https://www.ajunews.com/view/20260929150414862"
+                },
+                {
+                  "publisher": "전라일보",
+                  "title": "진안군, 345kV 송전선로 주민보고회 개최",
+                  "date": "2026-09-29",
+                  "url": "http://www.jeollailbo.com/news/articleView.html?idxno=812322"
+                }
               ]
             },
             {
               "text": "한전 설명(2024-08-29 부귀면) — 2050 탄소중립·신재생에너지 확대 정책에 따라 전남 신안·전북 서남권 풍력 전력을 정읍에서 계룡까지 송전하는 사업이라고 설명했다.",
               "sources": [
-                { "publisher": "전북일보", "title": "한전 중부건설본부, 진안 부귀면 경유예정 345KV 송전선로 주민설명회...주민들 열띤 질문 공세", "date": "2024-08-29", "url": "https://www.jjan.kr/article/20240829580290" }
+                {
+                  "publisher": "전북일보",
+                  "title": "한전 중부건설본부, 진안 부귀면 경유예정 345KV 송전선로 주민설명회...주민들 열띤 질문 공세",
+                  "date": "2024-08-29",
+                  "url": "https://www.jjan.kr/article/20240829580290"
+                }
               ]
             },
             {
               "text": "추진 절차 — 사업대상지역 선정, 후보경과대역 지정, 최적경과대역 선정, 후보경과지·최적경과지 결정의 5단계 입지선정 절차. 신장수~무주영동은 2031년 12월까지 신장수 변전소~무주영동 개폐소 59km 구간에 송전탑 130여 기를 짓는 사업.",
               "sources": [
-                { "publisher": "뉴시스", "title": "신장수~무주영동 송전선 최적경과대역 ‘장수~금산안’ 결정", "date": "2026-12-17", "url": "https://www.newsis.com/view/NISX20261217_0003913072" }
+                {
+                  "publisher": "뉴시스",
+                  "title": "신장수~무주영동 송전선 최적경과대역 ‘장수~금산안’ 결정",
+                  "date": "2026-12-17",
+                  "url": "https://www.newsis.com/view/NISX20261217_0003913072"
+                }
               ]
             },
             {
               "text": "진안군의회 건의안 제안설명(2026-09-15) — “국가 전력망을 안정적으로 구축하는 것은 매우 중요하다”며 국가 전력망 확충의 필요성을 인정했다.",
               "sources": [
-                { "publisher": "진안군의회 회의록", "title": "제10대 제309회 제3차 본회의 회의록 (2026.09.15)", "date": "2026-09-15", "url": "http://jinan.council.or.kr/CLRecords/Retrieval2/index.php?daesu=10&hfile=10A0110309031.html" }
+                {
+                  "publisher": "진안군의회 회의록",
+                  "title": "제10대 제309회 제3차 본회의 회의록 (2026.09.15)",
+                  "date": "2026-09-15",
+                  "url": "http://jinan.council.or.kr/CLRecords/Retrieval2/index.php?daesu=10&hfile=10A0110309031.html"
+                }
               ]
             }
           ]
@@ -487,38 +848,73 @@
             {
               "text": "송전탑 반대 진안군 대책위원회(2025-04-04) — 진행 중인 모든 송전탑 건설계획 중단, 주민과 충분한 합의 선행, 기업 지방 이전·선로 지중화 등 대체 방안 검토 요구.",
               "sources": [
-                { "publisher": "전북일보", "title": "“청정진안고원 말살하는 송전탑 계획 전면 백지화하라”...송전탑 반대 진안군 대책위 공식 출범, 지난 4일 발대식", "date": "2025-04-06", "url": "https://www.jjan.kr/article/20250406580244" }
+                {
+                  "publisher": "전북일보",
+                  "title": "“청정진안고원 말살하는 송전탑 계획 전면 백지화하라”...송전탑 반대 진안군 대책위 공식 출범, 지난 4일 발대식",
+                  "date": "2025-04-06",
+                  "url": "https://www.jjan.kr/article/20250406580244"
+                }
               ]
             },
             {
               "text": "송전탑건설 백지화 전북대책위(2025-05-07) — 9·10차 전력기본계획에 따른 송전탑 건설 백지화, 송전선로 지중화·서해안 해저 HVDC 등 대안 우선 논의, 지역별 전기요금제·전력 소비 분산 요구.",
               "sources": [
-                { "publisher": "경향신문", "title": "“전력 소비 분산·전기요금 차등제해야”···‘송전탑 건설 백지화 전북 대책위’ 출범", "date": "2025-05-07", "url": "https://www.khan.co.kr/article/202505071343001" },
-                { "publisher": "전북환경운동연합", "title": "'송전탑 건설 백지화 전북대책위' 출범, 주민 동의 없는 초고압 송전선로 무효!", "date": "2025-05-07", "url": "https://jeonbuk.ekfem.or.kr/posts/Djt3LE0" }
+                {
+                  "publisher": "경향신문",
+                  "title": "“전력 소비 분산·전기요금 차등제해야”···‘송전탑 건설 백지화 전북 대책위’ 출범",
+                  "date": "2025-05-07",
+                  "url": "https://www.khan.co.kr/article/202505071343001"
+                },
+                {
+                  "publisher": "전북환경운동연합",
+                  "title": "'송전탑 건설 백지화 전북대책위' 출범, 주민 동의 없는 초고압 송전선로 무효!",
+                  "date": "2025-05-07",
+                  "url": "https://jeonbuk.ekfem.or.kr/posts/Djt3LE0"
+                }
               ]
             },
             {
               "text": "진안대책위(2026-08-05) — 용인 반도체 국가산단과 장거리 초고압 송전망 계획 원점 재검토, 국가전력망 정책 사회적 논의기구 구성, 산업 지방 분산·지산지소 에너지체계 전환, 입지선정위원회 운영 중단 요구.",
               "sources": [
-                { "publisher": "한국시민기자협회", "title": "진안대책위, 장수.무주대책위와 함께 송전탑 반대 트럭 대행진 진행", "date": "2026-08-08", "url": "http://www.civilreporter.co.kr/news/articleView.html?idxno=541221" }
+                {
+                  "publisher": "한국시민기자협회",
+                  "title": "진안대책위, 장수.무주대책위와 함께 송전탑 반대 트럭 대행진 진행",
+                  "date": "2026-08-08",
+                  "url": "http://www.civilreporter.co.kr/news/articleView.html?idxno=541221"
+                }
               ]
             },
             {
               "text": "부귀면 신궁마을 주민(2026-09-03 청원) — 건강·생활환경·재산권 피해 우려를 이유로 설치 계획 철회 또는 노선 변경, 주민 의견 반영 요구.",
               "sources": [
-                { "publisher": "연합뉴스", "title": "진안군의회 ‘1호 주민청원’ 채택…송전탑 철회·노선 변경 요구", "date": "2026-09-15", "url": "https://www.yna.co.kr/view/AKR20260915127200055" }
+                {
+                  "publisher": "연합뉴스",
+                  "title": "진안군의회 ‘1호 주민청원’ 채택…송전탑 철회·노선 변경 요구",
+                  "date": "2026-09-15",
+                  "url": "https://www.yna.co.kr/view/AKR20260915127200055"
+                }
               ]
             },
             {
               "text": "전북환경운동연합(2024-09) — 최적 경과대역 결정의 근거와 회의록 공개를 요청했지만 한전이 답하지 않았다는 입장을 밝혔다.",
               "sources": [
-                { "publisher": "전북의소리", "title": "계속 생겨나는 송전선로 건설 계획, 잘 알려지지 않아", "date": "2024-09-20", "url": "http://www.jbsori.com/news/articleView.html?idxno=14446" }
+                {
+                  "publisher": "전북의소리",
+                  "title": "계속 생겨나는 송전선로 건설 계획, 잘 알려지지 않아",
+                  "date": "2024-09-20",
+                  "url": "http://www.jbsori.com/news/articleView.html?idxno=14446"
+                }
               ]
             },
             {
               "text": "진안신문 기획취재(2026-11-02) — 주민 수용성 논리를 비판하고, 전력수급계획 단계부터 주민·환경단체·산업계 의견을 듣는 사회적 대화와 입지선정위원회 구조 개선이 필요하다는 대책위 주장을 전했다.",
               "sources": [
-                { "publisher": "진안신문", "title": "“전력수급 계획단계부터 공론화해야” … 입지선정위 구조 한계", "date": "2026-11-02", "url": "https://www.janews.co.kr/news/articleView.html?idxno=54679" }
+                {
+                  "publisher": "진안신문",
+                  "title": "“전력수급 계획단계부터 공론화해야” … 입지선정위 구조 한계",
+                  "date": "2026-11-02",
+                  "url": "https://www.janews.co.kr/news/articleView.html?idxno=54679"
+                }
               ]
             }
           ]
@@ -531,27 +927,57 @@
             {
               "text": "진안군(2024-09-23 대책회의) — 주민들에게 제대로 알리지 않고 사업이 진행된 점에 인식을 같이하고, 향후 송전선로 진행 상황을 선제적으로 알리기로 했다. 송전선로 운영 과정의 피해 사례를 분석해 관련 법령 개정을 건의하기로 했다.",
               "sources": [
-                { "publisher": "프레시안", "title": "진안군, 신정읍-신계룡 등 3개의 송전선로 건설 대책회의 개최", "date": "2024-09-23", "url": "https://www.pressian.com/pages/articles/2024092310555817614" }
+                {
+                  "publisher": "프레시안",
+                  "title": "진안군, 신정읍-신계룡 등 3개의 송전선로 건설 대책회의 개최",
+                  "date": "2024-09-23",
+                  "url": "https://www.pressian.com/pages/articles/2024092310555817614"
+                }
               ]
             },
             {
               "text": "진안군(2026-09-29 주민보고회, 2026-10-15 공청회 안내) — 군민 의견을 입지선정위원회에 전달하고, 군민 의견이 입지선정 과정에 반영될 수 있도록 대응하겠다는 입장. 전춘성 군수: “송전선로 건설사업의 진행상황을 주민들에게 정확히 알리고, 군민들의 의견이 입지선정 과정에 충분히 반영될 수 있도록 대응하겠다.”",
               "sources": [
-                { "publisher": "전라일보", "title": "진안군, 345kV 송전선로 주민보고회 개최", "date": "2026-09-29", "url": "http://www.jeollailbo.com/news/articleView.html?idxno=812322" },
-                { "publisher": "아이뉴스24", "title": "진안군, 신임실~신계룡 송전선로 주민공청회 연다", "date": "2026-10-20", "url": "https://www.inews24.com/view/2017009" }
+                {
+                  "publisher": "전라일보",
+                  "title": "진안군, 345kV 송전선로 주민보고회 개최",
+                  "date": "2026-09-29",
+                  "url": "http://www.jeollailbo.com/news/articleView.html?idxno=812322"
+                },
+                {
+                  "publisher": "아이뉴스24",
+                  "title": "진안군, 신임실~신계룡 송전선로 주민공청회 연다",
+                  "date": "2026-10-20",
+                  "url": "https://www.inews24.com/view/2017009"
+                }
               ]
             },
             {
               "text": "진안군의회(2026-09-15) — 주민청원 채택, 건의안 가결. 최종적인 노선 결정과 사업 시행 여부는 사업 시행자와 관계기관의 권한이라는 취지도 함께 밝혔다.",
               "sources": [
-                { "publisher": "진안군의회 회의록", "title": "제10대 제309회 제3차 본회의 회의록 (2026.09.15)", "date": "2026-09-15", "url": "http://jinan.council.or.kr/CLRecords/Retrieval2/index.php?daesu=10&hfile=10A0110309031.html" },
-                { "publisher": "투데이안", "title": "진안군의회, 345kV 신정읍-신계룡 송전선로 건설사업 전면 재검토 촉구", "date": "2026-09-17", "url": "https://www.todayan.com/news/articleView.html?idxno=630368" }
+                {
+                  "publisher": "진안군의회 회의록",
+                  "title": "제10대 제309회 제3차 본회의 회의록 (2026.09.15)",
+                  "date": "2026-09-15",
+                  "url": "http://jinan.council.or.kr/CLRecords/Retrieval2/index.php?daesu=10&hfile=10A0110309031.html"
+                },
+                {
+                  "publisher": "투데이안",
+                  "title": "진안군의회, 345kV 신정읍-신계룡 송전선로 건설사업 전면 재검토 촉구",
+                  "date": "2026-09-17",
+                  "url": "https://www.todayan.com/news/articleView.html?idxno=630368"
+                }
               ]
             },
             {
               "text": "진안군(2026-03-17 보고) — 광양-신장수 노선은 진안이 빠진 것으로 확인. 제2변전소 후보지는 진안읍 운산리 664번지 일원, 4회선 송전탑 4기 약 1km 구간.",
               "sources": [
-                { "publisher": "진안군의회 회의록", "title": "제9대 제3차 송전선로대책특별위원회 회의록 (2026.03.17)", "date": "2026-03-17", "url": "http://jinan.council.or.kr/CLRecords/Retrieval2/index.php?daesu=9&hfile=9J0140305012.html" }
+                {
+                  "publisher": "진안군의회 회의록",
+                  "title": "제9대 제3차 송전선로대책특별위원회 회의록 (2026.03.17)",
+                  "date": "2026-03-17",
+                  "url": "http://jinan.council.or.kr/CLRecords/Retrieval2/index.php?daesu=9&hfile=9J0140305012.html"
+                }
               ]
             }
           ]
@@ -560,16 +986,36 @@
     },
     {
       "id": "hongsamspa",
-      "title": "진안 홍삼스파 리모델링 논란",
-      "subtitle": "45억 원 리모델링 후 개장 지연 · 시설 하자 · 공사비 집행 의혹",
+      "title": "홍삼스파·홍삼빌과 하얏트 유치",
+      "subtitle": "45억 원 스파 리모델링 · 홍삼빌 4억 원 새단장 · 언스크립트 바이 하얏트(100실)",
       "status": "진행 중",
-      "one_liner": "45억 리모델링 후 하자·개장 지연·공사비 논란",
-      "summary": "진안군이 45억 원을 들여 마이산 북부 진안홍삼스파를 리모델링했으나, 보일러 노후와 천장 누수 등 시설 하자, 개장 지연, 추가 공사비 사후 승인 논란이 제기됐다. 2026년 11월 군의회 행정사무감사에서 질책이 나왔다.",
+      "one_liner": "홍삼스파 하자·개장 지연, 홍삼빌 하얏트 유치",
+      "summary": "진안군이 45억 원을 들여 마이산 북부 진안홍삼스파를 리모델링했고, 옆 홍삼빌은 2025년 5월 공모로 HLB에프앤비가 위탁운영을 맡아 4억 원을 들여 새단장한 뒤 2025년 10월 24일 재개장했다. 2026년 3월 20일 진안군은 하얏트와 '진안군·하얏트 브랜드 제휴' 업무협약을 체결하고, 홍삼빌과 마이산 북부 신규 호텔을 합쳐 100실 규모의 '언스크립트 바이 하얏트'로 운영하는 계획을 발표했다(2026년 8월 착공·2028년 하반기 준공 목표). 2026년 11월에는 홍삼스파의 보일러·누수 등 시설 하자, 개장 지연, 추가 공사비 사후 승인 문제가 제기됐다. 2026년 12월 26일 기준 홍삼스파는 휴장 상태이고 재개장일은 공표되지 않았으며, 신규 하얏트 호텔의 실제 착공 여부는 공개 보도·공시 기준으로 확인되지 않는다.",
       "facts": [
-        { "label": "사업", "value": "진안홍삼스파 리모델링 (마이산 북부 홍삼한방타운)" },
-        { "label": "사업비", "value": "45억 원" },
-        { "label": "위탁 운영", "value": "HLB에프앤비 (2025년 5월 공모로 홍삼빌 위탁사업자 선정)" },
-        { "label": "현황", "value": "2026년 11월 기준 개장 시점 미정" }
+        {
+          "label": "사업",
+          "value": "진안홍삼스파·홍삼빌 리모델링, 마이산 북부 하얏트 호텔 신축"
+        },
+        {
+          "label": "사업비",
+          "value": "홍삼스파 45억 원 · 홍삼빌 4억 원(HLB에프앤비)"
+        },
+        {
+          "label": "위탁 운영",
+          "value": "HLB에프앤비 (2025년 5월 공모 선정)"
+        },
+        {
+          "label": "브랜드 제휴",
+          "value": "언스크립트 바이 하얏트 (2026-03-20, 전국 군 단위 최초)"
+        },
+        {
+          "label": "규모·일정",
+          "value": "총 100실 · 2026년 8월 착공·2028년 하반기 준공 목표"
+        },
+        {
+          "label": "현황",
+          "value": "2026년 12월 기준 홍삼스파 휴장, 재개장일 미정"
+        }
       ],
       "timeline": [
         {
@@ -578,16 +1024,78 @@
           "type": "언론",
           "text": "민간 위탁업체가 진안군에 시설 사용료를 내지 않아 연체료를 포함한 체납액이 5억 1,000만 원에 이른 것으로 보도됐다. 군은 2021년 12월 해당 업체와 2025년 5월 31일까지 위탁 운영 계약을 맺었고, 연 약 2억 5,000만 원의 사용료를 받기로 했다.",
           "sources": [
-            { "publisher": "더팩트", "title": "진안홍삼스파, 시설 사용료 체납액 5억 넘어…계약종료 앞두고 ‘먹튀’ 우려", "date": "2025-01-31", "url": "https://news.tf.co.kr/read/national/2174503.htm" }
+            {
+              "publisher": "더팩트",
+              "title": "진안홍삼스파, 시설 사용료 체납액 5억 넘어…계약종료 앞두고 ‘먹튀’ 우려",
+              "date": "2025-01-31",
+              "url": "https://news.tf.co.kr/read/national/2174503.htm"
+            }
           ]
         },
         {
-          "date": "2025-05-31",
+          "date": "2025-05",
           "label": "2025.05",
           "type": "언론",
-          "text": "HLB에프앤비가 진안군의 공모를 통해 홍삼빌 위탁사업자로 선정됐다.",
+          "text": "HLB에프앤비가 진안군이 시행한 공모를 통해 홍삼빌 위탁사업자로 선정됐다. 이후 4억 원을 투자해 4개월간 시설 전반을 새단장했다.",
           "sources": [
-            { "publisher": "뉴스핌", "title": "HLB에프앤비, 진안 홍삼빌에 ‘언스크립트 바이 하얏트’ 유치", "date": "2026-03-23", "url": "https://www.newspim.com/news/view/20260323000741" }
+            {
+              "publisher": "뉴스핌",
+              "title": "HLB에프앤비, 진안 홍삼빌에 ‘언스크립트 바이 하얏트’ 유치",
+              "date": "2026-03-23",
+              "url": "https://www.newspim.com/news/view/20260323000741"
+            },
+            {
+              "publisher": "파이낸셜뉴스(뉴시스)",
+              "title": "숙박시설 ‘홍삼빌’, 넉달간 새단장→재개장…‘펫프랜들리’",
+              "date": "2025-10-24",
+              "url": "https://www.fnnews.com/news/202510241723029205"
+            },
+            {
+              "publisher": "전북일보",
+              "title": "진안군 위탁운영 공모 홍삼빌, 반려동물친화형 ‘펫 프랜들리 호텔’로 재탄생",
+              "date": "2025-10-26",
+              "url": "https://www.jjan.kr/article/20251026580071"
+            }
+          ]
+        },
+        {
+          "date": "2025-05-12",
+          "label": "2025.05.12",
+          "type": "언론",
+          "text": "한국관광공사 관광 안내에는 진안홍삼스파가 시설 보수공사로 2025년 5월 12일부터 2026년 상반기까지 휴장한다고 안내돼 있다. 공사 일정에 따라 변동될 수 있다고 덧붙였다.",
+          "sources": [
+            {
+              "publisher": "KOTourLive(한국관광공사 관광 안내 인용)",
+              "title": "2025년 5월부터 휴장 중인 진안 홍삼스파, 재개장 확인이 먼저입니다",
+              "date": "2026-08-11",
+              "url": "https://www.kotourlive.com/ko/travel-guide/north-jeolla-province/jinan-red-ginseng-spa"
+            }
+          ]
+        },
+        {
+          "date": "2025-10-24",
+          "label": "2025.10.24",
+          "type": "언론",
+          "text": "HLB에프앤비가 4억 원을 들여 4개월간 새단장한 홍삼빌이 재개장했다. 각 층에 반려동물 동반 객실을 두고 1층에 ‘진안형 워케이션 센터’, 야외에 핀란드식 사우나를 조성했으며 기존 근무자는 100% 고용 승계했다. 진안군은 인근 진안홍삼스파가 내부 수리 후 2026년 3월께 재개장할 것으로 전망된다고 밝혔다.",
+          "sources": [
+            {
+              "publisher": "뉴스핌",
+              "title": "진안군 ‘홍삼빌’ 재개장…반려동물 동반 호텔 변신",
+              "date": "2025-10-24",
+              "url": "https://www.newspim.com/news/view/20251024000360"
+            },
+            {
+              "publisher": "파이낸셜뉴스(뉴시스)",
+              "title": "숙박시설 ‘홍삼빌’, 넉달간 새단장→재개장…‘펫프랜들리’",
+              "date": "2025-10-24",
+              "url": "https://www.fnnews.com/news/202510241723029205"
+            },
+            {
+              "publisher": "전북일보",
+              "title": "진안군 위탁운영 공모 홍삼빌, 반려동물친화형 ‘펫 프랜들리 호텔’로 재탄생",
+              "date": "2025-10-26",
+              "url": "https://www.jjan.kr/article/20251026580071"
+            }
           ]
         },
         {
@@ -596,16 +1104,186 @@
           "type": "공공",
           "text": "진안홍삼빌 홈페이지에 “진안홍삼스파는 공사로 인해 26년 10월 31일까지 운영이 중단된 상태”라는 공지가 올라왔다.",
           "sources": [
-            { "publisher": "진안 홍삼빌 홈페이지", "title": "진안홍삼스파 공사로 인한 운영 중단 안내", "date": "2025-12-30", "url": "https://halouniverse.kr/brd/view/notice/4423" }
+            {
+              "publisher": "진안 홍삼빌 홈페이지",
+              "title": "진안홍삼스파 공사로 인한 운영 중단 안내",
+              "date": "2025-12-30",
+              "url": "https://halouniverse.kr/brd/view/notice/4423"
+            }
+          ]
+        },
+        {
+          "date": "2026-02-07",
+          "label": "2026.02.07",
+          "type": "언론",
+          "text": "아던트뉴스가 진안홍삼스파 공사가 진행 중이며 2026년 5월 31일 이후 재개장 예정이라고 소개했다. 공사 진행 상황에 따라 일정이 변동될 수 있다고 전했다.",
+          "sources": [
+            {
+              "publisher": "아던트뉴스",
+              "title": "“유일한 마이산 뷰 온천이 드디어 돌아온다고?”… 2026년 재개장 앞둔 홍삼테마 스파",
+              "date": "2026-02-07",
+              "url": "https://www.ardentnews.co.kr/news/articleView.html?idxno=10862"
+            }
+          ]
+        },
+        {
+          "date": "2026-03-17",
+          "label": "2026.03.17",
+          "type": "의회",
+          "text": "진안군의회 제305회 임시회 회의록의 부의안건 목록에 ‘진안군-하얏트 브랜드 제휴를 위한 업무협약 동의안’이 올라 있다. 이 임시회에서 산업건설위원회는 안건 8건을 심의해 7건을 원안 가결했다.",
+          "sources": [
+            {
+              "publisher": "진안군의회 회의록",
+              "title": "제9대 제305회 제1차 송전선로대책특별위원회 회의록 화면 부의안건 목록 (2026.03.17)",
+              "date": "2026-03-17",
+              "url": "https://council.jinan.go.kr/viewer/minutes.do?uid=2843"
+            },
+            {
+              "publisher": "파이낸셜뉴스(뉴스1)",
+              "title": "진안군의회, 제305회 임시회 폐회…16개 안건 심사",
+              "date": "2026-03-19",
+              "url": "https://www.fnnews.com/news/202603191437292240"
+            }
+          ]
+        },
+        {
+          "date": "2026-03-20",
+          "label": "2026.03.20",
+          "type": "공공",
+          "text": "진안군과 하얏트(Hyatt)가 진안군청에서 ‘진안군·하얏트 브랜드 제휴 업무협약’을 체결했다. 전국 군 단위 최초 사례다. 마이산 북부 일원에 100실 규모 호텔을 2026년 8월 착공해 2028년 하반기 준공하는 목표가 제시됐으며, 약 200명의 일자리와 연간 500억 원 이상의 경제적 부가가치를 낼 것으로 군은 전망했다.",
+          "sources": [
+            {
+              "publisher": "연합뉴스",
+              "title": "진안군·하얏트 브랜드 제휴…마이산에 하얏트호텔 건립",
+              "date": "2026-03-20",
+              "url": "https://www.yna.co.kr/view/AKR20260320112400055"
+            },
+            {
+              "publisher": "뉴스로(전북진안군 보도자료)",
+              "title": "진안군·하얏트 브랜드 제휴 업무협약 체결",
+              "date": "2026-03-20",
+              "url": "https://www.newsro.kr/articles/1662166"
+            },
+            {
+              "publisher": "프레시안",
+              "title": "‘군 단위 최초’ 진안 마이산에 100실 규모 하얏트 호텔 들어선다… 2028년까지 완공",
+              "date": "2026-03-20",
+              "url": "https://www.pressian.com/pages/articles/2026032014290759916"
+            },
+            {
+              "publisher": "전북일보",
+              "title": "진안군, 하얏트와 손잡고 ‘체류형 관광도시’ 전환 시동",
+              "date": "2026-03-22",
+              "url": "https://www.jjan.kr/article/20260322500118"
+            }
+          ]
+        },
+        {
+          "date": "2026-03-23",
+          "label": "2026.03.23",
+          "type": "언론",
+          "text": "HLB에프앤비가 위탁 운영 중인 홍삼빌에 하얏트의 업스케일 컬렉션 브랜드 ‘언스크립트 바이 하얏트’ 유치를 확정했다고 발표했다. 기존 홍삼빌에 이어 마이산 북부 일원에 건립 중인 신규 호텔도 하얏트 브랜드로 운영되며 전체 객실은 총 100실 규모로 확대된다. 신규 호텔은 2026년 8월 착공·2028년 하반기 준공 목표이며 위탁 운영은 HLB에프앤비가 맡는다.",
+          "sources": [
+            {
+              "publisher": "뉴스핌",
+              "title": "HLB에프앤비, 진안 홍삼빌에 ‘언스크립트 바이 하얏트’ 유치",
+              "date": "2026-03-23",
+              "url": "https://www.newspim.com/news/view/20260323000741"
+            },
+            {
+              "publisher": "아시아경제",
+              "title": "HLB에프앤비, 진안 홍삼빌에 ‘언스크립트 바이 하얏트’ 유치",
+              "date": "2026-03-23",
+              "url": "https://www.asiae.co.kr/article/2026032314390939651"
+            },
+            {
+              "publisher": "IT Times",
+              "title": "HLB에프앤비, 진안 홍삼빌 ‘언스크립트 바이 하얏트’ 유치",
+              "date": "2026-03-23",
+              "url": "https://www.ittimes.com/news/articleView.html?idxno=83911"
+            },
+            {
+              "publisher": "전북특별자치도문화관광재단",
+              "title": "전북특별자치도문화관광재단 수혜기업, 진안군에 글로벌 호텔 ‘하얏트’ 유치 쾌거",
+              "date": "2026-03-23",
+              "url": "https://www.jbct.or.kr/organ/site/menu/MENU_000000000000319?id=3591"
+            }
+          ]
+        },
+        {
+          "date": "2026-03-30",
+          "label": "2026.03.30",
+          "type": "언론",
+          "text": "전북도민일보가 신규 호텔 구성을 보도했다. 신축 50객실의 럭셔리 스테이와 8동의 프라이빗 풀빌라, 기존 43객실 홍삼빌호텔을 합친 총 100여 객실 규모의 리조트 타운으로 2028년 개장을 목표로 한다. 진안군, 헤일로유니버스(주), HLB F&B가 협력해 6개월 만에 하얏트 본사의 최종 승인을 받았다고 전했다.",
+          "sources": [
+            {
+              "publisher": "전북도민일보",
+              "title": "진안군, 호남의 관광 지형 송두리째 바꾼다",
+              "date": "2026-03-30",
+              "url": "https://www.domin.co.kr/news/articleView.html?idxno=1550266"
+            }
           ]
         },
         {
           "date": "2026-04-07",
           "label": "2026.04.07",
           "type": "언론",
-          "text": "진안군은 홍삼스파가 한국관광공사 ‘우수 웰니스 관광지 88선’에 재지정됐다고 밝히며, 전면 리모델링 공사를 진행 중이고 여름에 재개장할 예정이라고 설명했다.",
+          "text": "진안군은 홍삼스파가 한국관광공사 ‘우수 웰니스 관광지 88선’에 재지정됐다고 밝히며, 전면 리모델링 공사를 진행 중이고 여름에 재개장할 예정이라고 설명했다. 초대형 홍삼탕·노천 인피니티풀, 루프탑 인터랙티브 사우나, 홍삼 드링크 바, 진안 로컬 상품 쇼룸 등을 새로 선보인다는 구상이 제시됐다.",
           "sources": [
-            { "publisher": "파이낸셜뉴스(뉴스1)", "title": "진안군 홍삼스파, 체험형 공간으로 탈바꿈…‘MZ세대·글로벌’ 공략", "date": "2026-04-07", "url": "https://www.fnnews.com/news/202604071414544341" }
+            {
+              "publisher": "파이낸셜뉴스(뉴스1)",
+              "title": "진안군 홍삼스파, 체험형 공간으로 탈바꿈…‘MZ세대·글로벌’ 공략",
+              "date": "2026-04-07",
+              "url": "https://www.fnnews.com/news/202604071414544341"
+            }
+          ]
+        },
+        {
+          "date": "2026-04-14",
+          "label": "2026.04.14",
+          "type": "언론",
+          "text": "B tv 전주방송 주민통신원(이규홍)이 보도했다. 하얏트는 직접 투자하지 않고 브랜드와 운영만 제공하는 구조이며 실제 운영은 HLB에프앤비가 맡을 예정이다. 확인된 투자 규모는 기존 시설 리모델링을 위한 약 4억 원 수준이고, 신규 호텔 건립 비용의 부담 주체와 재원 구조, 토지 제공·기반시설 설치·세제 감면 등 지자체 지원 여부는 공개되지 않았다고 전했다. 진안군의회 산업건설위원회는 ‘진안군 하얏트 브랜드 제휴를 위한 업무협약동의안’을 의결했으나 전체 회의 시간은 약 35분이었고 한 명의 의원이 25분간 질의했다고 전했다. 시민사회는 협약서·사업 구조·재원 계획·경제성 분석 자료의 공개를 요구하고 있다고 밝혔다.",
+          "sources": [
+            {
+              "publisher": "B tv news",
+              "title": "[주민통신원] 진안 ‘하얏트 호텔’, 깜깜이 추진?",
+              "date": "2026-04-14",
+              "url": "https://news.skbroadband.com/news/articleView.html?idxno=224183"
+            }
+          ]
+        },
+        {
+          "date": "2026-05-18",
+          "label": "2026.05.18",
+          "type": "언론",
+          "text": "천지일보가 진안의 체류형 관광 전환을 다루며 “한국관광공사 우수웰니스관광지인 진안홍삼스파는 리모델링을 거쳐 올가을 재개관을 앞두고 있다”고 전했다. 같은 기사에서 2026년 1분기 진안 방문객은 184만 명으로 전년 동기보다 10만 명 늘었다고 밝혔다.",
+          "sources": [
+            {
+              "publisher": "천지일보",
+              "title": "‘마이산 당일치기’ 벗어나는 진안… 상권 소비 연결은 과제",
+              "date": "2026-05-18",
+              "url": "https://www.newscj.com/news/articleView.html?idxno=3401538"
+            }
+          ]
+        },
+        {
+          "date": "2026-11-06",
+          "label": "2026.11.06",
+          "type": "언론",
+          "text": "HLB F&B가 홍삼빌호텔 운영 1년 만에 구글 평점이 2025년 10월 말 3.5점에서 4.7점으로 오르고 리뷰가 82개에서 255개로 늘었다고 밝혔다. 회사 측은 호남권 300여 개 호텔 가운데 가장 높은 평점이라고 설명했다. 43개 객실을 반려견 동반 10실, 마이산 전망 14실 등으로 재구성하고 자체 AI 기반 ERP와 약 13명의 인력으로 운영한다고 전했다. 2027년 말까지 구글 리뷰 500개·평점 4.8점을 목표로 한다고 밝혔다.",
+          "sources": [
+            {
+              "publisher": "IT Times",
+              "title": "HLB F&B, 홍삼빌호텔 위탁운영 1년만에 고객평가 ‘120위→1위’",
+              "date": "2026-11-06",
+              "url": "https://www.ittimes.com/news/articleView.html?idxno=87855"
+            },
+            {
+              "publisher": "스포탈코리아",
+              "title": "‘홍삼빌호텔’ 고객평가 120위서 1위로…HLB F&B 운영 혁신 성과",
+              "date": "2026-11-06",
+              "url": "https://www.sportalkorea.com/news/articleView.html?idxno=2025052909553679987"
+            }
           ]
         },
         {
@@ -614,16 +1292,26 @@
           "type": "언론",
           "text": "전북일보가 수탁업체 측 설명을 인용해 리모델링 후 시설 상태를 보도했다. 보일러 3대 모두 내구연한(10년)을 8년 초과했고 1대는 고장으로 가동할 수 없으며, 1·2층 천장 누수와 욕조 수평 불량, 3층 루프탑 타일 문제가 있다는 주장이다. 군 관계자는 보일러 내구연한이 지났고 교체 필요성도 알고 있었지만 사업비 때문에 교체하지 못했다고 해명했다. 군은 “일단 개장을 해야 한다”, 수탁업체는 정상 영업이 어렵다는 입장을 밝혔다.",
           "sources": [
-            { "publisher": "전북일보", "title": "[의문투성이 진안 홍삼스파] (상) 리모델링 부실공사 의혹", "date": "2026-11-15", "url": "https://www.jjan.kr/article/20261115500070" }
+            {
+              "publisher": "전북일보",
+              "title": "[의문투성이 진안 홍삼스파] (상) 리모델링 부실공사 의혹",
+              "date": "2026-11-15",
+              "url": "https://www.jjan.kr/article/20261115500070"
+            }
           ]
         },
         {
           "date": "2026-11-16",
           "label": "2026.11.16",
           "type": "언론",
-          "text": "보일러 교체가 이번 리모델링에서 제외된 것과 관련해, 군 관계자는 보일러 노후화와 교체 필요성을 알고 있었지만 비용 부담 때문에 제외했다고 설명했다. 당초 공사 대상에서 빠졌던 공간의 변경 시공 경위를 두고 군은 수탁업체의 요청이 있었다고, 수탁업체는 요청한 적이 없다고 밝혔다. 3억 원대 추가 공사비는 공사를 먼저 진행하고 군의회 사후 승인을 받은 것으로 보도됐다.",
+          "text": "보일러 교체가 이번 리모델링에서 제외된 것과 관련해, 군 관계자는 보일러 노후화와 교체 필요성을 알고 있었지만 비용 부담 때문에 제외했다고 설명했다. 전북일보 보도 이후에는 내구연한을 모른 채 사후에 인지해 교체할 수 없었다는 취지로 입장을 바꿨다고 보도됐다. 당초 공사 대상에서 빠졌던 공간의 변경 시공 경위를 두고 군은 수탁업체의 요청이 있었다고, 수탁업체는 요청한 적이 없다고 밝혔다. 3억 원대 추가 공사비는 공사를 먼저 진행하고 군의회 사후 승인을 받은 것으로 보도됐다.",
           "sources": [
-            { "publisher": "전북일보", "title": "[의문투성이 진안 홍삼스파] (중) 핵심 설비 놔두고 엉뚱한 곳 뜯었다…공사비 집행도 의문", "date": "2026-11-16", "url": "https://www.jjan.kr/article/20261116500140" }
+            {
+              "publisher": "전북일보",
+              "title": "[의문투성이 진안 홍삼스파] (중) 핵심 설비 놔두고 엉뚱한 곳 뜯었다…공사비 집행도 의문",
+              "date": "2026-11-16",
+              "url": "https://www.jjan.kr/article/20261116500140"
+            }
           ]
         },
         {
@@ -632,8 +1320,18 @@
           "type": "의회",
           "text": "군의회 제310회 정례회 행정사무감사(관광과)에서 이루라 의원이 “나 같아도 이런 상태로는 운영 못 한다”, “새롭게 단장한 스파를 학수고대하는 군민들께 죄송해야 한다”고 질책했다. 해당 부서장은 “죄송하다. 이제라도 업체와 시설을 둘러보며 시설을 보강하겠다”고 답했다.",
           "sources": [
-            { "publisher": "전북일보", "title": "[의문투성이 진안 홍삼스파] (하) 고장난 보일러 수리 안해주고 개장 요구…진안군 책임 논란", "date": "2026-11-18", "url": "https://www.jjan.kr/article/20261118500053" },
-            { "publisher": "진안군의회 인터넷방송", "title": "제310회 제7차 행정사무감사특별위원회 (2026.11.17)", "date": "2026-11-17", "url": "https://livecouncil.jinan.go.kr/broadcast/caster/player/vodplayer.html?midx=38" }
+            {
+              "publisher": "전북일보",
+              "title": "[의문투성이 진안 홍삼스파] (하) 고장난 보일러 수리 안해주고 개장 요구…진안군 책임 논란",
+              "date": "2026-11-18",
+              "url": "https://www.jjan.kr/article/20261118500053"
+            },
+            {
+              "publisher": "진안군의회 인터넷방송",
+              "title": "제310회 제7차 행정사무감사특별위원회 (2026.11.17)",
+              "date": "2026-11-17",
+              "url": "https://livecouncil.jinan.go.kr/broadcast/caster/player/vodplayer.html?midx=38"
+            }
           ]
         },
         {
@@ -642,65 +1340,232 @@
           "type": "언론",
           "text": "전북일보가 위수탁 계약서 제8조를 인용해 ‘중대한 시설 개보수’ 책임이 위탁자 진안군에 있고, 보일러 등 기계설비와 내구연한 경과에 따른 교체·보수 비용도 진안군이 부담하도록 규정돼 있다고 보도했다. 군은 보일러를 연차적으로 교체하겠다고 밝혔고, 수탁업체는 안정적인 운영을 보장할 수 없는 상태에서 개장하는 것은 무리라는 입장을 밝혔다.",
           "sources": [
-            { "publisher": "전북일보", "title": "[의문투성이 진안 홍삼스파] (하) 고장난 보일러 수리 안해주고 개장 요구…진안군 책임 논란", "date": "2026-11-18", "url": "https://www.jjan.kr/article/20261118500053" }
+            {
+              "publisher": "전북일보",
+              "title": "[의문투성이 진안 홍삼스파] (하) 고장난 보일러 수리 안해주고 개장 요구…진안군 책임 논란",
+              "date": "2026-11-18",
+              "url": "https://www.jjan.kr/article/20261118500053"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-18",
+          "label": "2026.12.18",
+          "type": "의회",
+          "text": "진안군의회가 제310회 제2차 정례회를 폐회했다. 행정사무감사특별위원회는 시정 44건, 개선 219건, 검토 203건 등 모두 466건의 지적사항을 도출했고, 2027년도 본예산안은 28억 6,800만 원을 삭감한 6,081억 4,751만 7,000원으로 승인됐다.",
+          "sources": [
+            {
+              "publisher": "아이뉴스24",
+              "title": "진안군의회, 44일간 정례회 마무리·행감 466건 지적",
+              "date": "2026-12-18",
+              "url": "https://www.inews24.com/view/2038978"
+            },
+            {
+              "publisher": "프레시안",
+              "title": "진안군의회, 2027년 예산 6081억 확정… ‘전북쌀 개선’ 등 28억 삭감",
+              "date": "2026-12-18",
+              "url": "https://www.pressian.com/pages/articles/2026121811435712377"
+            },
+            {
+              "publisher": "새전북신문",
+              "title": "진안군의회, 제310회 제2차 정례회 폐회",
+              "date": "2026-12-20",
+              "url": "https://sjbnews.com/news/news.php?number=895822&year=2026"
+            }
           ]
         }
       ],
       "stances": [
         {
           "key": "pro",
-          "label": "사업 주체 (진안군)",
-          "note": "공식적으로 확인된 ‘찬성’ 입장은 없습니다. 사업 주체인 진안군이 밝힌 내용을 정리했습니다.",
+          "label": "찬성·추진 측",
+          "note": "사업을 추진하는 진안군과 위탁 운영사 HLB에프앤비가 밝힌 계획·기대 효과.",
           "items": [
             {
-              "text": "리모델링 구상 — 초대형 홍삼탕·노천 인피니티풀, 루프탑 인터랙티브 사우나, 홍삼 음료·디저트 공간, 진안 로컬 상품 쇼룸 등 체험형 웰니스 공간으로 전환.",
+              "text": "하얏트 유치·기대 효과(진안군, 2026-03-20) — 진안군·하얏트 브랜드 제휴 업무협약 체결. 전국 군 단위 최초 사례. 마이산 북부 일원 100실 규모 호텔을 2026년 8월 착공해 2028년 하반기 준공 목표. 약 200명의 신규 일자리와 연간 500억 원 이상의 경제적 부가가치를 낼 것으로 군은 전망. ‘2026~2027 진안 방문의 해’를 계기로 경유형에서 체류형 관광지로 전환하고, 마이산·용담호·국립진안고원산림치유원을 잇는 치유관광벨트를 구축한다는 구상.",
               "sources": [
-                { "publisher": "파이낸셜뉴스(뉴스1)", "title": "진안군 홍삼스파, 체험형 공간으로 탈바꿈…‘MZ세대·글로벌’ 공략", "date": "2026-04-07", "url": "https://www.fnnews.com/news/202604071414544341" }
+                {
+                  "publisher": "연합뉴스",
+                  "title": "진안군·하얏트 브랜드 제휴…마이산에 하얏트호텔 건립",
+                  "date": "2026-03-20",
+                  "url": "https://www.yna.co.kr/view/AKR20260320112400055"
+                },
+                {
+                  "publisher": "뉴스로(전북진안군 보도자료)",
+                  "title": "진안군·하얏트 브랜드 제휴 업무협약 체결",
+                  "date": "2026-03-20",
+                  "url": "https://www.newsro.kr/articles/1662166"
+                },
+                {
+                  "publisher": "프레시안",
+                  "title": "‘군 단위 최초’ 진안 마이산에 100실 규모 하얏트 호텔 들어선다… 2028년까지 완공",
+                  "date": "2026-03-20",
+                  "url": "https://www.pressian.com/pages/articles/2026032014290759916"
+                }
               ]
             },
             {
-              "text": "개장 일정 — 보일러는 연차적으로 교체하고, 우선 개장해야 한다는 입장.",
+              "text": "브랜드·운영(HLB에프앤비, 2026-03-23) — 홍삼빌과 마이산 북부 신규 호텔 모두에 ‘언스크립트 바이 하얏트’를 도입하고 위탁 운영을 맡는다. 개별 호텔의 고유한 개성, 지역 특색을 유지하면서 하얏트의 글로벌 예약·멤버십 시스템을 결합하는 브랜드라고 설명. 전체 객실은 총 100실 규모.",
               "sources": [
-                { "publisher": "전북일보", "title": "[의문투성이 진안 홍삼스파] (하) 고장난 보일러 수리 안해주고 개장 요구…진안군 책임 논란", "date": "2026-11-18", "url": "https://www.jjan.kr/article/20261118500053" }
+                {
+                  "publisher": "뉴스핌",
+                  "title": "HLB에프앤비, 진안 홍삼빌에 ‘언스크립트 바이 하얏트’ 유치",
+                  "date": "2026-03-23",
+                  "url": "https://www.newspim.com/news/view/20260323000741"
+                },
+                {
+                  "publisher": "아시아경제",
+                  "title": "HLB에프앤비, 진안 홍삼빌에 ‘언스크립트 바이 하얏트’ 유치",
+                  "date": "2026-03-23",
+                  "url": "https://www.asiae.co.kr/article/2026032314390939651"
+                },
+                {
+                  "publisher": "IT Times",
+                  "title": "HLB에프앤비, 진안 홍삼빌 ‘언스크립트 바이 하얏트’ 유치",
+                  "date": "2026-03-23",
+                  "url": "https://www.ittimes.com/news/articleView.html?idxno=83911"
+                }
               ]
             },
             {
-              "text": "예산 집행 — 보일러 노후화·교체 필요성은 알고 있었지만 사업비 때문에 제외했다는 설명, 일부 공간 변경 공사는 수탁업체 요청에 따른 것이라는 설명, 추가 공사비는 사후 승인을 받았다는 설명.",
+              "text": "신규 호텔 구성(전북도민일보, 2026-03-30) — 신축 50객실 럭셔리 스테이와 8동의 프라이빗 풀빌라, 기존 43객실 홍삼빌호텔을 합친 총 100여 객실 규모 리조트 타운으로 2028년 개장 목표. 진안군·헤일로유니버스(주)·HLB F&B가 협력해 6개월 만에 하얏트 본사 최종 승인을 받았다고 전함.",
               "sources": [
-                { "publisher": "전북일보", "title": "[의문투성이 진안 홍삼스파] (상) 리모델링 부실공사 의혹", "date": "2026-11-15", "url": "https://www.jjan.kr/article/20261115500070" },
-                { "publisher": "전북일보", "title": "[의문투성이 진안 홍삼스파] (중) 핵심 설비 놔두고 엉뚱한 곳 뜯었다…공사비 집행도 의문", "date": "2026-11-16", "url": "https://www.jjan.kr/article/20261116500140" }
+                {
+                  "publisher": "전북도민일보",
+                  "title": "진안군, 호남의 관광 지형 송두리째 바꾼다",
+                  "date": "2026-03-30",
+                  "url": "https://www.domin.co.kr/news/articleView.html?idxno=1550266"
+                }
+              ]
+            },
+            {
+              "text": "리모델링 구상(진안군, 2026-04-07) — 초대형 홍삼탕·노천 인피니티풀, 루프탑 인터랙티브 사우나, 홍삼 드링크 바, 진안 로컬 상품 쇼룸, 체험 프로그램, 다국어 키오스크·안내판 등 체험형 웰니스 공간으로 전환.",
+              "sources": [
+                {
+                  "publisher": "파이낸셜뉴스(뉴스1)",
+                  "title": "진안군 홍삼스파, 체험형 공간으로 탈바꿈…‘MZ세대·글로벌’ 공략",
+                  "date": "2026-04-07",
+                  "url": "https://www.fnnews.com/news/202604071414544341"
+                }
+              ]
+            },
+            {
+              "text": "홍삼빌 새단장·재개장(진안군, 2025-10-24) — 홍삼빌이 4개월간 새단장을 마치고 재개장. 반려동물 동반(펫 프렌들리) 호텔로 전환하고 1층에 진안형 워케이션 센터, 야외에 핀란드식 사우나를 조성. HLB F&B가 4억 원을 투자하고 기존 근무자 100% 고용 승계.",
+              "sources": [
+                {
+                  "publisher": "뉴스핌",
+                  "title": "진안군 ‘홍삼빌’ 재개장…반려동물 동반 호텔 변신",
+                  "date": "2025-10-24",
+                  "url": "https://www.newspim.com/news/view/20251024000360"
+                },
+                {
+                  "publisher": "파이낸셜뉴스(뉴시스)",
+                  "title": "숙박시설 ‘홍삼빌’, 넉달간 새단장→재개장…‘펫프랜들리’",
+                  "date": "2025-10-24",
+                  "url": "https://www.fnnews.com/news/202510241723029205"
+                },
+                {
+                  "publisher": "전북일보",
+                  "title": "진안군 위탁운영 공모 홍삼빌, 반려동물친화형 ‘펫 프랜들리 호텔’로 재탄생",
+                  "date": "2025-10-26",
+                  "url": "https://www.jjan.kr/article/20251026580071"
+                }
+              ]
+            },
+            {
+              "text": "홍삼빌 운영 현황(HLB F&B, 2026-11-06) — 홍삼빌호텔 구글 평점이 2025년 10월 말 3.5점에서 4.7점으로 오르고 리뷰는 82개에서 255개로 늘어 호남권 300여 개 호텔 가운데 가장 높은 평점이라고 회사 측은 설명. 43개 객실을 반려견 동반 10실, 마이산 전망 14실 등으로 재구성하고 약 13명의 인력으로 운영. 2027년 말까지 리뷰 500개·평점 4.8점이 목표.",
+              "sources": [
+                {
+                  "publisher": "IT Times",
+                  "title": "HLB F&B, 홍삼빌호텔 위탁운영 1년만에 고객평가 ‘120위→1위’",
+                  "date": "2026-11-06",
+                  "url": "https://www.ittimes.com/news/articleView.html?idxno=87855"
+                },
+                {
+                  "publisher": "스포탈코리아",
+                  "title": "‘홍삼빌호텔’ 고객평가 120위서 1위로…HLB F&B 운영 혁신 성과",
+                  "date": "2026-11-06",
+                  "url": "https://www.sportalkorea.com/news/articleView.html?idxno=2025052909553679987"
+                }
               ]
             }
           ]
         },
         {
           "key": "con",
-          "label": "우려·비판 측",
-          "note": "수탁업체와 지역사회가 제기한 문제.",
+          "label": "반대·우려 측",
+          "note": "수탁업체·주민통신원·지역사회가 제기한 우려와 요구.",
           "items": [
+            {
+              "text": "B tv 주민통신원(2026-04-14) — 하얏트는 직접 투자하지 않고 브랜드와 운영만 제공하는 구조이며 실제 운영은 HLB에프앤비가 맡을 예정. 확인된 투자 규모는 기존 시설 리모델링 약 4억 원 수준. 신규 호텔 건립 비용의 부담 주체와 재원 구조가 공개되지 않았고, 토지 제공·기반시설 설치·세제 감면 등 지자체 지원 여부도 자료가 없다는 지적. 도로와 상하수도 같은 기반시설은 공공이 부담하는 경우가 많아 공공 재정 투입 가능성을 배제하기 어렵다는 입장.",
+              "sources": [
+                {
+                  "publisher": "B tv news",
+                  "title": "[주민통신원] 진안 ‘하얏트 호텔’, 깜깜이 추진?",
+                  "date": "2026-04-14",
+                  "url": "https://news.skbroadband.com/news/articleView.html?idxno=224183"
+                }
+              ]
+            },
+            {
+              "text": "B tv 주민통신원(2026-04-14) — 진안군의회 산업건설위원회가 ‘진안군 하얏트 브랜드 제휴를 위한 업무협약동의안’을 의결했지만 전체 회의 시간은 약 35분이었고 한 명의 의원이 25분간 사업 관련 질의를 했을 뿐이었다고 전함. 총사업비 규모, 투자 주체, 공공 재정 투입 여부, 적자 발생 시 책임 구조, 사업자 선정 방식, 경제성 분석 근거가 충분히 다뤄지지 않았다는 지적. 시민사회는 협약서·사업 구조·재원 계획·경제성 분석 자료의 공개를 요구.",
+              "sources": [
+                {
+                  "publisher": "B tv news",
+                  "title": "[주민통신원] 진안 ‘하얏트 호텔’, 깜깜이 추진?",
+                  "date": "2026-04-14",
+                  "url": "https://news.skbroadband.com/news/articleView.html?idxno=224183"
+                }
+              ]
+            },
             {
               "text": "수탁업체(HLB에프앤비) — 보일러 3대 중 1대 고장, 천장 누수, 욕조 수평 불량, 루프탑 타일 안전성 등 하자로 정상 영업이 어렵다는 입장. 보일러가 추가로 고장 나면 영업 중단이 불가피하다고 우려.",
               "sources": [
-                { "publisher": "전북일보", "title": "[의문투성이 진안 홍삼스파] (상) 리모델링 부실공사 의혹", "date": "2026-11-15", "url": "https://www.jjan.kr/article/20261115500070" },
-                { "publisher": "전북일보", "title": "[의문투성이 진안 홍삼스파] (하) 고장난 보일러 수리 안해주고 개장 요구…진안군 책임 논란", "date": "2026-11-18", "url": "https://www.jjan.kr/article/20261118500053" }
+                {
+                  "publisher": "전북일보",
+                  "title": "[의문투성이 진안 홍삼스파] (상) 리모델링 부실공사 의혹",
+                  "date": "2026-11-15",
+                  "url": "https://www.jjan.kr/article/20261115500070"
+                },
+                {
+                  "publisher": "전북일보",
+                  "title": "[의문투성이 진안 홍삼스파] (하) 고장난 보일러 수리 안해주고 개장 요구…진안군 책임 논란",
+                  "date": "2026-11-18",
+                  "url": "https://www.jjan.kr/article/20261118500053"
+                }
               ]
             },
             {
               "text": "수탁업체 — 당초 공사 대상에서 제외한 공간이 사전 협의 없이 변경 시공됐고, 탄산스파·효소찜질방 등 5~6개 시설 설치 제안이 반영되지 않았다고 주장.",
               "sources": [
-                { "publisher": "전북일보", "title": "[의문투성이 진안 홍삼스파] (중) 핵심 설비 놔두고 엉뚱한 곳 뜯었다…공사비 집행도 의문", "date": "2026-11-16", "url": "https://www.jjan.kr/article/20261116500140" }
+                {
+                  "publisher": "전북일보",
+                  "title": "[의문투성이 진안 홍삼스파] (중) 핵심 설비 놔두고 엉뚱한 곳 뜯었다…공사비 집행도 의문",
+                  "date": "2026-11-16",
+                  "url": "https://www.jjan.kr/article/20261116500140"
+                }
               ]
             },
             {
-              "text": "지역사회 — 사업계획서·설계 변경 내역·공사비 집행 명세·군의회 의결 및 준공검사 자료 공개, 위법·특혜 여부 규명, 감사·수사 요구.",
+              "text": "지역사회 — 사업계획서·설계 변경 내역·공사비 집행 명세·군의회 의결 및 준공검사 자료 공개를 요구하고, 추가 공사비 집행 과정의 위법·특혜 여부를 규명해 감사·수사로 책임을 물어야 한다는 목소리가 나옴.",
               "sources": [
-                { "publisher": "전북일보", "title": "[의문투성이 진안 홍삼스파] (중) 핵심 설비 놔두고 엉뚱한 곳 뜯었다…공사비 집행도 의문", "date": "2026-11-16", "url": "https://www.jjan.kr/article/20261116500140" }
+                {
+                  "publisher": "전북일보",
+                  "title": "[의문투성이 진안 홍삼스파] (중) 핵심 설비 놔두고 엉뚱한 곳 뜯었다…공사비 집행도 의문",
+                  "date": "2026-11-16",
+                  "url": "https://www.jjan.kr/article/20261116500140"
+                }
               ]
             },
             {
-              "text": "지역사회 — 45억 원이 투입된 사업에 추가 예산이 들어갈 가능성과, 부실시공 하자를 새 예산으로 바로잡는 것에 대한 비판. 일각에서는 “하루라도 빨리 폐쇄하는 게 정답”이라는 견해도 나옴.",
+              "text": "지역사회 — 45억 원이 투입된 사업에 추가 예산이 들어갈 가능성과, 공사 하자를 새 예산으로 바로잡는 것에 대한 비판. 일각에서는 “하루라도 빨리 폐쇄하는 게 정답”이라는 견해도 나옴.",
               "sources": [
-                { "publisher": "전북일보", "title": "[의문투성이 진안 홍삼스파] (하) 고장난 보일러 수리 안해주고 개장 요구…진안군 책임 논란", "date": "2026-11-18", "url": "https://www.jjan.kr/article/20261118500053" }
+                {
+                  "publisher": "전북일보",
+                  "title": "[의문투성이 진안 홍삼스파] (하) 고장난 보일러 수리 안해주고 개장 요구…진안군 책임 논란",
+                  "date": "2026-11-18",
+                  "url": "https://www.jjan.kr/article/20261118500053"
+                }
               ]
             }
           ]
@@ -708,24 +1573,124 @@
         {
           "key": "admin",
           "label": "행정·의회",
-          "note": "진안군의회가 행정사무감사 등에서 밝힌 입장·조치.",
+          "note": "진안군과 진안군의회가 공식 석상에서 밝힌 입장·조치.",
           "items": [
+            {
+              "text": "진안군(2026-03-20) — 브랜드 제휴 업무협약 체결 공식 발표. 군 관계자는 “이번 협약은 단순한 호텔 유치를 넘어, 진안이 세계가 주목하는 체류형 관광 거점도시로 도약하는 첫걸음이자, 지역의 새로운 랜드마크로 거듭나는 계기가 될 것”이라고 밝혔다.",
+              "sources": [
+                {
+                  "publisher": "뉴스로(전북진안군 보도자료)",
+                  "title": "진안군·하얏트 브랜드 제휴 업무협약 체결",
+                  "date": "2026-03-20",
+                  "url": "https://www.newsro.kr/articles/1662166"
+                },
+                {
+                  "publisher": "연합뉴스",
+                  "title": "진안군·하얏트 브랜드 제휴…마이산에 하얏트호텔 건립",
+                  "date": "2026-03-20",
+                  "url": "https://www.yna.co.kr/view/AKR20260320112400055"
+                }
+              ]
+            },
+            {
+              "text": "진안군의회(2026-03-17) — 제305회 임시회 회의록의 부의안건 목록에 ‘진안군-하얏트 브랜드 제휴를 위한 업무협약 동의안’이 올라 있다. 이 임시회에서 산업건설위원회는 안건 8건을 심의해 7건을 원안 가결했다.",
+              "sources": [
+                {
+                  "publisher": "진안군의회 회의록",
+                  "title": "제9대 제305회 제1차 송전선로대책특별위원회 회의록 화면 부의안건 목록 (2026.03.17)",
+                  "date": "2026-03-17",
+                  "url": "https://council.jinan.go.kr/viewer/minutes.do?uid=2843"
+                },
+                {
+                  "publisher": "파이낸셜뉴스(뉴스1)",
+                  "title": "진안군의회, 제305회 임시회 폐회…16개 안건 심사",
+                  "date": "2026-03-19",
+                  "url": "https://www.fnnews.com/news/202603191437292240"
+                }
+              ]
+            },
+            {
+              "text": "진안군(2026-04-07) — 홍삼스파가 한국관광공사 ‘우수 웰니스 관광지 88선’에 재지정됐다고 발표하고, 전면 리모델링 공사를 진행 중이며 여름에 재개장할 예정이라고 설명했다.",
+              "sources": [
+                {
+                  "publisher": "파이낸셜뉴스(뉴스1)",
+                  "title": "진안군 홍삼스파, 체험형 공간으로 탈바꿈…‘MZ세대·글로벌’ 공략",
+                  "date": "2026-04-07",
+                  "url": "https://www.fnnews.com/news/202604071414544341"
+                }
+              ]
+            },
+            {
+              "text": "진안군(2026-11-15~16) — 보일러 노후화와 교체 필요성은 알고 있었지만 사업비 때문에 제외했다는 설명, 전북일보 보도 이후에는 내구연한을 모른 채 사후에 인지해 교체할 수 없었다는 취지의 입장. 변경 시공은 “수탁업체 측의 요청이 있어서”라는 설명, 3억 원대 추가 공사비는 “공사를 일단 진행시켰고 … 의회의 사후 승인을 받았다”는 설명.",
+              "sources": [
+                {
+                  "publisher": "전북일보",
+                  "title": "[의문투성이 진안 홍삼스파] (상) 리모델링 부실공사 의혹",
+                  "date": "2026-11-15",
+                  "url": "https://www.jjan.kr/article/20261115500070"
+                },
+                {
+                  "publisher": "전북일보",
+                  "title": "[의문투성이 진안 홍삼스파] (중) 핵심 설비 놔두고 엉뚱한 곳 뜯었다…공사비 집행도 의문",
+                  "date": "2026-11-16",
+                  "url": "https://www.jjan.kr/article/20261116500140"
+                }
+              ]
+            },
+            {
+              "text": "진안군(2026-11-18) — 보일러는 연차적으로 교체하고 우선 개장해야 한다는 입장. 군 관계자는 “이전 업체는 이런 상태로 영업했는데 새로운 업체는 왜 못 한다는 것인가”라는 입장을 보였다.",
+              "sources": [
+                {
+                  "publisher": "전북일보",
+                  "title": "[의문투성이 진안 홍삼스파] (하) 고장난 보일러 수리 안해주고 개장 요구…진안군 책임 논란",
+                  "date": "2026-11-18",
+                  "url": "https://www.jjan.kr/article/20261118500053"
+                }
+              ]
+            },
             {
               "text": "진안군의회(2026-11-17 행정사무감사) — 이루라 의원의 질책. 해당 부서장은 “이제라도 업체와 시설을 둘러보며 시설을 보강하겠다”고 답변.",
               "sources": [
-                { "publisher": "전북일보", "title": "[의문투성이 진안 홍삼스파] (하) 고장난 보일러 수리 안해주고 개장 요구…진안군 책임 논란", "date": "2026-11-18", "url": "https://www.jjan.kr/article/20261118500053" }
+                {
+                  "publisher": "전북일보",
+                  "title": "[의문투성이 진안 홍삼스파] (하) 고장난 보일러 수리 안해주고 개장 요구…진안군 책임 논란",
+                  "date": "2026-11-18",
+                  "url": "https://www.jjan.kr/article/20261118500053"
+                },
+                {
+                  "publisher": "진안군의회 인터넷방송",
+                  "title": "제310회 제7차 행정사무감사특별위원회 (2026.11.17)",
+                  "date": "2026-11-17",
+                  "url": "https://livecouncil.jinan.go.kr/broadcast/caster/player/vodplayer.html?midx=38"
+                }
               ]
             },
             {
               "text": "진안군의회 관계자(2026-11-16) — 공사를 이미 시작했거나 완료해 놓고 의회 승인 절차를 밟았다면 큰 문제라며, 사실이라면 강력한 상응 조치를 취하겠다는 입장.",
               "sources": [
-                { "publisher": "전북일보", "title": "[의문투성이 진안 홍삼스파] (중) 핵심 설비 놔두고 엉뚱한 곳 뜯었다…공사비 집행도 의문", "date": "2026-11-16", "url": "https://www.jjan.kr/article/20261116500140" }
+                {
+                  "publisher": "전북일보",
+                  "title": "[의문투성이 진안 홍삼스파] (중) 핵심 설비 놔두고 엉뚱한 곳 뜯었다…공사비 집행도 의문",
+                  "date": "2026-11-16",
+                  "url": "https://www.jjan.kr/article/20261116500140"
+                }
               ]
             },
             {
               "text": "진안군의회(2026-12-18) — 제310회 제2차 정례회 폐회. 행정사무감사특별위원회는 시정 44건·개선 219건·검토 203건 등 모두 466건의 지적사항을 도출했다.",
               "sources": [
-                { "publisher": "아이뉴스24", "title": "진안군의회, 44일간 정례회 마무리·행감 466건 지적", "date": "2026-12-18", "url": "https://www.inews24.com/view/2038978" }
+                {
+                  "publisher": "아이뉴스24",
+                  "title": "진안군의회, 44일간 정례회 마무리·행감 466건 지적",
+                  "date": "2026-12-18",
+                  "url": "https://www.inews24.com/view/2038978"
+                },
+                {
+                  "publisher": "프레시안",
+                  "title": "진안군의회, 2027년 예산 6081억 확정… ‘전북쌀 개선’ 등 28억 삭감",
+                  "date": "2026-12-18",
+                  "url": "https://www.pressian.com/pages/articles/2026121811435712377"
+                }
               ]
             }
           ]

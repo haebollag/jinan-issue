@@ -9,7 +9,7 @@
   5-0. ①안 컴팩트 카드 — 카드 3장 844px 첫 화면 노출, 높이 ~136px(≤150), one_liner 원문·말줄임 없음,
        기록 N건 · 출처 M곳 · 원형 › 버튼, 안내 카드 첫 화면 노출, 금지 표현 0건
   5-1. 상단 진안신문 링크 — 문구·href·target·rel, 1줄, 배너 바로 아래
-  6. 증거 스크린샷: preview/live_issue_compact_mobile.png(· _dark) · live_issue_mobile.png · live_issue_timeline.png · live_issue_desktop.png · live_issue_janews_bar.png
+  6. 증거 스크린샷: preview/live_issue_compact_mobile.png(· _dark) · live_issue_spa_hyatt_mobile.png · live_issue_spa_hyatt_detail.png · live_issue_mobile.png · live_issue_timeline.png · live_issue_desktop.png · live_issue_janews_bar.png
 """
 BANNED = ["졸속", "강행", "무책임", "파행", "날치기", "밀실", "꼼수", "혈세", "먹튀", "무법천지"]
 CARD_MAX = 150  # 컴팩트 카드 최대 높이(px) — 목표 ~136px
@@ -214,6 +214,7 @@ def main():
         lhits = [w for w in BANNED if w in page.inner_text("body")]
         t.ok(not lhits, f"라이브: 금지 가치판단 표현 0건 ({lhits})")
         page.screenshot(path=os.path.join(PREVIEW, "live_issue_compact_mobile.png"))
+        page.screenshot(path=os.path.join(PREVIEW, "live_issue_spa_hyatt_mobile.png"))
         page.screenshot(path=os.path.join(PREVIEW, "live_issue_mobile.png"))
         t.ok(not errs, f"라이브 목록 콘솔 오류 0 ({errs[:2]})")
 
@@ -226,6 +227,18 @@ def main():
         t.ok(page.locator(".tl-item .src-link").count() >= len(issues[0]["timeline"]), "라이브: 노드마다 원문 링크")
         t.ok(overflow(page) <= 0, f"라이브 상세 넘침 0 ({overflow(page)})")
         page.screenshot(path=os.path.join(PREVIEW, "live_issue_timeline.png"))
+
+        # 홍삼스파·홍삼빌·하얏트 통합 현안 상세 (전체 타임라인)
+        spa = [x for x in issues if x["id"] == "hongsamspa"][0]
+        page.goto(BASE + "/#issue=hongsamspa", wait_until="networkidle")
+        page.wait_for_selector(".tl-item")
+        page.wait_for_timeout(300)
+        t.ok("#issue=hongsamspa" in page.url, "라이브: 홍삼스파·하얏트 해시 라우팅")
+        t.ok(page.locator(".detail-head h1").inner_text() == spa["title"], "라이브: 홍삼스파·하얏트 상세 제목")
+        t.ok(page.locator(".tl-item").count() == len(spa["timeline"]), f"라이브: 홍삼스파·하얏트 타임라인 {len(spa['timeline'])}건")
+        t.ok(any("하얏트" in x for x in page.locator(".tl-text").all_inner_texts()), "라이브: 하얏트 타임라인 항목 표시")
+        t.ok(overflow(page) <= 0, f"라이브: 홍삼스파·하얏트 상세 넘침 0 ({overflow(page)})")
+        page.screenshot(path=os.path.join(PREVIEW, "live_issue_spa_hyatt_detail.png"), full_page=True)
 
         # 입장 정리 · 출처
         page.locator("#tab-stances").click(); page.wait_for_selector(".stance-card"); page.wait_for_timeout(200)
