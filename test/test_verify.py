@@ -4,6 +4,8 @@
 검증 항목
   1. 데이터: issues.json 중립성·출처 원칙 (scripts/validate_data.py)
   2. 390×844 라이트/다크, 1280×800 — 목록 렌더, 콘솔/페이지 오류 0, 가로 넘침 0px
+  2-1. 상단 진안신문 링크 — 중립성 배너 바로 아래 1줄, 문구·href·target·rel,
+       모바일 라이트/다크·PC 1줄 유지, 배경·강조색(인디고), 상세에서도 유지
   3. 상세(#issue=<id>) — 타임라인 노드·날짜·유형 배지·사실 문장·원문 링크, 최신 노드 강조
   4. 탭 전환 — 타임라인 | 입장 정리(찬성·반대·행정 3카드) | 출처 모아보기(유형별 묶음·중복 제거)
   5. 정렬 전환 — 최신순/과거순
@@ -83,6 +85,21 @@ def overflow(page):
     return page.evaluate("() => document.scrollingElement.scrollWidth - window.innerWidth")
 
 
+def text_block_height(page, sel):
+    """요소 안 텍스트가 차지하는 세로 범위(px) — 한 줄이면 글자 높이 정도(≤ 22px)"""
+    return page.evaluate("""(sel) => {
+        const el = document.querySelector(sel);
+        if (!el) return -1;
+        const r = document.createRange();
+        r.selectNodeContents(el);
+        let top = Infinity, bottom = -Infinity;
+        for (const rect of r.getClientRects()) {
+            if (rect.width > 0 && rect.height > 0) { top = Math.min(top, rect.top); bottom = Math.max(bottom, rect.bottom); }
+        }
+        return bottom > top ? Math.round(bottom - top) : 0;
+    }""", sel)
+
+
 def shot(page, name):
     page.screenshot(path=os.path.join(PREVIEW, name))
 
@@ -123,6 +140,31 @@ def main():
             t.ok(it["timeline"][-1]["text"][:18] in txt.replace("\n", " ").replace("  ", " ") or "최신" in txt or len(txt) > 60,
                  f"최근 1줄 미리보기 {it['id']}")
         t.ok("제보" in page.inner_text("body") and "정정" in page.inner_text("body"), "제보·정정 안내")
+
+        # ── 2-1. 상단 진안신문 링크 (모바일 라이트) ────────────
+        print("== 2-1. 상단 진안신문 링크")
+        nb = page.locator("#janewsBar")
+        t.ok(nb.count() == 1, "진안신문 링크 1개")
+        t.ok(nb.is_visible(), "진안신문 링크 보임")
+        t.ok(nb.get_attribute("href") == "https://www.janews.co.kr/", f"href https://www.janews.co.kr/ ({nb.get_attribute('href')})")
+        t.ok(nb.get_attribute("target") == "_blank", "target=_blank")
+        nrel = (nb.get_attribute("rel") or "").split()
+        t.ok("noopener" in nrel and "noreferrer" in nrel, f"rel=noopener noreferrer ({nb.get_attribute('rel')})")
+        ntxt = " ".join(nb.inner_text().split())
+        t.ok(ntxt == "진안 소식은 진안신문에서 ↗", f"문구 '진안 소식은 진안신문에서 ↗' ({ntxt!r})")
+        nh = text_block_height(page, "#janewsBar")
+        t.ok(0 < nh <= 22, f"모바일 390: 1줄 ({nh}px)")
+        bb = nb.bounding_box(); bn = page.locator(".banner").bounding_box()
+        t.ok(bb and bn and abs(bb["y"] - (bn["y"] + bn["height"])) < 1, "중립성 배너 바로 아래")
+        t.ok(bb and bb["height"] <= 36, f"슬림 높이 ({bb['height']:.1f}px <= 36)")
+        t.ok(bb and bb["width"] == 390, f"가로 꽉 채움 ({bb['width']}px)")
+        nbg = nb.evaluate("e => getComputedStyle(e).backgroundColor")
+        t.ok(nbg == "rgb(255, 255, 255)", f"라이트 배경 화이트 (#FFFFFF) ({nbg})")
+        ncol = nb.locator("b").evaluate("e => getComputedStyle(e).color")
+        t.ok(ncol == "rgb(59, 52, 196)", f"진안신문 강조 인디고 (#3B34C4) ({ncol})")
+        nfs = nb.evaluate("e => parseFloat(getComputedStyle(e).fontSize)")
+        t.ok(nfs <= 13, f"작은 글자 ({nfs}px)")
+
         t.ok(overflow(page) <= 0, f"모바일 목록 가로 넘침 0px ({overflow(page)})")
         t.ok(not errors, f"모바일 목록 콘솔 오류 0 ({errors[:2]})")
         shot(page, "local_list_mobile.png")
@@ -136,6 +178,7 @@ def main():
         page.wait_for_timeout(200)
         t.ok("#issue=observatory" in page.url, "해시 라우팅 #issue=observatory")
         t.ok("마이산 목조전망대 추진" in page.locator(".detail-head h1").inner_text(), "상세 제목")
+        t.ok(page.locator("#janewsBar").is_visible(), "상세에서도 상단 진안신문 링크 유지")
         tl = ISSUES[0]["timeline"]
         t.ok(page.locator(".tl-item").count() == len(tl), f"타임라인 노드 {len(tl)}개")
         first = page.locator(".tl-item").first
@@ -230,6 +273,13 @@ def main():
         t.ok(overflow(pd) <= 0, f"다크 목록 넘침 0 ({overflow(pd)})")
         bg = pd.evaluate("() => getComputedStyle(document.body).backgroundColor")
         t.ok(bg == "rgb(16, 18, 22)", f"다크 배경 #101216 ({bg})")
+        t.ok(pd.locator("#janewsBar").is_visible(), "다크: 진안신문 링크 보임")
+        dnh = text_block_height(pd, "#janewsBar")
+        t.ok(0 < dnh <= 22, f"다크: 진안신문 링크 1줄 ({dnh}px)")
+        dbg = pd.locator("#janewsBar").evaluate("e => getComputedStyle(e).backgroundColor")
+        t.ok(dbg == "rgb(25, 28, 34)", f"다크 배경 표면색 (#191C22) ({dbg})")
+        dcol = pd.locator("#janewsBar b").evaluate("e => getComputedStyle(e).color")
+        t.ok(dcol == "rgb(165, 180, 252)", f"다크 강조 인디고 (#A5B4FC) ({dcol})")
         shot(pd, "local_list_mobile_dark.png")
         pd.goto(BASE + "/#issue=observatory", wait_until="networkidle"); pd.wait_for_selector(".tl-item"); pd.wait_for_timeout(200)
         t.ok(overflow(pd) <= 0, f"다크 상세 넘침 0 ({overflow(pd)})")
@@ -239,6 +289,12 @@ def main():
 
         ctxw, pw_, errw = open_page(browser, 1280, 800, "light")
         t.ok(pw_.locator(".issue-card").count() == len(ISSUES), "데스크톱: 카드 3장")
+        t.ok(pw_.locator("#janewsBar").is_visible(), "데스크톱: 진안신문 링크 보임")
+        wnh = text_block_height(pw_, "#janewsBar")
+        t.ok(0 < wnh <= 24, f"데스크톱: 진안신문 링크 1줄 ({wnh}px)")
+        t.ok(pw_.locator("#janewsBar").get_attribute("href") == "https://www.janews.co.kr/", "데스크톱: href")
+        wbb = pw_.locator("#janewsBar").bounding_box()
+        t.ok(wbb and abs((wbb["x"] + wbb["width"] / 2) - 640) < 1, "데스크톱: 가로 가운데 정렬")
         t.ok(overflow(pw_) <= 0, f"데스크톱 목록 넘침 0 ({overflow(pw_)})")
         shot(pw_, "local_list_desktop.png")
         pw_.goto(BASE + "/#issue=observatory", wait_until="networkidle"); pw_.wait_for_selector(".tl-item"); pw_.wait_for_timeout(200)
@@ -353,6 +409,8 @@ def main():
         mf = page.request.get(BASE + "/manifest.json").json()
         t.ok(mf["name"] == "진안 현안 추적" and mf["display"] == "standalone", "manifest 이름·standalone")
         t.ok(len(mf["icons"]) == 3, "manifest 아이콘 3종(any 2 + maskable)")
+        swtxt = page.request.get(BASE + "/sw.js").text()
+        t.ok("jinan-issue-v2" in swtxt, "서비스워커 캐시 버전 v2")
         page.wait_for_timeout(1200)
         sw_state = page.evaluate("""async () => {
             const reg = await navigator.serviceWorker.getRegistration();

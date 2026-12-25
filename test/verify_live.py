@@ -6,7 +6,8 @@
   3. data/issues.json 200 · no-store · 로컬과 동일 (sha256) · 구조 검증
   4. 정적 자산(manifest·아이콘 5종·sw.js) 200
   5. Playwright: 390×844 라이트/다크, 1280×800 — 목록·상세·탭 전환·홈 화면에 추가 배너·시트, 콘솔 오류 0, 가로 넘침 0
-  6. 증거 스크린샷: preview/live_issue_mobile.png · live_issue_timeline.png · live_issue_desktop.png
+  5-1. 상단 진안신문 링크 — 문구·href·target·rel, 1줄, 배너 바로 아래
+  6. 증거 스크린샷: preview/live_issue_mobile.png · live_issue_timeline.png · live_issue_desktop.png · live_issue_janews_bar.png
 """
 import hashlib
 import json
@@ -82,6 +83,20 @@ def overflow(page):
     return page.evaluate("() => document.scrollingElement.scrollWidth - window.innerWidth")
 
 
+def text_block_height(page, sel):
+    return page.evaluate("""(sel) => {
+        const el = document.querySelector(sel);
+        if (!el) return -1;
+        const r = document.createRange();
+        r.selectNodeContents(el);
+        let top = Infinity, bottom = -Infinity;
+        for (const rect of r.getClientRects()) {
+            if (rect.width > 0 && rect.height > 0) { top = Math.min(top, rect.top); bottom = Math.max(bottom, rect.bottom); }
+        }
+        return bottom > top ? Math.round(bottom - top) : 0;
+    }""", sel)
+
+
 def main():
     print("== 1. TLS · HTTP")
     try:
@@ -151,6 +166,20 @@ def main():
         ctx, page, errs = open_page(390, 844, "light")
         t.ok(page.locator(".issue-card").count() == len(issues), "라이브: 현안 카드")
         t.ok("의견 없이" in page.locator(".banner").inner_text(), "라이브: 중립성 배너")
+        nb = page.locator("#janewsBar")
+        t.ok(nb.count() == 1 and nb.is_visible(), "라이브: 진안신문 링크 보임")
+        t.ok(nb.get_attribute("href") == "https://www.janews.co.kr/", f"라이브: href ({nb.get_attribute('href')})")
+        t.ok(nb.get_attribute("target") == "_blank", "라이브: target=_blank")
+        lrel = (nb.get_attribute("rel") or "").split()
+        t.ok("noopener" in lrel and "noreferrer" in lrel, f"라이브: rel=noopener noreferrer ({nb.get_attribute('rel')})")
+        ltxt = " ".join(nb.inner_text().split())
+        t.ok(ltxt == "진안 소식은 진안신문에서 ↗", f"라이브: 문구 ({ltxt!r})")
+        lnh = text_block_height(page, "#janewsBar")
+        t.ok(0 < lnh <= 22, f"라이브: 진안신문 링크 1줄 ({lnh}px)")
+        nbb = nb.bounding_box(); bnb = page.locator(".banner").bounding_box()
+        t.ok(nbb and bnb and abs(nbb["y"] - (bnb["y"] + bnb["height"])) < 1, "라이브: 중립성 배너 바로 아래")
+        page.screenshot(path=os.path.join(PREVIEW, "live_issue_janews_bar.png"),
+                        clip={"x": 0, "y": 0, "width": 390, "height": 300})
         t.ok(overflow(page) <= 0, f"라이브 목록 모바일 넘침 0 ({overflow(page)})")
         t.ok(page.locator("#installBar").is_visible(), "라이브: 홈 화면에 추가 배너")
         page.screenshot(path=os.path.join(PREVIEW, "live_issue_mobile.png"))
@@ -185,6 +214,11 @@ def main():
         # 모바일 다크
         ctx, page, errs = open_page(390, 844, "dark")
         t.ok(page.locator(".issue-card").count() == len(issues), "라이브 다크: 카드")
+        t.ok(page.locator("#janewsBar").is_visible(), "라이브 다크: 진안신문 링크 보임")
+        dnh = text_block_height(page, "#janewsBar")
+        t.ok(0 < dnh <= 22, f"라이브 다크: 진안신문 링크 1줄 ({dnh}px)")
+        page.screenshot(path=os.path.join(PREVIEW, "live_issue_janews_bar_dark.png"),
+                        clip={"x": 0, "y": 0, "width": 390, "height": 300})
         t.ok(overflow(page) <= 0, f"라이브 다크 넘침 0 ({overflow(page)})")
         page.screenshot(path=os.path.join(PREVIEW, "live_issue_mobile_dark.png"))
         t.ok(not errs, f"라이브 다크 콘솔 오류 0 ({errs[:2]})")
@@ -193,6 +227,9 @@ def main():
         # 데스크톱
         ctx, page, errs = open_page(1280, 800, "light")
         t.ok(page.locator(".issue-card").count() == len(issues), "라이브 데스크톱: 카드")
+        t.ok(page.locator("#janewsBar").is_visible(), "라이브 데스크톱: 진안신문 링크 보임")
+        wnh = text_block_height(page, "#janewsBar")
+        t.ok(0 < wnh <= 24, f"라이브 데스크톱: 진안신문 링크 1줄 ({wnh}px)")
         t.ok(overflow(page) <= 0, f"라이브 데스크톱 넘침 0 ({overflow(page)})")
         page.screenshot(path=os.path.join(PREVIEW, "live_issue_desktop.png"))
         page.goto(BASE + "/#issue=transmission", wait_until="networkidle"); page.wait_for_selector(".tl-item"); page.wait_for_timeout(300)
