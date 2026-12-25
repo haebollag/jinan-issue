@@ -128,7 +128,7 @@ def main():
     print("== 2. index.html = 로컬 배포본")
     local = open(os.path.join(ROOT, "index.html"), "rb").read()
     t.ok(sha(body) == sha(local), f"index.html sha256 일치 ({sha(body)[:12]} vs {sha(local)[:12]})")
-    t.ok(("진안 현안 " + "추적").encode() not in body, "구 명칭(진안 현안 추적) 잔여 0건 (index.html)")
+    t.ok(("진안 현안 " + "추적").encode() not in body, "index.html 구 명칭 잔여 0건")
     t.ok(b"<title>\xec\xa7\x84\xec\x95\x88 \xed\x98\x84\xec\x95\x88 \xeb\x94\xb0\xeb\x9d\xbc\xea\xb0\x80\xea\xb8\xb0</title>" in body, "title 진안 현안 따라가기")
 
     print("== 3. data/issues.json")
