@@ -6,9 +6,13 @@
   3. data/issues.json 200 · no-store · 로컬과 동일 (sha256) · 구조 검증
   4. 정적 자산(manifest·아이콘 5종·sw.js) 200
   5. Playwright: 390×844 라이트/다크, 1280×800 — 목록·상세·탭 전환·홈 화면에 추가 배너·시트, 콘솔 오류 0, 가로 넘침 0
+  5-0. ①안 컴팩트 카드 — 카드 3장 844px 첫 화면 노출, 높이 ~136px(≤150), one_liner 원문·말줄임 없음,
+       기록 N건 · 출처 M곳 · 원형 › 버튼, 안내 카드 첫 화면 노출, 금지 표현 0건
   5-1. 상단 진안신문 링크 — 문구·href·target·rel, 1줄, 배너 바로 아래
-  6. 증거 스크린샷: preview/live_issue_mobile.png · live_issue_timeline.png · live_issue_desktop.png · live_issue_janews_bar.png
+  6. 증거 스크린샷: preview/live_issue_compact_mobile.png(· _dark) · live_issue_mobile.png · live_issue_timeline.png · live_issue_desktop.png · live_issue_janews_bar.png
 """
+BANNED = ["졸속", "강행", "무책임", "파행", "날치기", "밀실", "꼼수", "혈세", "먹튀", "무법천지"]
+CARD_MAX = 150  # 컴팩트 카드 최대 높이(px) — 목표 ~136px
 import hashlib
 import json
 import os
@@ -188,6 +192,28 @@ def main():
                         clip={"x": 0, "y": 0, "width": 390, "height": 300})
         t.ok(overflow(page) <= 0, f"라이브 목록 모바일 넘침 0 ({overflow(page)})")
         t.ok(page.locator("#installBar").is_visible(), "라이브: 홈 화면에 추가 배너")
+
+        # ①안 컴팩트 카드
+        lcards = page.locator(".issue-card")
+        t.ok(lcards.count() == len(issues), f"라이브: 컴팩트 카드 {len(issues)}장")
+        lb = [lcards.nth(i).bounding_box() for i in range(lcards.count())]
+        for i, bx in enumerate(lb):
+            bottom = round(bx["y"] + bx["height"]) if bx else None
+            t.ok(bx and bx["y"] >= 0 and bx["y"] + bx["height"] <= 844,
+                 f"라이브: 카드{i+1} 844px 첫 화면 안에 통째로 (top={round(bx['y']) if bx else None}, bottom={bottom})")
+            t.ok(bx and 110 <= bx["height"] <= CARD_MAX, f"라이브: 카드{i+1} 컴팩트 높이 ({round(bx['height']) if bx else None}px)")
+        for it in issues:
+            c = page.locator(f'.issue-card[data-issue="{it["id"]}"]')
+            l = c.locator(".ic-line")
+            t.ok(l.count() == 1 and l.inner_text() == it["one_liner"], f"라이브: [{it['id']}] one_liner 원문 그대로")
+            t.ok(l.evaluate("e => e.scrollWidth - e.clientWidth") <= 1, f"라이브: [{it['id']}] one_liner 말줄임 없이 한 줄")
+            t.ok(f"기록 {len(it['timeline'])}건" in c.inner_text(), f"라이브: [{it['id']}] 기록 {len(it['timeline'])}건")
+            t.ok(c.locator(".ic-go").count() == 1, f"라이브: [{it['id']}] 원형 › 버튼")
+        lib = page.locator(".info-card").first.bounding_box()
+        t.ok(lib and lib["y"] < 844, f"라이브: '이렇게 정리합니다' 첫 화면 노출 (top={round(lib['y']) if lib else None})")
+        lhits = [w for w in BANNED if w in page.inner_text("body")]
+        t.ok(not lhits, f"라이브: 금지 가치판단 표현 0건 ({lhits})")
+        page.screenshot(path=os.path.join(PREVIEW, "live_issue_compact_mobile.png"))
         page.screenshot(path=os.path.join(PREVIEW, "live_issue_mobile.png"))
         t.ok(not errs, f"라이브 목록 콘솔 오류 0 ({errs[:2]})")
 
@@ -221,6 +247,13 @@ def main():
         ctx, page, errs = open_page(390, 844, "dark")
         t.ok(page.locator(".issue-card").count() == len(issues), "라이브 다크: 카드")
         t.ok(page.locator("#janewsBar").is_visible(), "라이브 다크: 진안신문 링크 보임")
+        dcards = page.locator(".issue-card")
+        for i in range(dcards.count()):
+            bx = dcards.nth(i).bounding_box()
+            t.ok(bx and bx["y"] + bx["height"] <= 844, f"라이브 다크: 카드{i+1} 844px 첫 화면 안 (bottom={round(bx['y']+bx['height']) if bx else None})")
+            t.ok(dcards.nth(i).locator(".ic-line").evaluate("e => e.scrollWidth - e.clientWidth") <= 1, f"라이브 다크: 카드{i+1} one_liner 말줄임 없음")
+        t.ok(page.locator(".ic-line").first.inner_text() == issues[0]["one_liner"], "라이브 다크: one_liner 원문 그대로")
+        page.screenshot(path=os.path.join(PREVIEW, "live_issue_compact_mobile_dark.png"))
         dnh = text_block_height(page, "#janewsBar")
         t.ok(0 < dnh <= 22, f"라이브 다크: 진안신문 링크 1줄 ({dnh}px)")
         page.screenshot(path=os.path.join(PREVIEW, "live_issue_janews_bar_dark.png"),

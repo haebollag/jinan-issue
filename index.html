@@ -126,33 +126,33 @@ button{font-family:inherit; color:inherit}
 .overview b{color:var(--ink); font-weight:800}
 .overview .ov-upd{text-align:right; font-variant-numeric:tabular-nums}
 
-/* ── 현안 카드 ─────────────── */
+/* ── 현안 카드 (①안 컴팩트 요약 카드 — 한 장 약 136px) ─────────────── */
 .cards{display:flex; flex-direction:column; gap:12px}
 .issue-card{display:block; text-decoration:none; background:var(--surface); border:1px solid var(--line); border-radius:18px;
-  padding:16px 16px 14px; box-shadow:var(--card-shadow); transition:border-color .15s ease, transform .15s ease, box-shadow .15s ease; position:relative}
+  padding:13px 15px 12px; box-shadow:var(--card-shadow); transition:border-color .15s ease, transform .15s ease, box-shadow .15s ease; position:relative}
 .issue-card:hover{border-color:var(--indigo-line); box-shadow:0 2px 4px rgba(16,24,40,.05), 0 10px 26px rgba(79,70,229,.10)}
 .issue-card:active{transform:scale(.995)}
-.ic-top{display:flex; align-items:center; gap:8px; margin-bottom:8px}
+.ic-top{display:flex; align-items:center; gap:8px; margin-bottom:5px}
 .status-badge{display:inline-flex; align-items:center; gap:5px; padding:3px 9px; border-radius:999px; background:var(--b-status-bg); color:var(--b-status-ink);
   font-size:11.5px; font-weight:800; letter-spacing:-.01em; white-space:nowrap}
 .status-badge i{width:6px; height:6px; border-radius:50%; background:currentColor; display:block}
 .ic-upd{margin-left:auto; font-size:11.5px; font-weight:600; color:var(--muted); white-space:nowrap; font-variant-numeric:tabular-nums}
 .ic-title{margin:0; font-size:18px; font-weight:800; letter-spacing:-.03em; line-height:1.3}
-.ic-sub{margin:3px 0 0; font-size:12px; font-weight:600; color:var(--muted); letter-spacing:-.01em; line-height:1.4}
-.ic-sum{margin:9px 0 0; font-size:14px; line-height:1.6; color:var(--ink)}
-.ic-meta{display:flex; align-items:center; gap:6px; margin-top:10px; font-size:12px; color:var(--muted); font-weight:600}
+.ic-line{margin:3px 0 0; font-size:13px; font-weight:500; line-height:1.4; letter-spacing:-.01em; color:var(--slate);
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.ic-meta{display:flex; align-items:center; gap:5px; margin-top:10px; font-size:12px; line-height:24px; color:var(--muted); font-weight:600}
 .ic-meta b{color:var(--ink); font-weight:800}
 .ic-meta .sep{opacity:.6}
-.ic-latest{margin-top:10px; padding:9px 11px; border-radius:12px; background:var(--chip); display:flex; gap:8px; align-items:baseline; font-size:12.5px; line-height:1.45}
-.ic-latest-date{flex:none; font-weight:800; color:var(--indigo-ink); font-variant-numeric:tabular-nums; font-size:12px}
-.ic-latest-txt{min-width:0; color:var(--slate); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+.ic-go{margin-left:auto; margin-right:-4px; flex:none; width:24px; height:24px; border-radius:50%; background:var(--chip); color:var(--muted);
+  display:grid; place-items:center}
+.ic-go svg{width:13px; height:13px; display:block}
 @media (min-width:720px){
   .ic-title{font-size:20px}
-  .ic-sum{font-size:14.5px}
+  .ic-line{font-size:14px}
 }
 
 /* ── 안내 카드 ─────────────── */
-.info-card{margin-top:16px; background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:14px 16px; box-shadow:var(--card-shadow)}
+.info-card{margin-top:18px; background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:14px 16px; box-shadow:var(--card-shadow)}
 .info-card h2{margin:0 0 6px; font-size:13.5px; font-weight:800; letter-spacing:-.01em}
 .info-card p{margin:0; font-size:12.5px; line-height:1.6; color:var(--muted)}
 .info-card ul{margin:6px 0 0; padding:0; list-style:none; display:flex; flex-direction:column; gap:4px}
@@ -439,17 +439,16 @@ footer .ghost-btn:hover{background:var(--surface-2); border-color:var(--line-2)}
     html += '<section class="overview" aria-label="요약"><span>현안 <b>' + issues.length + '</b>건</span><span class="ov-upd">마지막 정리 ' + esc(fmtDate(meta.updated_at)) + '</span></section>';
     html += '<div class="cards">';
     issues.forEach(function (it) {
-      var tl = it.timeline.slice().sort(function (a, b) { return dateKey(a.date) < dateKey(b.date) ? -1 : 1; });
-      var latest = tl[tl.length - 1] || { label: '', text: '' };
       var srcCount = sourcesOfIssue(it).length;
+      // 한 줄 요약: one_liner 우선, 없으면 summary 를 한 줄 말줄임으로 대체
+      var line = it.one_liner || it.summary || '';
       html += '<a class="issue-card" href="' + issueHref(it.id, 'timeline') + '" data-issue="' + esc(it.id) + '">' +
         '<div class="ic-top"><span class="status-badge"><i></i>' + esc(it.status) + '</span>' +
         '<span class="ic-upd">업데이트 ' + esc(fmtDate(latestDate(it))) + '</span></div>' +
         '<h2 class="ic-title">' + esc(it.title) + '</h2>' +
-        '<p class="ic-sub">' + esc(it.subtitle) + '</p>' +
-        '<p class="ic-sum">' + esc(it.summary) + '</p>' +
-        '<div class="ic-meta"><span>타임라인 <b>' + it.timeline.length + '</b>건</span><span class="sep">·</span><span>출처 <b>' + srcCount + '</b>곳</span></div>' +
-        '<div class="ic-latest"><span class="ic-latest-date">' + esc(latest.label) + '</span><span class="ic-latest-txt">' + esc(latest.text) + '</span></div>' +
+        '<p class="ic-line">' + esc(line) + '</p>' +
+        '<div class="ic-meta"><span>기록 <b>' + it.timeline.length + '</b>건</span><span class="sep">·</span><span>출처 <b>' + srcCount + '</b>곳</span>' +
+        '<span class="ic-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span></div>' +
         '</a>';
     });
     html += '</div>';

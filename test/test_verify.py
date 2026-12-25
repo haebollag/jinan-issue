@@ -4,6 +4,9 @@
 검증 항목
   1. 데이터: issues.json 중립성·출처 원칙 (scripts/validate_data.py)
   2. 390×844 라이트/다크, 1280×800 — 목록 렌더, 콘솔/페이지 오류 0, 가로 넘침 0px
+  2-0. ①안 컴팩트 카드 — 카드 3장 모두 844px 첫 화면 노출, 한 장 높이 ~136px(≤150),
+       상태 배지·업데이트·제목·one_liner(1줄 말줄임 없음)·기록 N건·출처 M곳·원형 ›,
+       one_liner 없을 때 summary 1줄 말줄임 폴백, '이렇게 정리합니다' 첫 화면 노출, 금지 표현 0건
   2-1. 상단 진안신문 링크 — 중립성 배너 바로 아래 1줄, 문구·href·target·rel,
        모바일 라이트/다크·PC 1줄 유지, 배경·강조색(인디고), 상세에서도 유지
   3. 상세(#issue=<id>) — 타임라인 노드·날짜·유형 배지·사실 문장·원문 링크, 최신 노드 강조
@@ -31,6 +34,8 @@ PORT = 8137
 BASE = f"http://127.0.0.1:{PORT}"
 DATA = json.load(open(os.path.join(ROOT, "data", "issues.json"), encoding="utf-8"))
 ISSUES = DATA["issues"]
+BANNED = ["졸속", "강행", "무책임", "파행", "날치기", "밀실", "꼼수", "혈세", "먹튀", "무법천지"]
+CARD_MAX = 150  # 컴팩트 카드 최대 높이(px) — 목표 ~136px
 
 
 class Quiet(SimpleHTTPRequestHandler):
@@ -147,11 +152,56 @@ def main():
             txt = card.inner_text()
             t.ok(it["title"] in txt, f"카드 제목 {it['id']}")
             t.ok(it["status"] in txt, f"상태 배지 {it['id']}")
-            t.ok(f"타임라인 {len(it['timeline'])}건" in txt, f"타임라인 건수 {it['id']}")
-            t.ok("업데이트" in txt, f"업데이트일 {it['id']}")
-            t.ok(it["timeline"][-1]["text"][:18] in txt.replace("\n", " ").replace("  ", " ") or "최신" in txt or len(txt) > 60,
-                 f"최근 1줄 미리보기 {it['id']}")
+            t.ok(f"기록 {len(it['timeline'])}건" in txt, f"기록 건수 {it['id']}")
+            t.ok("출처" in txt and "곳" in txt, f"출처 수 {it['id']}")
+            t.ok("업데이트 " + it["timeline"][-1]["date"].replace("-", ".") in txt, f"업데이트일 {it['id']}")
+            ln = card.locator(".ic-line")
+            t.ok(ln.count() == 1 and ln.inner_text() == it["one_liner"], f"one_liner 원문 그대로 {it['id']}")
+            t.ok(card.locator(".ic-sub, .ic-sum, .ic-latest").count() == 0, f"컴팩트 카드: 부제·긴 요약·최근 1줄 미리보기 없음 {it['id']}")
+            t.ok(card.locator(".ic-go").count() == 1 and card.locator(".ic-go svg").count() == 1, f"원형 › 버튼 {it['id']}")
+            b = card.bounding_box()
+            t.ok(b and 110 <= b["height"] <= CARD_MAX, f"컴팩트 카드 높이 ~136px ({round(b['height']) if b else None}px) {it['id']}")
         t.ok("제보" in page.inner_text("body") and "정정" in page.inner_text("body"), "제보·정정 안내")
+
+        # ── 2-0. ①안 컴팩트 카드 — 첫 화면 노출 · 구조 · 중립성 ────
+        print("== 2-0. 컴팩트 카드 3장 첫 화면(844px) 노출")
+        cards = page.locator(".issue-card")
+        t.ok(cards.count() == 3, "컴팩트 카드 3장")
+        boxes = [cards.nth(i).bounding_box() for i in range(cards.count())]
+        for i, bx in enumerate(boxes):
+            bottom = round(bx["y"] + bx["height"]) if bx else None
+            t.ok(bx and bx["y"] >= 0 and bx["y"] + bx["height"] <= 844,
+                 f"카드{i+1}가 844px 첫 화면 안에 통째로 (top={round(bx['y']) if bx else None}, bottom={bottom})")
+        t.ok(all(boxes[i]["y"] + boxes[i]["height"] <= boxes[i + 1]["y"] + 0.5 for i in range(len(boxes) - 1)),
+             "카드 세로 겹침 없음")
+        t.ok(abs(boxes[0]["x"] - boxes[1]["x"]) < 0.5 and abs(boxes[0]["width"] - boxes[1]["width"]) < 0.5, "카드 폭 동일")
+        for i in range(cards.count()):
+            c = cards.nth(i)
+            cb = c.bounding_box()
+            line = c.locator(".ic-line")
+            lbox = line.bounding_box()
+            t.ok(line.evaluate("e => e.scrollWidth - e.clientWidth") <= 1, f"카드{i+1} one_liner 말줄임 없이 한 줄에 다 보임")
+            t.ok(lbox and lbox["height"] <= 22, f"카드{i+1} one_liner 1줄 ({round(lbox['height']) if lbox else None}px)")
+            go = c.locator(".ic-go").bounding_box()
+            t.ok(abs(go["width"] - go["height"]) < 0.6, f"카드{i+1} › 버튼 원형 ({round(go['width'])}×{round(go['height'])})")
+            t.ok(abs((go["x"] + go["width"]) - (cb["x"] + cb["width"])) <= 16, f"카드{i+1} › 버튼 우측 정렬")
+            mb = c.locator(".ic-meta").bounding_box()
+            t.ok(mb["x"] + mb["width"] >= go["x"] and mb["y"] <= go["y"] and go["y"] + go["height"] <= cb["y"] + cb["height"], f"카드{i+1} › 버튼이 하단 메타 줄 안")
+            bd = c.locator(".status-badge").bounding_box(); ub = c.locator(".ic-upd").bounding_box()
+            t.ok(bd["x"] < cb["x"] + cb["width"] / 2 and ub["x"] + ub["width"] > cb["x"] + cb["width"] / 2, f"카드{i+1} 배지 왼쪽 · 업데이트 오른쪽")
+            t.ok(abs((bd["y"] + bd["height"] / 2) - (ub["y"] + ub["height"] / 2)) <= 3, f"카드{i+1} 배지·업데이트 같은 줄")
+            t.ok(c.locator(".ic-title").bounding_box()["y"] >= bd["y"] + bd["height"], f"카드{i+1} 제목은 배지 아래")
+            t.ok(lbox["y"] >= c.locator(".ic-title").bounding_box()["y"] + c.locator(".ic-title").bounding_box()["height"], f"카드{i+1} one_liner 는 제목 아래")
+        ib = page.locator(".info-card").first.bounding_box()
+        t.ok(ib and ib["y"] < 844 and ib["y"] + 80 < 844, f"'이렇게 정리합니다' 안내 카드 첫 화면 노출 (top={round(ib['y']) if ib else None})")
+        t.ok(page.locator(".info-card").first.locator("h2").inner_text() == "이렇게 정리합니다", "안내 카드 제목")
+        t.ok("의견·해석·평가 없이" in page.locator(".info-card").first.inner_text(), "안내 카드 문구")
+        body_txt = page.inner_text("body")
+        hits = [w for w in BANNED if w in body_txt]
+        t.ok(not hits, f"화면 금지 가치판단 표현 0건 ({hits})")
+        for it in ISSUES:
+            t.ok(it["one_liner"] in body_txt, f"one_liner 화면 노출 {it['id']}")
+            t.ok(not any(w in it["one_liner"] for w in BANNED), f"one_liner 금지 표현 0건 {it['id']}")
 
         # ── 2-1. 상단 진안신문 링크 (모바일 라이트) ────────────
         print("== 2-1. 상단 진안신문 링크")
@@ -259,6 +309,23 @@ def main():
         page.wait_for_selector(".issue-card")
         t.ok(page.locator(".issue-card").count() == len(ISSUES), "뒤로 → 목록")
 
+        # ── 4-1. 카드 3건 모두 클릭 → 해당 타임라인 상세로 이동 ────────
+        print("== 4-1. 카드 클릭 → 상세 이동 (3건)")
+        for it in ISSUES:
+            page.locator(f'.issue-card[data-issue="{it["id"]}"]').click()
+            page.wait_for_selector(".detail-head h1")
+            page.wait_for_timeout(150)
+            t.ok(page.url.endswith("#issue=" + it["id"]), f"[{it['id']}] 카드 클릭 → #issue 해시")
+            t.ok(page.locator(".detail-head h1").inner_text() == it["title"], f"[{it['id']}] 카드 클릭 → 상세 제목")
+            t.ok(page.locator(".tl-item").count() == len(it["timeline"]), f"[{it['id']}] 카드 클릭 → 타임라인 {len(it['timeline'])}건")
+            t.ok(page.locator('#tab-timeline').get_attribute("aria-selected") == "true", f"[{it['id']}] 카드 클릭 → 기본 타임라인 탭")
+            t.ok(page.locator("#backBtn").is_visible(), f"[{it['id']}] 상세 뒤로 버튼")
+            page.locator("#backBtn").click()
+            page.wait_for_selector(".issue-card")
+            page.wait_for_timeout(150)
+            t.ok(page.locator(".issue-card").count() == len(ISSUES), f"[{it['id']}] 뒤로 → 목록 복귀")
+            t.ok(page.locator(".issue-card").first.locator(".ic-line").is_visible(), f"[{it['id']}] 목록 복귀 후 컴팩트 카드")
+
         # ── 5. 나머지 현안 2건: 직접 진입 + 모든 탭 ──────────────
         print("== 5. 모든 현안 상세 (직접 해시 진입)")
         for it in ISSUES:
@@ -278,6 +345,29 @@ def main():
                 shot(p2, "local_detail_transmission.png")
             ctx2.close()
 
+        # ── 5-1. one_liner 없는 현안 → summary 1줄 말줄임 폴백 ──────
+        print("== 5-1. one_liner 없음 → summary 1줄 말줄임 폴백")
+        ctx3 = browser.new_context(viewport={"width": 390, "height": 844}, color_scheme="light", device_scale_factor=2, service_workers="block")
+        p3 = ctx3.new_page()
+        noliner = json.loads(json.dumps(DATA))
+        for x in noliner["issues"]:
+            x.pop("one_liner", None)
+        p3.route("**/data/issues.json", lambda route: route.fulfill(
+            status=200, content_type="application/json; charset=utf-8", body=json.dumps(noliner, ensure_ascii=False)))
+        p3.goto(BASE + "/", wait_until="networkidle")
+        p3.wait_for_selector(".issue-card")
+        p3.wait_for_timeout(200)
+        for it in ISSUES:
+            c = p3.locator(f'.issue-card[data-issue="{it["id"]}"]')
+            l = c.locator(".ic-line")
+            t.ok(l.inner_text().strip() == it["summary"].strip(), f"[{it['id']}] one_liner 없으면 summary 폴백")
+            t.ok(l.evaluate("e => e.scrollWidth > e.clientWidth"), f"[{it['id']}] 긴 summary 는 한 줄 말줄임")
+            t.ok(l.bounding_box()["height"] <= 22, f"[{it['id']}] 폴백도 한 줄")
+            t.ok(c.bounding_box()["height"] <= CARD_MAX, f"[{it['id']}] 폴백 카드 높이 유지 ({round(c.bounding_box()['height'])}px)")
+        t.ok(overflow(p3) <= 0, f"폴백 목록 가로 넘침 0 ({overflow(p3)})")
+        p3.screenshot(path=os.path.join(PREVIEW, "local_list_fallback_mobile.png"))
+        ctx3.close()
+
         # ── 6. 다크 모드 · 데스크톱 ─────────────────────────────
         print("== 6. 다크 모드 390×844 · 데스크톱 1280×800")
         ctxd, pd, errd = open_page(browser, 390, 844, "dark")
@@ -285,6 +375,17 @@ def main():
         t.ok(overflow(pd) <= 0, f"다크 목록 넘침 0 ({overflow(pd)})")
         bg = pd.evaluate("() => getComputedStyle(document.body).backgroundColor")
         t.ok(bg == "rgb(16, 18, 22)", f"다크 배경 #101216 ({bg})")
+        dcards = pd.locator(".issue-card")
+        for i in range(dcards.count()):
+            bx = dcards.nth(i).bounding_box()
+            t.ok(bx and bx["y"] + bx["height"] <= 844, f"다크: 카드{i+1} 844px 첫 화면 안 (bottom={round(bx['y']+bx['height']) if bx else None})")
+            t.ok(dcards.nth(i).locator(".ic-line").evaluate("e => e.scrollWidth - e.clientWidth") <= 1, f"다크: 카드{i+1} one_liner 말줄임 없음")
+        dlc = pd.locator(".ic-line").first.evaluate("e => getComputedStyle(e).color")
+        t.ok(dlc == "rgb(203, 213, 225)", f"다크: one_liner 슬레이트 (#CBD5E1) ({dlc})")
+        dgc = pd.locator(".ic-go").first.evaluate("e => getComputedStyle(e).backgroundColor")
+        t.ok(dgc == "rgb(31, 35, 42)", f"다크: › 버튼 칩 배경 (#1F232A) ({dgc})")
+        t.ok(pd.locator(".status-badge").first.evaluate("e => getComputedStyle(e).color") == "rgb(95, 208, 143)", "다크: 상태 배지 초록 (#5FD08F)")
+        t.ok(pd.locator(".info-card").first.locator("h2").is_visible(), "다크: 안내 카드")
         t.ok(pd.locator("#janewsBar").is_visible(), "다크: 진안신문 링크 보임")
         dnh = text_block_height(pd, "#janewsBar")
         t.ok(0 < dnh <= 22, f"다크: 진안신문 링크 1줄 ({dnh}px)")
@@ -308,6 +409,10 @@ def main():
         wbb = pw_.locator("#janewsBar").bounding_box()
         t.ok(wbb and abs((wbb["x"] + wbb["width"] / 2) - 640) < 1, "데스크톱: 가로 가운데 정렬")
         t.ok(overflow(pw_) <= 0, f"데스크톱 목록 넘침 0 ({overflow(pw_)})")
+        wcards = pw_.locator(".issue-card")
+        for i in range(wcards.count()):
+            t.ok(wcards.nth(i).bounding_box()["height"] <= CARD_MAX, f"데스크톱: 카드{i+1} 컴팩트 높이 ({round(wcards.nth(i).bounding_box()['height'])}px)")
+            t.ok(wcards.nth(i).locator(".ic-line").evaluate("e => e.scrollWidth - e.clientWidth") <= 1, f"데스크톱: 카드{i+1} one_liner 말줄임 없음")
         shot(pw_, "local_list_desktop.png")
         pw_.goto(BASE + "/#issue=observatory", wait_until="networkidle"); pw_.wait_for_selector(".tl-item"); pw_.wait_for_timeout(200)
         shot(pw_, "local_detail_desktop.png")
@@ -422,7 +527,7 @@ def main():
         t.ok(mf["name"] == "진안 현안 추적" and mf["display"] == "standalone", "manifest 이름·standalone")
         t.ok(len(mf["icons"]) == 3, "manifest 아이콘 3종(any 2 + maskable)")
         swtxt = page.request.get(BASE + "/sw.js").text()
-        t.ok("jinan-issue-v3" in swtxt, "서비스워커 캐시 버전 v3")
+        t.ok("jinan-issue-v4" in swtxt and "jinan-issue-v3" not in swtxt, "서비스워커 캐시 버전 v4 (v3 문자열 없음)")
         page.wait_for_timeout(1200)
         sw_state = page.evaluate("""async () => {
             const reg = await navigator.serviceWorker.getRegistration();

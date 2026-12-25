@@ -38,9 +38,21 @@ def main():
         if not iid or iid in ids:
             errors.append(f"잘못된/중복 id: {iid}")
         ids.add(iid)
-        for k in ("title", "subtitle", "status", "summary", "timeline", "stances", "facts"):
+        for k in ("title", "subtitle", "status", "summary", "one_liner", "timeline", "stances", "facts"):
             if not it.get(k):
                 errors.append(f"[{iid}] {k} 없음")
+        ol = it.get("one_liner") or ""
+        if ol:
+            # 목록 컴팩트 카드의 한 줄 요약 — 짧고 중립적인 사실 문장만.
+            if "\n" in ol:
+                errors.append(f"[{iid}] one_liner 는 한 줄이어야 함")
+            if len(ol) > 40:
+                errors.append(f"[{iid}] one_liner 가 길다({len(ol)}자 > 40)")
+            if ol.endswith("."):
+                errors.append(f"[{iid}] one_liner 끝에 마침표 없이")
+            for b in BANNED:
+                if b in ol:
+                    errors.append(f"[{iid}] one_liner 가치판단 표현 '{b}' 포함")
         tl = it.get("timeline", [])
         dates = []
         urls = set()
