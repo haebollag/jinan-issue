@@ -87,6 +87,12 @@ LD_LIBRARY_PATH=/workspace/.local/sysroot/usr/lib/x86_64-linux-gnu \
 python3 test/verify_live.py          # https://issue.jin-an.kr 라이브 검증
 ```
 
+## 검증 결과 (2026-12-25)
+
+- 로컬 (`test/test_verify.py`): **133 PASS / 0 FAIL** — 390×844 라이트·다크, 1280×800, 가로 넘침 0px, 콘솔 오류 0, 탭·정렬·해시 라우팅, 홈 화면에 추가(배너·시트·beforeinstallprompt·standalone), 서비스워커
+- 라이브 (`test/verify_live.py`): **52 PASS / 0 FAIL** — TLS `CN=issue.jin-an.kr`(DigiCert/GeoTrust, 2026-12-25~2027-06-25), HTTP 200, HSTS·CSP·nosniff·X-Frame-Options DENY, `index.html`·`data/issues.json` sha256 로컬과 일치
+- 증거: `preview/live_issue_mobile.png` · `preview/live_issue_timeline.png` · `preview/live_issue_desktop.png` (외 light/dark/install_sheet 포함)
+
 ## 배포
 
 - GitHub `haebollag/jinan-issue` (public, `main`) → Azure Static Web Apps `jinan-issue` (Free, centralus)

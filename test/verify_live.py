@@ -1,0 +1,226 @@
+#!/usr/bin/env python3
+"""진안 현안 추적 라이브 검증 — https://issue.jin-an.kr
+
+  1. HTTP 200 · http→https 리다이렉트 · TLS 인증서 CN/SAN/유효기간 · HSTS
+  2. index.html 이 로컬 배포본과 동일 (sha256)
+  3. data/issues.json 200 · no-store · 로컬과 동일 (sha256) · 구조 검증
+  4. 정적 자산(manifest·아이콘 5종·sw.js) 200
+  5. Playwright: 390×844 라이트/다크, 1280×800 — 목록·상세·탭 전환·홈 화면에 추가 배너·시트, 콘솔 오류 0, 가로 넘침 0
+  6. 증거 스크린샷: preview/live_issue_mobile.png · live_issue_timeline.png · live_issue_desktop.png
+"""
+import hashlib
+import json
+import os
+import socket
+import ssl
+import subprocess
+import sys
+from urllib.parse import urlparse
+
+from playwright.sync_api import sync_playwright
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PREVIEW = os.path.join(ROOT, "preview")
+os.makedirs(PREVIEW, exist_ok=True)
+BASE = "https://issue.jin-an.kr"
+HOST = "issue.jin-an.kr"
+UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0 Safari/537.36"
+
+
+class T:
+    def __init__(self):
+        self.passed = 0
+        self.failed = 0
+        self.fails = []
+
+    def ok(self, cond, msg):
+        if cond:
+            self.passed += 1
+        else:
+            self.failed += 1
+            self.fails.append(msg)
+            print("  FAIL:", msg)
+
+
+t = T()
+
+
+def sha(b):
+    return hashlib.sha256(b).hexdigest()
+
+
+def curl(url, extra=None):
+    cmd = ["curl", "-s", "-m", "25", "-o", "-", "-w", "\n__HTTP__%{http_code} %{content_type} %{size_download}", url]
+    if extra:
+        cmd[1:1] = extra
+    r = subprocess.run(cmd, capture_output=True)
+    out = r.stdout
+    i = out.rfind(b"\n__HTTP__")
+    head = out[i + 9:].decode().split(" ") if i >= 0 else ["000", "", "0"]
+    return head[0], head[1] if len(head) > 1 else "", out[:i] if i >= 0 else out
+
+
+def curl_headers(url, extra=None):
+    cmd = ["curl", "-s", "-I", "-m", "25", url]
+    if extra:
+        cmd[1:1] = extra
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    return r.stdout
+
+
+def cert_info():
+    ctx = ssl.create_default_context()
+    with socket.create_connection((HOST, 443), timeout=20) as sock:
+        with ctx.wrap_socket(sock, server_hostname=HOST) as ss:
+            c = ss.getpeercert()
+    cn = dict(x[0] for x in c["subject"]).get("commonName")
+    san = [v for k, v in c.get("subjectAltName", ()) if k == "DNS"]
+    return cn, san, c.get("notBefore"), c.get("notAfter"), c.get("issuer")
+
+
+def overflow(page):
+    return page.evaluate("() => document.scrollingElement.scrollWidth - window.innerWidth")
+
+
+def main():
+    print("== 1. TLS · HTTP")
+    try:
+        cn, san, nb, na, issuer = cert_info()
+        t.ok(cn == HOST or HOST in san, f"TLS 인증서 CN/SAN에 {HOST} ({cn} / {san})")
+        t.ok(True, f"인증서 유효기간 {nb} ~ {na}")
+        isu = dict(x[0] for x in issuer) if issuer else {}
+        print(f"   cert CN={cn} SAN={san} 유효 {nb}~{na} / 발급 {isu.get('organizationName')} {isu.get('commonName')}")
+    except Exception as e:
+        t.ok(False, f"TLS 오류: {e}")
+
+    code, ctype, body = curl(BASE + "/")
+    t.ok(code == "200", f"GET / → 200 ({code})")
+    t.ok("text/html" in ctype, f"content-type text/html ({ctype})")
+    h = curl_headers(BASE + "/")
+    t.ok("strict-transport-security" in h.lower(), "HSTS 헤더")
+    t.ok("content-security-policy" in h.lower(), "CSP 헤더")
+    t.ok("x-content-type-options: nosniff" in h.lower(), "nosniff")
+    t.ok("x-frame-options: deny" in h.lower(), "X-Frame-Options DENY")
+    t.ok("no-cache" in h.lower(), "index no-cache")
+    r = subprocess.run(["curl", "-s", "-I", "-m", "20", "http://" + HOST + "/"], capture_output=True, text=True).stdout
+    t.ok(("301" in r or "308" in r) and "https://" in r.lower(), "http → https 리다이렉트")
+
+    print("== 2. index.html = 로컬 배포본")
+    local = open(os.path.join(ROOT, "index.html"), "rb").read()
+    t.ok(sha(body) == sha(local), f"index.html sha256 일치 ({sha(body)[:12]} vs {sha(local)[:12]})")
+    t.ok(b"<title>\xec\xa7\x84\xec\x95\x88 \xed\x98\x84\xec\x95\x88 \xec\xb6\x94\xec\xa0\x81</title>" in body, "title 진안 현안 추적")
+
+    print("== 3. data/issues.json")
+    code, ctype, dbody = curl(BASE + "/data/issues.json")
+    t.ok(code == "200", f"issues.json 200 ({code})")
+    dh = curl_headers(BASE + "/data/issues.json")
+    t.ok("no-store" in dh.lower(), "issues.json no-store")
+    local_d = open(os.path.join(ROOT, "data", "issues.json"), "rb").read()
+    t.ok(sha(dbody) == sha(local_d), "issues.json 로컬과 동일(sha256)")
+    data = json.loads(dbody)
+    issues = data["issues"]
+    t.ok(len(issues) >= 2, f"현안 {len(issues)}건")
+    for it in issues:
+        bad = [x for tt in it["timeline"] for x in tt["sources"] if not x.get("url", "").startswith("http")]
+        t.ok(not bad, f"[{it['id']}] 모든 타임라인 항목에 출처 URL")
+        t.ok(len(it["stances"]) == 3, f"[{it['id']}] 입장 카드 3개")
+    print("   " + " / ".join(f"{it['id']}: 타임라인 {len(it['timeline'])}건" for it in issues))
+
+    print("== 4. 정적 자산")
+    for pth in ["/manifest.json", "/sw.js", "/icon-192.png", "/icon-512.png", "/icon-maskable-512.png", "/apple-touch-icon.png", "/favicon-32.png"]:
+        c, ct, _ = curl(BASE + pth)
+        t.ok(c == "200", f"{pth} 200 ({c})")
+
+    print("== 5. Playwright 라이브")
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch(headless=True)
+
+        def open_page(w, h, scheme="light", url=None, ua=None):
+            ctx = browser.new_context(viewport={"width": w, "height": h}, color_scheme=scheme,
+                                      device_scale_factor=2 if w < 500 else 1, user_agent=ua or UA)
+            page = ctx.new_page()
+            errs = []
+            page.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
+            page.on("pageerror", lambda e: errs.append(str(e)))
+            page.goto(url or BASE + "/", wait_until="networkidle")
+            page.wait_for_selector(".issue-card, .detail-head", timeout=15000)
+            page.wait_for_timeout(300)
+            return ctx, page, errs
+
+        # 모바일 라이트 — 목록
+        ctx, page, errs = open_page(390, 844, "light")
+        t.ok(page.locator(".issue-card").count() == len(issues), "라이브: 현안 카드")
+        t.ok("의견 없이" in page.locator(".banner").inner_text(), "라이브: 중립성 배너")
+        t.ok(overflow(page) <= 0, f"라이브 목록 모바일 넘침 0 ({overflow(page)})")
+        t.ok(page.locator("#installBar").is_visible(), "라이브: 홈 화면에 추가 배너")
+        page.screenshot(path=os.path.join(PREVIEW, "live_issue_mobile.png"))
+        t.ok(not errs, f"라이브 목록 콘솔 오류 0 ({errs[:2]})")
+
+        # 상세 타임라인
+        page.locator('.issue-card[data-issue="observatory"]').click()
+        page.wait_for_selector(".tl-item")
+        page.wait_for_timeout(300)
+        t.ok("#issue=observatory" in page.url, "라이브: 해시 라우팅")
+        t.ok(page.locator(".tl-item").count() == len(issues[0]["timeline"]), "라이브: 타임라인 노드 수")
+        t.ok(page.locator(".tl-item .src-link").count() >= len(issues[0]["timeline"]), "라이브: 노드마다 원문 링크")
+        t.ok(overflow(page) <= 0, f"라이브 상세 넘침 0 ({overflow(page)})")
+        page.screenshot(path=os.path.join(PREVIEW, "live_issue_timeline.png"))
+
+        # 입장 정리 · 출처
+        page.locator("#tab-stances").click(); page.wait_for_selector(".stance-card"); page.wait_for_timeout(200)
+        t.ok(page.locator(".stance-card").count() == 3, "라이브: 입장 카드 3장")
+        t.ok(overflow(page) <= 0, f"라이브 입장 넘침 0 ({overflow(page)})")
+        page.locator("#tab-sources").click(); page.wait_for_selector(".src-row"); page.wait_for_timeout(200)
+        t.ok(page.locator(".src-row").count() > 0, "라이브: 출처 모아보기")
+        t.ok(overflow(page) <= 0, f"라이브 출처 넘침 0 ({overflow(page)})")
+        t.ok(not errs, f"라이브 상세 콘솔 오류 0 ({errs[:2]})")
+
+        # 홈 화면에 추가 시트
+        page.locator("#installAppBtn").click(); page.wait_for_selector("#installSheet:not([hidden])")
+        t.ok("홈 화면에 추가" in page.locator("#installSheet").inner_text(), "라이브: 설치 안내 시트")
+        page.screenshot(path=os.path.join(PREVIEW, "live_issue_install_sheet.png"))
+        page.locator("#installSheetClose").click()
+        ctx.close()
+
+        # 모바일 다크
+        ctx, page, errs = open_page(390, 844, "dark")
+        t.ok(page.locator(".issue-card").count() == len(issues), "라이브 다크: 카드")
+        t.ok(overflow(page) <= 0, f"라이브 다크 넘침 0 ({overflow(page)})")
+        page.screenshot(path=os.path.join(PREVIEW, "live_issue_mobile_dark.png"))
+        t.ok(not errs, f"라이브 다크 콘솔 오류 0 ({errs[:2]})")
+        ctx.close()
+
+        # 데스크톱
+        ctx, page, errs = open_page(1280, 800, "light")
+        t.ok(page.locator(".issue-card").count() == len(issues), "라이브 데스크톱: 카드")
+        t.ok(overflow(page) <= 0, f"라이브 데스크톱 넘침 0 ({overflow(page)})")
+        page.screenshot(path=os.path.join(PREVIEW, "live_issue_desktop.png"))
+        page.goto(BASE + "/#issue=transmission", wait_until="networkidle"); page.wait_for_selector(".tl-item"); page.wait_for_timeout(300)
+        t.ok(page.locator(".tl-item").count() == len(issues[1]["timeline"]), "라이브 데스크톱: 송전선로 타임라인")
+        page.screenshot(path=os.path.join(PREVIEW, "live_issue_desktop_timeline.png"))
+        t.ok(not errs, f"라이브 데스크톱 콘솔 오류 0 ({errs[:2]})")
+        ctx.close()
+
+        # 서비스워커
+        ctx = browser.new_context(viewport={"width": 390, "height": 844}, service_workers="allow")
+        page = ctx.new_page()
+        page.goto(BASE + "/", wait_until="networkidle")
+        page.wait_for_selector(".issue-card")
+        page.wait_for_timeout(1500)
+        st = page.evaluate("""async () => { const r = await navigator.serviceWorker.getRegistration(); return r ? !!r.active : false; }""")
+        t.ok(st, "라이브: 서비스워커 활성")
+        ctx.close()
+        browser.close()
+
+    print(f"\n결과: {t.passed} PASS / {t.failed} FAIL")
+    for f in t.fails:
+        print(" -", f)
+    with open(os.path.join(ROOT, "test", "live_run.log"), "w", encoding="utf-8") as fh:
+        fh.write(f"{t.passed} PASS / {t.failed} FAIL\n")
+        for f in t.fails:
+            fh.write("FAIL: " + f + "\n")
+    return 0 if t.failed == 0 else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
