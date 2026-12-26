@@ -9,7 +9,7 @@
   5-0. ①안 컴팩트 카드 — 카드 모두 844px 첫 화면 노출, 높이 ~136px(≤150), one_liner 원문·말줄임 없음,
        기록 N건 · 출처 M곳 · 원형 › 버튼, 안내 카드 첫 화면 노출, 금지 표현 0건
   5-0b. 완료 상태 배지 — 2026년 진안군의회 행정사무감사(audit2026) 카드·상세의 `완료` 배지(is-done · 진행 중과 다른 색),
-       스크린샷 live_issue_audit_list_mobile.png · live_issue_audit_timeline_mobile.png · (desktop)
+       스크린샷 live_issue_audit_list_mobile.png · live_issue_audit_detail_mobile.png · live_issue_audit_timeline_mobile.png · (desktop)
   5-1. 상단 진안신문 링크 — 문구·href·target·rel, 1줄, 배너 바로 아래
   5-2. 새 이름 — 헤더 제목 '진안 현안 따라가기' 1줄·말줄임 없음(390), manifest name, sw 캐시 v7, 스크린샷 live_issue_renamed_mobile.png
   6. 증거 스크린샷: preview/live_issue_compact_mobile.png(· _dark) · live_issue_spa_hyatt_mobile.png · live_issue_spa_hyatt_detail.png · live_issue_mobile.png · live_issue_timeline.png · live_issue_desktop.png · live_issue_janews_bar.png
@@ -261,8 +261,11 @@ def main():
             t.ok(page.locator(".tl-item").count() == len(audit["timeline"]), f"라이브: audit2026 타임라인 {len(audit['timeline'])}건")
             t.ok(page.locator(".tl-item .src-link").count() >= len(audit["timeline"]), "라이브: audit2026 노드마다 원문 링크")
             t.ok(overflow(page) <= 0, f"라이브: audit2026 상세 넘침 0 ({overflow(page)})")
+            page.screenshot(path=os.path.join(PREVIEW, "live_issue_audit_detail_mobile.png"))
+            page.screenshot(path=os.path.join(PREVIEW, "live_issue_audit_detail_mobile_full.png"), full_page=True)
+            page.evaluate("() => { const el = document.querySelector('.tabs-bar'); window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 8); }")
+            page.wait_for_timeout(250)
             page.screenshot(path=os.path.join(PREVIEW, "live_issue_audit_timeline_mobile.png"))
-            page.screenshot(path=os.path.join(PREVIEW, "live_issue_audit_timeline_mobile_full.png"), full_page=True)
             page.locator("#tab-stances").click(); page.wait_for_selector(".stance-card"); page.wait_for_timeout(200)
             t.ok(page.locator(".stance-card").count() == 3, "라이브: audit2026 입장 카드 3장")
             page.locator("#tab-sources").click(); page.wait_for_selector(".src-row"); page.wait_for_timeout(200)
@@ -349,6 +352,9 @@ def main():
             page.goto(BASE + "/#issue=audit2026", wait_until="networkidle"); page.wait_for_selector(".tl-item"); page.wait_for_timeout(300)
             t.ok(page.locator(".detail-head h1").inner_text() == audit["title"], "라이브 데스크톱: audit2026 상세 제목")
             t.ok(page.locator(".tl-item").count() == len(audit["timeline"]), "라이브 데스크톱: audit2026 타임라인")
+            page.screenshot(path=os.path.join(PREVIEW, "live_issue_audit_detail_desktop.png"))
+            page.evaluate("() => { const el = document.querySelector('.tabs-bar'); window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 8); }")
+            page.wait_for_timeout(250)
             page.screenshot(path=os.path.join(PREVIEW, "live_issue_audit_timeline_desktop.png"))
         page.goto(BASE + "/#issue=transmission", wait_until="networkidle"); page.wait_for_selector(".tl-item"); page.wait_for_timeout(300)
         t.ok(page.locator(".tl-item").count() == len(issues[1]["timeline"]), "라이브 데스크톱: 송전선로 타임라인")

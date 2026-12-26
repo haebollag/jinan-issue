@@ -94,12 +94,14 @@ LD_LIBRARY_PATH=/workspace/.local/sysroot/usr/lib/x86_64-linux-gnu \
 python3 test/verify_live.py          # https://issue.jin-an.kr 라이브 검증
 ```
 
-## 검증 결과 (2026-12-26)
+## 검증 결과 (2026-12-27)
 
-- 로컬 (`test/test_verify.py`): **268 PASS / 0 FAIL** — 390×844 라이트·다크, 1280×800, 가로 넘침 0px, 콘솔 오류 0, ①안 컴팩트 카드(카드 3장 모두 844px 첫 화면 노출 · 높이 약 134px · one_liner 말줄임 없음 · 기록/출처 · 원형 › · summary 폴백 · 카드 클릭 3건 상세 이동 · '이렇게 정리합니다' 첫 화면 노출 · 금지 가치판단 표현 0건), 상단 진안신문 링크(문구·href·target·rel·1줄·배너 바로 아래), 상단 ‹ 진안 포털 링크, 탭·정렬·해시 라우팅, 홈 화면에 추가(배너·시트·beforeinstallprompt·standalone), 서비스워커(캐시 v6)
-- 라이브 (`test/verify_live.py`): **105 PASS / 0 FAIL** — TLS `CN=issue.jin-an.kr`(DigiCert/GeoTrust, 2026-12-25~2027-06-25), HTTP 200, HSTS·CSP·nosniff·X-Frame-Options DENY, `index.html`·`data/issues.json` sha256 로컬과 일치, 라이브 컴팩트 카드 3장 첫 화면 노출·one_liner 원문·금지어 0건, 헤더 제목 `진안 현안 따라가기` 390에서 1줄·말줄임 없음, manifest `name`/`short_name`, sw 캐시 v6, index.html 구 명칭 0건
-- 증거: `preview/live_issue_renamed_mobile.png`(390×844) · `preview/live_issue_compact_mobile.png`(· `_dark.png`) · `preview/live_issue_janews_bar.png`(· dark) · `preview/live_issue_mobile.png` · `preview/live_issue_timeline.png` · `preview/live_issue_desktop.png` (외 light/dark/install_sheet 포함)
-- 이름 통일(2026-12-26): 앱 이름을 **`진안 현안 따라가기`**로 바꿈(index.html `<title>`·헤더 h1·푸터·`document.title`, manifest `name`; `short_name`은 `진안 현안` 유지) · sw 캐시 **v6** · feat `dc2e6bc` · Actions `51866963577` 성공 · 로컬 268 PASS / 라이브 105 PASS · 스크린샷 `preview/live_issue_renamed_mobile.png`
+- 로컬 (`test/test_verify.py`): **336 PASS / 0 FAIL** — 390×844 라이트·다크, 1280×800, 가로 넘침 0px, 콘솔 오류 0, ①안 컴팩트 카드(카드 4장 모두 844px 첫 화면 노출 · 높이 약 134px · one_liner 말줄임 없음 · 기록/출처 · 원형 › · summary 폴백 · 카드 클릭 4건 상세 이동 · '이렇게 정리합니다' 첫 화면 노출 · 금지 가치판단 표현 0건), 완료 상태 배지(`is-done` 슬레이트 `#334155`/`#E9ECF0`, 라이트·다크, 진행 중 초록 `#1C6B44`/`#5FD08F`와 구분), 상단 진안신문 링크(문구·href·target·rel·1줄·배너 바로 아래), 상단 ‹ 진안 포털 링크, 탭·정렬·해시 라우팅, 홈 화면에 추가(배너·시트·beforeinstallprompt·standalone), 서비스워커(캐시 v7)
+- 라이브 (`test/verify_live.py`): **137 PASS / 0 FAIL** — TLS `CN=issue.jin-an.kr`(DigiCert/GeoTrust, 2026-12-25~2027-06-25), HTTP 200, HSTS·CSP·nosniff·X-Frame-Options DENY, `index.html`·`data/issues.json` sha256 로컬과 일치, 라이브 컴팩트 카드 4장 첫 화면 노출·one_liner 원문·금지어 0건, `audit2026` 완료 배지(라이트·다크)와 상세 타임라인 19건·출처 모아보기 35곳, 헤더 제목 `진안 현안 따라가기` 390에서 1줄·말줄임 없음, manifest `name`/`short_name`, sw 캐시 v7, index.html 구 명칭 0건
+- 2026년 진안군의회 행정사무감사 추가(2026-12-27): `audit2026` 완료 현안 — 타임라인 19건 · 고유 출처 35곳 · 입장 정리 9항목(감사 지적·개선 요구 / 집행부 답변 / 의회·행정 공식 처리). feat `6dfd1d8` · Actions `52023139246` 성공 · 로컬 336 PASS / 라이브 137 PASS
+- 증거: `preview/live_issue_audit_list_mobile.png`(390×844, 완료 배지 카드) · `preview/live_issue_audit_list_desktop.png`(1280×800) · `preview/live_issue_audit_detail_mobile.png`(· `_desktop.png` · `_mobile_full.png`) · `preview/live_issue_audit_timeline_mobile.png` · `preview/live_issue_audit_timeline_desktop.png` (외 기존 스크린샷·`preview/local_*.png` 갱신)
+- 미확인 한계: 시정 44·개선 219·검토 203, 466건의 전체 목록이 담긴 결과보고서 원문(PDF·HWP)은 공개 자료에서 확인되지 않음(진안군의회 홈페이지 `행정사무감사 조치결과` 게시판, 2026-12-27 기준 등록글 없음). 감사 결과 수치는 공개 보도(아이뉴스24·프레시안·새전북신문·아시아투데이·뉴스엔사람)와 진안군의회 회의록·의원 동정·인터넷방송 기준으로 정리함.
+- 이름 통일(2026-12-26): 앱 이름을 **`진안 현안 따라가기`**로 바꿈(index.html 헤더 h1·푸터·`document.title`, manifest `name`; `short_name`은 `진안 현안` 유지) · sw 캐시 **v6** · feat `dc2e6bc` · Actions `51866963577` 성공 · 당시 로컬 268 PASS / 라이브 105 PASS · 스크린샷 `preview/live_issue_renamed_mobile.png`. 2026-12-26 이후 SEO 커밋(`<title>진안 현안 따라가기 | 진안군 주요 현안·공식 기록 타임라인`, canonical·OG·JSON-LD, robots.txt·sitemap.xml, Google·Naver Site Verification)이 main에 반영돼 있음.
 
 ## 배포
 
