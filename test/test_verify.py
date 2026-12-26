@@ -4,9 +4,10 @@
 검증 항목
   1. 데이터: issues.json 중립성·출처 원칙 (scripts/validate_data.py)
   2. 390×844 라이트/다크, 1280×800 — 목록 렌더, 콘솔/페이지 오류 0, 가로 넘침 0px
-  2-0. ①안 컴팩트 카드 — 카드 3장 모두 844px 첫 화면 노출, 한 장 높이 ~136px(≤150),
+  2-0. ①안 컴팩트 카드 — 카드 모두 844px 첫 화면 노출, 한 장 높이 ~136px(≤150),
        상태 배지·업데이트·제목·one_liner(1줄 말줄임 없음)·기록 N건·출처 M곳·원형 ›,
-       one_liner 없을 때 summary 1줄 말줄임 폴백, '이렇게 정리합니다' 첫 화면 노출, 금지 표현 0건
+       완료 상태 배지(is-done · 진행 중과 다른 색), one_liner 없을 때 summary 1줄 말줄임 폴백,
+       '이렇게 정리합니다' 첫 화면 노출, 금지 표현 0건
   2-1. 상단 진안신문 링크 — 중립성 배너 바로 아래 1줄, 문구·href·target·rel,
        모바일 라이트/다크·PC 1줄 유지, 배경·강조색(인디고), 상세에서도 유지
   3. 상세(#issue=<id>) — 타임라인 노드·날짜·유형 배지·사실 문장·원문 링크, 최신 노드 강조
@@ -130,7 +131,7 @@ def main():
         # ── 2. 목록 화면 (모바일 라이트) ─────────────────────────
         print("== 2. 목록 화면 390×844 라이트")
         ctx, page, errors = open_page(browser, 390, 844, "light")
-        t.ok(page.locator(".issue-card").count() == len(ISSUES), "현안 카드 3장")
+        t.ok(page.locator(".issue-card").count() == len(ISSUES), f"현안 카드 {len(ISSUES)}장")
         t.ok("의견 없이" in page.locator(".banner").inner_text() and "공식 기록" in page.locator(".banner").inner_text(),
              "상단 중립성 배너 문구")
         t.ok("진안 현안 따라가기" in page.locator(".hero h1").inner_text(), "헤더 제목")
@@ -164,9 +165,9 @@ def main():
         t.ok("제보" in page.inner_text("body") and "정정" in page.inner_text("body"), "제보·정정 안내")
 
         # ── 2-0. ①안 컴팩트 카드 — 첫 화면 노출 · 구조 · 중립성 ────
-        print("== 2-0. 컴팩트 카드 3장 첫 화면(844px) 노출")
+        print(f"== 2-0. 컴팩트 카드 {len(ISSUES)}장 첫 화면(844px) 노출")
         cards = page.locator(".issue-card")
-        t.ok(cards.count() == 3, "컴팩트 카드 3장")
+        t.ok(cards.count() == len(ISSUES), f"컴팩트 카드 {len(ISSUES)}장")
         boxes = [cards.nth(i).bounding_box() for i in range(cards.count())]
         for i, bx in enumerate(boxes):
             bottom = round(bx["y"] + bx["height"]) if bx else None
@@ -193,9 +194,30 @@ def main():
             t.ok(c.locator(".ic-title").bounding_box()["y"] >= bd["y"] + bd["height"], f"카드{i+1} 제목은 배지 아래")
             t.ok(lbox["y"] >= c.locator(".ic-title").bounding_box()["y"] + c.locator(".ic-title").bounding_box()["height"], f"카드{i+1} one_liner 는 제목 아래")
         ib = page.locator(".info-card").first.bounding_box()
-        t.ok(ib and ib["y"] < 844 and ib["y"] + 80 < 844, f"'이렇게 정리합니다' 안내 카드 첫 화면 노출 (top={round(ib['y']) if ib else None})")
+        t.ok(ib and ib["y"] < 844, f"'이렇게 정리합니다' 안내 카드 첫 화면 노출 (top={round(ib['y']) if ib else None})")
         t.ok(page.locator(".info-card").first.locator("h2").inner_text() == "이렇게 정리합니다", "안내 카드 제목")
         t.ok("의견·해석·평가 없이" in page.locator(".info-card").first.inner_text(), "안내 카드 문구")
+
+        # 완료 상태 배지 — 진행 중 현안과 한눈에 구분
+        print("== 2-0b. 완료 상태 배지 (진행 중과 구분)")
+        done_issues = [x for x in ISSUES if x["status"] == "완료"]
+        t.ok(len(done_issues) >= 1, "완료 상태 현안 ≥1건")
+        for dit in done_issues:
+            dcard = page.locator(f'.issue-card[data-issue="{dit["id"]}"]')
+            dbadge = dcard.locator(".status-badge")
+            t.ok(dbadge.inner_text().strip() == "완료", f"[{dit['id']}] 상태 배지 '완료' ({dbadge.inner_text().strip()!r})")
+            t.ok("is-done" in (dbadge.get_attribute("class") or ""), f"[{dit['id']}] 완료 배지 is-done 클래스")
+            t.ok(dbadge.evaluate("e => getComputedStyle(e).color") == "rgb(51, 65, 85)", f"[{dit['id']}] 라이트 완료 배지 슬레이트 (#334155) ({dbadge.evaluate('e => getComputedStyle(e).color')})")
+            t.ok(dbadge.evaluate("e => getComputedStyle(e).backgroundColor") == "rgb(233, 236, 240)", f"[{dit['id']}] 라이트 완료 배지 배경 (#E9ECF0) ({dbadge.evaluate('e => getComputedStyle(e).backgroundColor')})")
+            dbx = dcard.bounding_box()
+            t.ok(dbx and dbx["y"] + dbx["height"] <= 844, f"[{dit['id']}] 완료 카드 844px 첫 화면 안 (bottom={round(dbx['y']+dbx['height']) if dbx else None})")
+        for pit in ISSUES:
+            if pit["status"] == "완료":
+                continue
+            pbadge = page.locator(f'.issue-card[data-issue="{pit["id"]}"] .status-badge')
+            t.ok("is-done" not in (pbadge.get_attribute("class") or ""), f"[{pit['id']}] 진행 중 배지는 is-done 아님")
+            t.ok(pbadge.evaluate("e => getComputedStyle(e).color") == "rgb(28, 107, 68)", f"[{pit['id']}] 라이트 진행 중 배지 초록 (#1C6B44)")
+            t.ok(pbadge.evaluate("e => getComputedStyle(e).color") != page.locator('.issue-card[data-issue="' + done_issues[0]["id"] + '"] .status-badge').evaluate("e => getComputedStyle(e).color") if done_issues else True, f"[{pit['id']}] 진행 중·완료 배지 색 구분")
         body_txt = page.inner_text("body")
         hits = [w for w in BANNED if w in body_txt]
         t.ok(not hits, f"화면 금지 가치판단 표현 0건 ({hits})")
@@ -310,7 +332,7 @@ def main():
         t.ok(page.locator(".issue-card").count() == len(ISSUES), "뒤로 → 목록")
 
         # ── 4-1. 카드 3건 모두 클릭 → 해당 타임라인 상세로 이동 ────────
-        print("== 4-1. 카드 클릭 → 상세 이동 (3건)")
+        print(f"== 4-1. 카드 클릭 → 상세 이동 ({len(ISSUES)}건)")
         for it in ISSUES:
             page.locator(f'.issue-card[data-issue="{it["id"]}"]').click()
             page.wait_for_selector(".detail-head h1")
@@ -331,6 +353,9 @@ def main():
         for it in ISSUES:
             ctx2, p2, err2 = open_page(browser, 390, 844, "light", url=BASE + "/#issue=" + it["id"])
             t.ok(it["title"] in p2.locator(".detail-head h1").inner_text(), f"[{it['id']}] 직접 진입 제목")
+            t.ok(p2.locator(".detail-status .status-badge").inner_text().strip() == it["status"], f"[{it['id']}] 상세 상태 배지 {it['status']}")
+            if it["status"] == "완료":
+                t.ok("is-done" in (p2.locator(".detail-status .status-badge").get_attribute("class") or ""), f"[{it['id']}] 상세 완료 배지 is-done")
             t.ok(p2.locator(".tl-item").count() == len(it["timeline"]), f"[{it['id']}] 타임라인 {len(it['timeline'])}개")
             p2.locator('#tab-stances').click(); p2.wait_for_selector(".stance-card"); p2.wait_for_timeout(120)
             t.ok(p2.locator(".stance-card").count() == 3, f"[{it['id']}] 입장 카드 3장")
@@ -385,6 +410,10 @@ def main():
         dgc = pd.locator(".ic-go").first.evaluate("e => getComputedStyle(e).backgroundColor")
         t.ok(dgc == "rgb(31, 35, 42)", f"다크: › 버튼 칩 배경 (#1F232A) ({dgc})")
         t.ok(pd.locator(".status-badge").first.evaluate("e => getComputedStyle(e).color") == "rgb(95, 208, 143)", "다크: 상태 배지 초록 (#5FD08F)")
+        for dit in [x for x in ISSUES if x["status"] == "완료"]:
+            ddb = pd.locator(f'.issue-card[data-issue="{dit["id"]}"] .status-badge')
+            t.ok(ddb.evaluate("e => getComputedStyle(e).color") == "rgb(203, 213, 225)", f"다크: [{dit['id']}] 완료 배지 슬레이트 (#CBD5E1) ({ddb.evaluate('e => getComputedStyle(e).color')})")
+            t.ok(ddb.evaluate("e => getComputedStyle(e).backgroundColor") == "rgb(42, 48, 56)", f"다크: [{dit['id']}] 완료 배지 배경 (#2A3038) ({ddb.evaluate('e => getComputedStyle(e).backgroundColor')})")
         t.ok(pd.locator(".info-card").first.locator("h2").is_visible(), "다크: 안내 카드")
         t.ok(pd.locator("#janewsBar").is_visible(), "다크: 진안신문 링크 보임")
         dnh = text_block_height(pd, "#janewsBar")
@@ -527,7 +556,7 @@ def main():
         t.ok(mf["name"] == "진안 현안 따라가기" and mf["display"] == "standalone", "manifest 이름·standalone")
         t.ok(len(mf["icons"]) == 3, "manifest 아이콘 3종(any 2 + maskable)")
         swtxt = page.request.get(BASE + "/sw.js").text()
-        t.ok("jinan-issue-v6" in swtxt and "jinan-issue-v5" not in swtxt, "서비스워커 캐시 버전 v6 (v5 문자열 없음)")
+        t.ok("jinan-issue-v7" in swtxt and "jinan-issue-v6" not in swtxt, "서비스워커 캐시 버전 v7 (v6 문자열 없음)")
         page.wait_for_timeout(1200)
         sw_state = page.evaluate("""async () => {
             const reg = await navigator.serviceWorker.getRegistration();

@@ -30,6 +30,7 @@
   --slate:#334155; --slate-ink:#334155; --indigo:#4F46E5; --indigo-ink:#3B34C4; --indigo-soft:#EEF0FE; --indigo-line:#C7CCFB;
   --banner-bg:#334155; --banner-ink:#F1F5F9;
   --b-status-bg:#E7F4EC; --b-status-ink:#1C6B44;
+  --b-done-bg:#E9ECF0; --b-done-ink:#334155;
   --b-public-bg:#EEF0FE; --b-public-ink:#3B34C4;
   --b-council-bg:#E6EDF5; --b-council-ink:#2F4A63;
   --b-media-bg:#EEF1F5; --b-media-ink:#475467;
@@ -52,6 +53,7 @@
     --slate:#CBD5E1; --slate-ink:#CBD5E1; --indigo:#818CF8; --indigo-ink:#A5B4FC; --indigo-soft:#1E2140; --indigo-line:#373C6E;
     --banner-bg:#1F2632; --banner-ink:#CBD5E1;
     --b-status-bg:#14261B; --b-status-ink:#5FD08F;
+    --b-done-bg:#2A3038; --b-done-ink:#CBD5E1;
     --b-public-bg:#1E2140; --b-public-ink:#A5B4FC;
     --b-council-bg:#182636; --b-council-ink:#9ABADB;
     --b-media-bg:#222730; --b-media-ink:#AEB7C4;
@@ -144,6 +146,7 @@ button{font-family:inherit; color:inherit}
 .ic-top{display:flex; align-items:center; gap:8px; margin-bottom:5px}
 .status-badge{display:inline-flex; align-items:center; gap:5px; padding:3px 9px; border-radius:999px; background:var(--b-status-bg); color:var(--b-status-ink);
   font-size:11.5px; font-weight:800; letter-spacing:-.01em; white-space:nowrap}
+.status-badge.is-done{background:var(--b-done-bg); color:var(--b-done-ink)}
 .status-badge i{width:6px; height:6px; border-radius:50%; background:currentColor; display:block}
 .ic-upd{margin-left:auto; font-size:11.5px; font-weight:600; color:var(--muted); white-space:nowrap; font-variant-numeric:tabular-nums}
 .ic-title{margin:0; font-size:18px; font-weight:800; letter-spacing:-.03em; line-height:1.3}
@@ -453,7 +456,7 @@ footer .ghost-btn:hover{background:var(--surface-2); border-color:var(--line-2)}
       // 한 줄 요약: one_liner 우선, 없으면 summary 를 한 줄 말줄임으로 대체
       var line = it.one_liner || it.summary || '';
       html += '<a class="issue-card" href="' + issueHref(it.id, 'timeline') + '" data-issue="' + esc(it.id) + '">' +
-        '<div class="ic-top"><span class="status-badge"><i></i>' + esc(it.status) + '</span>' +
+        '<div class="ic-top"><span class="status-badge' + (it.status === '완료' ? ' is-done' : '') + '"><i></i>' + esc(it.status) + '</span>' +
         '<span class="ic-upd">업데이트 ' + esc(fmtDate(latestDate(it))) + '</span></div>' +
         '<h2 class="ic-title">' + esc(it.title) + '</h2>' +
         '<p class="ic-line">' + esc(line) + '</p>' +
@@ -490,7 +493,7 @@ footer .ghost-btn:hover{background:var(--surface-2); border-color:var(--line-2)}
     var html = '';
 
     html += '<section class="detail-head">' +
-      '<div class="detail-status"><span class="status-badge"><i></i>' + esc(it.status) + '</span>' +
+      '<div class="detail-status"><span class="status-badge' + (it.status === '완료' ? ' is-done' : '') + '"><i></i>' + esc(it.status) + '</span>' +
       '<span class="ic-upd" style="margin-left:0">업데이트 ' + esc(fmtDate(latestDate(it))) + '</span></div>' +
       '<h1>' + esc(it.title) + '</h1>' +
       '<p class="detail-sub">' + esc(it.subtitle) + '</p>' +

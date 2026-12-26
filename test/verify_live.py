@@ -6,10 +6,12 @@
   3. data/issues.json 200 · no-store · 로컬과 동일 (sha256) · 구조 검증
   4. 정적 자산(manifest·아이콘 5종·sw.js) 200
   5. Playwright: 390×844 라이트/다크, 1280×800 — 목록·상세·탭 전환·홈 화면에 추가 배너·시트, 콘솔 오류 0, 가로 넘침 0
-  5-0. ①안 컴팩트 카드 — 카드 3장 844px 첫 화면 노출, 높이 ~136px(≤150), one_liner 원문·말줄임 없음,
+  5-0. ①안 컴팩트 카드 — 카드 모두 844px 첫 화면 노출, 높이 ~136px(≤150), one_liner 원문·말줄임 없음,
        기록 N건 · 출처 M곳 · 원형 › 버튼, 안내 카드 첫 화면 노출, 금지 표현 0건
+  5-0b. 완료 상태 배지 — 2026년 진안군의회 행정사무감사(audit2026) 카드·상세의 `완료` 배지(is-done · 진행 중과 다른 색),
+       스크린샷 live_issue_audit_list_mobile.png · live_issue_audit_timeline_mobile.png · (desktop)
   5-1. 상단 진안신문 링크 — 문구·href·target·rel, 1줄, 배너 바로 아래
-  5-2. 새 이름 — 헤더 제목 '진안 현안 따라가기' 1줄·말줄임 없음(390), manifest name, sw 캐시 v6, 스크린샷 live_issue_renamed_mobile.png
+  5-2. 새 이름 — 헤더 제목 '진안 현안 따라가기' 1줄·말줄임 없음(390), manifest name, sw 캐시 v7, 스크린샷 live_issue_renamed_mobile.png
   6. 증거 스크린샷: preview/live_issue_compact_mobile.png(· _dark) · live_issue_spa_hyatt_mobile.png · live_issue_spa_hyatt_detail.png · live_issue_mobile.png · live_issue_timeline.png · live_issue_desktop.png · live_issue_janews_bar.png
 """
 BANNED = ["졸속", "강행", "무책임", "파행", "날치기", "밀실", "꼼수", "혈세", "먹튀", "무법천지"]
@@ -129,7 +131,7 @@ def main():
     local = open(os.path.join(ROOT, "index.html"), "rb").read()
     t.ok(sha(body) == sha(local), f"index.html sha256 일치 ({sha(body)[:12]} vs {sha(local)[:12]})")
     t.ok(("진안 현안 " + "추적").encode() not in body, "index.html 구 명칭 잔여 0건")
-    t.ok(b"<title>\xec\xa7\x84\xec\x95\x88 \xed\x98\x84\xec\x95\x88 \xeb\x94\xb0\xeb\x9d\xbc\xea\xb0\x80\xea\xb8\xb0</title>" in body, "title 진안 현안 따라가기")
+    t.ok("<title>진안 현안 따라가기 | 진안군 주요 현안·공식 기록 타임라인</title>".encode() in body, "title 진안 현안 따라가기 …")
 
     print("== 3. data/issues.json")
     code, ctype, dbody = curl(BASE + "/data/issues.json")
@@ -146,6 +148,11 @@ def main():
         t.ok(not bad, f"[{it['id']}] 모든 타임라인 항목에 출처 URL")
         t.ok(len(it["stances"]) == 3, f"[{it['id']}] 입장 카드 3개")
     print("   " + " / ".join(f"{it['id']}: 타임라인 {len(it['timeline'])}건" for it in issues))
+    audit = next((x for x in issues if x["id"] == "audit2026"), None)
+    t.ok(audit is not None and audit.get("status") == "완료", "라이브: audit2026 완료 상태 현안 포함")
+    if audit:
+        t.ok(len(audit["timeline"]) >= 15, f"라이브: audit2026 타임라인 {len(audit['timeline'])}건")
+        t.ok(all(x["url"].startswith("http") for t in audit["timeline"] for x in t["sources"]), "라이브: audit2026 출처 URL")
 
     print("== 4. 정적 자산")
     for pth in ["/manifest.json", "/sw.js", "/icon-192.png", "/icon-512.png", "/icon-maskable-512.png", "/apple-touch-icon.png", "/favicon-32.png"]:
@@ -154,7 +161,7 @@ def main():
     mj = json.loads(curl(BASE + "/manifest.json")[2].decode("utf-8"))
     t.ok(mj.get("name") == "진안 현안 따라가기" and mj.get("short_name") == "진안 현안", f"라이브 manifest name·short_name ({mj.get('name')} / {mj.get('short_name')})")
     swb = curl(BASE + "/sw.js")[2]
-    t.ok(b"jinan-issue-v6" in swb and b"jinan-issue-v5" not in swb, "라이브 sw.js 캐시 v6")
+    t.ok(b"jinan-issue-v7" in swb and b"jinan-issue-v6" not in swb, "라이브 sw.js 캐시 v7")
 
     print("== 5. Playwright 라이브")
     with sync_playwright() as pw:
@@ -227,6 +234,40 @@ def main():
         t.ok(lib and lib["y"] < 844, f"라이브: '이렇게 정리합니다' 첫 화면 노출 (top={round(lib['y']) if lib else None})")
         lhits = [w for w in BANNED if w in page.inner_text("body")]
         t.ok(not lhits, f"라이브: 금지 가치판단 표현 0건 ({lhits})")
+
+        # 완료 상태 배지 — 진행 중과 한눈에 구분
+        done_issues = [x for x in issues if x["status"] == "완료"]
+        t.ok(len(done_issues) >= 1, "라이브: 완료 상태 현안 ≥1건")
+        for dit in done_issues:
+            dcard = page.locator(f'.issue-card[data-issue="{dit["id"]}"]')
+            dbadge = dcard.locator(".status-badge")
+            t.ok(dbadge.inner_text().strip() == "완료", f"라이브: [{dit['id']}] 상태 배지 '완료'")
+            t.ok("is-done" in (dbadge.get_attribute("class") or ""), f"라이브: [{dit['id']}] 완료 배지 is-done")
+            t.ok(dbadge.evaluate("e => getComputedStyle(e).color") == "rgb(51, 65, 85)", f"라이브: [{dit['id']}] 완료 배지 슬레이트 (#334155)")
+            t.ok(dbadge.evaluate("e => getComputedStyle(e).backgroundColor") == "rgb(233, 236, 240)", f"라이브: [{dit['id']}] 완료 배지 배경 (#E9ECF0)")
+            dbx = dcard.bounding_box()
+            t.ok(dbx and dbx["y"] + dbx["height"] <= 844, f"라이브: [{dit['id']}] 완료 카드 844px 첫 화면 안 (bottom={round(dbx['y']+dbx['height']) if dbx else None})")
+        t.ok(page.locator('.issue-card[data-issue="observatory"] .status-badge').evaluate("e => getComputedStyle(e).color") == "rgb(28, 107, 68)", "라이브: 진행 중 배지 초록 (#1C6B44)")
+        page.screenshot(path=os.path.join(PREVIEW, "live_issue_audit_list_mobile.png"))
+
+        # 상세 타임라인 (완료 현안 — 2026년 진안군의회 행정사무감사)
+        if audit:
+            page.goto(BASE + "/#issue=audit2026", wait_until="networkidle")
+            page.wait_for_selector(".tl-item"); page.wait_for_timeout(300)
+            t.ok("#issue=audit2026" in page.url, "라이브: audit2026 해시 라우팅")
+            t.ok(page.locator(".detail-head h1").inner_text() == audit["title"], "라이브: audit2026 상세 제목")
+            adb = page.locator(".detail-status .status-badge")
+            t.ok(adb.inner_text().strip() == "완료" and "is-done" in (adb.get_attribute("class") or ""), "라이브: audit2026 상세 완료 배지")
+            t.ok(page.locator(".tl-item").count() == len(audit["timeline"]), f"라이브: audit2026 타임라인 {len(audit['timeline'])}건")
+            t.ok(page.locator(".tl-item .src-link").count() >= len(audit["timeline"]), "라이브: audit2026 노드마다 원문 링크")
+            t.ok(overflow(page) <= 0, f"라이브: audit2026 상세 넘침 0 ({overflow(page)})")
+            page.screenshot(path=os.path.join(PREVIEW, "live_issue_audit_timeline_mobile.png"))
+            page.screenshot(path=os.path.join(PREVIEW, "live_issue_audit_timeline_mobile_full.png"), full_page=True)
+            page.locator("#tab-stances").click(); page.wait_for_selector(".stance-card"); page.wait_for_timeout(200)
+            t.ok(page.locator(".stance-card").count() == 3, "라이브: audit2026 입장 카드 3장")
+            page.locator("#tab-sources").click(); page.wait_for_selector(".src-row"); page.wait_for_timeout(200)
+            t.ok(page.locator(".src-row").count() == len(set(s["url"] for t in audit["timeline"] for s in t["sources"]) | set(s["url"] for st in audit["stances"] for i in st["items"] for s in i["sources"])), "라이브: audit2026 출처 모아보기 중복 제거")
+            page.goto(BASE + "/", wait_until="networkidle"); page.wait_for_selector(".issue-card"); page.wait_for_timeout(200)
         page.screenshot(path=os.path.join(PREVIEW, "live_issue_compact_mobile.png"))
         page.screenshot(path=os.path.join(PREVIEW, "live_issue_spa_hyatt_mobile.png"))
         page.screenshot(path=os.path.join(PREVIEW, "live_issue_mobile.png"))
@@ -280,6 +321,10 @@ def main():
             t.ok(bx and bx["y"] + bx["height"] <= 844, f"라이브 다크: 카드{i+1} 844px 첫 화면 안 (bottom={round(bx['y']+bx['height']) if bx else None})")
             t.ok(dcards.nth(i).locator(".ic-line").evaluate("e => e.scrollWidth - e.clientWidth") <= 1, f"라이브 다크: 카드{i+1} one_liner 말줄임 없음")
         t.ok(page.locator(".ic-line").first.inner_text() == issues[0]["one_liner"], "라이브 다크: one_liner 원문 그대로")
+        for dit in [x for x in issues if x["status"] == "완료"]:
+            ddb = page.locator(f'.issue-card[data-issue="{dit["id"]}"] .status-badge')
+            t.ok(ddb.evaluate("e => getComputedStyle(e).color") == "rgb(203, 213, 225)", f"라이브 다크: [{dit['id']}] 완료 배지 슬레이트 (#CBD5E1)")
+            t.ok(ddb.evaluate("e => getComputedStyle(e).backgroundColor") == "rgb(42, 48, 56)", f"라이브 다크: [{dit['id']}] 완료 배지 배경 (#2A3038)")
         page.screenshot(path=os.path.join(PREVIEW, "live_issue_compact_mobile_dark.png"))
         dnh = text_block_height(page, "#janewsBar")
         t.ok(0 < dnh <= 22, f"라이브 다크: 진안신문 링크 1줄 ({dnh}px)")
@@ -299,6 +344,12 @@ def main():
         t.ok(0 < wnh <= 24, f"라이브 데스크톱: 진안신문 링크 1줄 ({wnh}px)")
         t.ok(overflow(page) <= 0, f"라이브 데스크톱 넘침 0 ({overflow(page)})")
         page.screenshot(path=os.path.join(PREVIEW, "live_issue_desktop.png"))
+        page.screenshot(path=os.path.join(PREVIEW, "live_issue_audit_list_desktop.png"))
+        if audit:
+            page.goto(BASE + "/#issue=audit2026", wait_until="networkidle"); page.wait_for_selector(".tl-item"); page.wait_for_timeout(300)
+            t.ok(page.locator(".detail-head h1").inner_text() == audit["title"], "라이브 데스크톱: audit2026 상세 제목")
+            t.ok(page.locator(".tl-item").count() == len(audit["timeline"]), "라이브 데스크톱: audit2026 타임라인")
+            page.screenshot(path=os.path.join(PREVIEW, "live_issue_audit_timeline_desktop.png"))
         page.goto(BASE + "/#issue=transmission", wait_until="networkidle"); page.wait_for_selector(".tl-item"); page.wait_for_timeout(300)
         t.ok(page.locator(".tl-item").count() == len(issues[1]["timeline"]), "라이브 데스크톱: 송전선로 타임라인")
         page.screenshot(path=os.path.join(PREVIEW, "live_issue_desktop_timeline.png"))
