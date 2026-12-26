@@ -362,6 +362,7 @@ def main():
         t.ok(page.locator("#janewsBar").is_visible(), "라이브 다크: 진안신문 링크 보임")
         t.ok(page.locator("#liveBtn").is_visible() and page.locator("#liveBtn").get_attribute("href") == "https://livecouncil.jinan.go.kr/", "라이브 다크: 의회방송 버튼")
         t.ok(page.locator("#liveStatus").inner_text().strip() == livej["status_text"], "라이브 다크: 상태 줄")
+        page.screenshot(path=os.path.join(PREVIEW, "live_issue_council_live_mobile_dark.png"), clip={"x": 0, "y": 0, "width": 390, "height": 250})
         dcards = page.locator(".issue-card")
         for i in range(dcards.count()):
             bx = dcards.nth(i).bounding_box()
