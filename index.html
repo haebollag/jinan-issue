@@ -106,12 +106,34 @@ button{font-family:inherit; color:inherit}
 @media (min-width:720px){ .wrap{padding:16px 22px 40px} }
 
 /* ── 진안 포털로 돌아가기 링크 ─────────────────────────── */
-.portal-link{display:flex; width:fit-content; align-items:center; gap:2px; height:26px; margin:0 2px 8px; padding:0 10px 0 6px;
+.top-row{display:flex; align-items:center; justify-content:space-between; gap:8px; margin:0 2px 8px; min-height:26px}
+.portal-link{display:flex; width:fit-content; align-items:center; gap:2px; height:26px; margin:0; padding:0 10px 0 6px;
   border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--muted);
   font-size:12px; font-weight:700; letter-spacing:-.01em; text-decoration:none; line-height:1; white-space:nowrap}
 .portal-link svg{width:13px; height:13px; flex:none}
 .portal-link:hover{color:var(--ink); border-color:var(--line-2)}
 .portal-link:focus-visible{outline:none; box-shadow:0 0 0 3px var(--focus)}
+.top-row .back-btn{min-height:26px; padding:0 11px; font-size:11.5px; box-shadow:none}
+
+/* ── 의회방송 버튼 + 다음 일정 한 줄 ─────────────────────────── */
+.live-box{flex:none; display:flex; flex-direction:column; align-items:flex-end; gap:2px; margin-left:auto; min-width:0}
+.live-btn{display:inline-flex; align-items:center; gap:3px; height:26px; padding:0 9px; border:1px solid var(--line-2);
+  border-radius:999px; background:var(--surface); color:var(--indigo-ink); font-size:11px; font-weight:800; letter-spacing:-.01em;
+  text-decoration:none; line-height:1; white-space:nowrap}
+.live-btn .go{font-size:11px; font-weight:800}
+.live-btn:hover{background:var(--indigo-soft); border-color:var(--indigo-line)}
+.live-btn:focus-visible{outline:none; box-shadow:0 0 0 3px var(--focus)}
+.live-dot{display:none; width:7px; height:7px; border-radius:50%; background:#E5484D; flex:none}
+.live-status{margin:0; font-size:10px; font-weight:600; color:var(--muted); letter-spacing:-.01em; line-height:1.25; white-space:nowrap; text-align:right}
+.live-box.is-live .live-btn{background:#FDECEC; border-color:#F2B8BA; color:#B42318}
+.live-box.is-live .live-dot{display:inline-block; animation:livePulse 1.5s ease-in-out infinite}
+.live-box.is-live .live-status{color:#B42318; font-weight:800}
+@keyframes livePulse{0%,100%{opacity:1; transform:scale(1)}50%{opacity:.4; transform:scale(.8)}}
+@media (prefers-reduced-motion: reduce){ .live-box.is-live .live-dot{animation:none} }
+@media (prefers-color-scheme: dark){
+  .live-box.is-live .live-btn{background:#3A1E20; border-color:#7A3336; color:#FF9B9F}
+  .live-box.is-live .live-status{color:#FF9B9F}
+}
 
 /* ── 헤더 1줄 ─────────────── */
 .hero{display:flex; align-items:center; gap:10px; margin:2px 2px 12px; min-width:0}
@@ -223,6 +245,7 @@ button{font-family:inherit; color:inherit}
 .badge.paid{background:var(--b-paid-bg); color:var(--b-paid-ink)}
 .badge.latest{background:var(--tab-on); color:var(--tab-on-ink)}
 .tl-text{margin:0; font-size:14px; line-height:1.62; letter-spacing:-.01em; color:var(--ink)}
+.tl-speaker{display:inline-block; padding:1px 7px 2px; margin:0 5px 1px 0; border-radius:6px; background:var(--indigo-soft); color:var(--indigo-ink); font-size:11.5px; font-weight:800; letter-spacing:-.01em; line-height:1.45; white-space:nowrap; vertical-align:1px}
 .tl-src{margin-top:8px; display:flex; flex-wrap:wrap; gap:4px 12px}
 .src-link{display:inline-flex; align-items:baseline; gap:4px; font-size:12px; font-weight:700; color:var(--indigo-ink); text-decoration:none; line-height:1.5}
 .src-link .pub{font-weight:600; color:var(--muted)}
@@ -318,7 +341,10 @@ footer .ghost-btn:hover{background:var(--surface-2); border-color:var(--line-2)}
 <a class="news-bar" id="janewsBar" href="https://www.janews.co.kr/" target="_blank" rel="noopener noreferrer">진안 소식은 <b>진안신문</b>에서 <span class="go" aria-hidden="true">↗</span></a>
 
 <div class="wrap">
-  <a class="portal-link" href="https://jin-an.kr" aria-label="진안 포털로 돌아가기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>진안 포털</a>
+  <div class="top-row">
+    <a class="portal-link" href="https://jin-an.kr" aria-label="진안 포털로 돌아가기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>진안 포털</a>
+    <a class="back-btn" id="backBtn" href="#" hidden>← 목록</a>
+  </div>
   <header class="hero">
     <div class="logo" aria-hidden="true">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v18"/><circle cx="6" cy="7.5" r="2.1" fill="currentColor" stroke="none"/><circle cx="6" cy="15.5" r="2.1"/><path d="M11 7.5h7M11 15.5h7M11 11.5h4"/></svg>
@@ -327,7 +353,12 @@ footer .ghost-btn:hover{background:var(--surface-2); border-color:var(--line-2)}
       <h1>진안 현안 따라가기</h1>
       <p class="sub">공식 기록 · 보도 출처 타임라인</p>
     </div>
-    <a class="back-btn" id="backBtn" href="#" hidden>← 목록</a>
+    <div class="live-box" id="liveBox" data-live="0">
+      <a class="live-btn" id="liveBtn" href="https://livecouncil.jinan.go.kr/" target="_blank" rel="noopener noreferrer" aria-label="진안군의회 인터넷방송 새 창으로 열기">
+        <span class="live-dot" aria-hidden="true"></span><span id="liveBtnText">의회방송</span><span class="go" aria-hidden="true">↗</span>
+      </a>
+      <p class="live-status" id="liveStatus">다음 일정: 미정</p>
+    </div>
   </header>
 
   <main id="app"></main>
@@ -337,7 +368,6 @@ footer .ghost-btn:hover{background:var(--surface-2); border-color:var(--line-2)}
       <span><b>진안 현안 따라가기</b> · issue.jin-an.kr</span>
       <span id="footUpdated"></span>
     </div>
-    <p id="footNotice" style="margin:6px 0 0"></p>
     <div class="foot-row" style="margin-top:8px">
       <button type="button" class="ghost-btn" id="footerInstallBtn" hidden>홈 화면에 추가</button>
       <a class="foot-link" href="https://haebollag.com" target="_blank" rel="noopener">해볼락 홈페이지 ↗</a>
@@ -386,6 +416,12 @@ footer .ghost-btn:hover{background:var(--surface-2); border-color:var(--line-2)}
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
       return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
     });
+  }
+  function markSpeaker(s) {
+    return esc(s).replace(/\[발언자: ([^\]]+)\]/g, '<span class="tl-speaker">[발언자: $1]</span>');
+  }
+  function contactHtml(s) {
+    return esc(s).replace(' 확인 후', '<br>확인 후');
   }
   function fmtDate(d) { return String(d || '').replace(/-/g, '.'); }
   function dateKey(d) { return d.length === 7 ? d + '-00' : d; }
@@ -477,7 +513,7 @@ footer .ghost-btn:hover{background:var(--surface-2); border-color:var(--line-2)}
 
     html += '<section class="info-card" aria-label="제보 정정">' +
       '<h2>제보 · 정정 요청</h2>' +
-      '<p>' + esc(meta.contact) + '</p></section>';
+      '<p>' + contactHtml(meta.contact) + '</p></section>';
 
     app.innerHTML = html;
     document.getElementById('backBtn').hidden = true;
@@ -543,7 +579,7 @@ footer .ghost-btn:hover{background:var(--surface-2); border-color:var(--line-2)}
         '<time class="tl-date" datetime="' + esc(t.date) + '">' + esc(t.label || fmtDate(t.date)) + '</time>' +
         '<div class="tl-card">' +
         '<div class="tl-meta">' + badge + (isLatest ? '<span class="badge latest">최신</span>' : '') + '</div>' +
-        '<p class="tl-text">' + esc(t.text) + '</p>' +
+        '<p class="tl-text">' + markSpeaker(t.text) + '</p>' +
         '<div class="tl-src">' + srcLinks(t.sources) + '</div>' +
         '</div></li>';
     });
@@ -559,7 +595,7 @@ footer .ghost-btn:hover{background:var(--surface-2); border-color:var(--line-2)}
         '<span class="stance-n">' + (st.items || []).length + '개</span></div>' +
         (st.note ? '<p class="stance-note">' + esc(st.note) + '</p>' : '') +
         '<ul class="stance-list">' + (st.items || []).map(function (item) {
-          return '<li class="stance-item"><p>' + esc(item.text) + '</p><div class="tl-src">' + srcLinks(item.sources) + '</div></li>';
+          return '<li class="stance-item"><p>' + markSpeaker(item.text) + '</p><div class="tl-src">' + srcLinks(item.sources) + '</div></li>';
         }).join('') + '</ul></article>';
     });
     html += '</div>';
@@ -721,6 +757,25 @@ footer .ghost-btn:hover{background:var(--surface-2); border-color:var(--line-2)}
     if (e.key === 'Escape' && installSheet && !installSheet.hidden) closeInstallSheet();
   });
 
+  /* ───────────────────────── 의회방송 상태 (data/live.json) ───────────────────────── */
+  function applyLiveStatus(st) {
+    var box = document.getElementById('liveBox');
+    var btn = document.getElementById('liveBtn');
+    var bt = document.getElementById('liveBtnText');
+    var ls = document.getElementById('liveStatus');
+    if (!box || !ls) return;
+    var isLive = !!(st && st.live);
+    box.classList.toggle('is-live', isLive);
+    box.setAttribute('data-live', isLive ? '1' : '0');
+    if (bt) bt.textContent = isLive ? 'LIVE 의회방송' : '의회방송';
+    if (btn) btn.setAttribute('aria-label', isLive ? '진안군의회 인터넷방송 지금 방송 중 — 새 창으로 열기' : '진안군의회 인터넷방송 새 창으로 열기');
+    ls.textContent = (st && st.status_text) || '다음 일정: 미정';
+  }
+  fetch('./data/live.json', { cache: 'no-store' })
+    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(applyLiveStatus)
+    .catch(function () { applyLiveStatus(null); });
+
   /* ───────────────────────── 부트 ───────────────────────── */
   loadSort();
   fetch(DATA_URL, { cache: 'no-store' })
@@ -730,8 +785,6 @@ footer .ghost-btn:hover{background:var(--surface-2); border-color:var(--line-2)}
       if (data.meta) {
         var fu = document.getElementById('footUpdated');
         if (fu) fu.textContent = '마지막 정리 ' + fmtDate(data.meta.updated_at);
-        var fn = document.getElementById('footNotice');
-        if (fn) fn.textContent = data.meta.contact || '';
         var bn = document.getElementById('banner');
         if (bn && data.meta.banner) bn.innerHTML = esc(data.meta.banner).replace('공식 기록과 보도 출처', '<b>공식 기록과 보도 출처</b>');
       }

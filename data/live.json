@@ -1,0 +1,25 @@
+{
+  "live": false,
+  "live_title": null,
+  "status_text": "다음 일정: 미정",
+  "next_session": null,
+  "checked_at": "2026-12-27T08:43:56+09:00",
+  "degraded": false,
+  "sources": {
+    "live": {
+      "url": "https://livecouncil.jinan.go.kr/",
+      "ok": true,
+      "note": "2026년 12월 27일 일 · 오늘의 생방송 일정 없음"
+    },
+    "notice": {
+      "url": "https://council.jinan.go.kr/kr/noticeBBS.do",
+      "ok": true,
+      "note": "최신 개최 공고: 제310회 진안군의회 제2차정례회 개최 (2026-11-02) · 회기 2026-11-05~2026-12-18 · 종료"
+    },
+    "year_plan": {
+      "url": "https://council.jinan.go.kr/kr/activity/yearPlanCnts.do",
+      "ok": true,
+      "note": "2026년도 연간 회기 일정표 · 전체 7개 회기 · 향후 0건"
+    }
+  }
+}

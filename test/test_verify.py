@@ -21,6 +21,7 @@
 import functools
 import json
 import os
+import re
 import subprocess
 import sys
 import threading
@@ -123,6 +124,63 @@ def main():
         t.ok(all((s.get("url", "").startswith("http")) for tt in it["timeline"] for s in tt["sources"]),
              f"[{it['id']}] 모든 타임라인 항목 출처 URL")
         t.ok(len(it["stances"]) == 3, f"[{it['id']}] 입장 카드 3개")
+
+    # ── 1-1. audit2026 위원별 발언자 표기 균형 ───────────────────────
+    print("== 1-1. audit2026 위원별 발언자 표기 균형")
+    audit = next(x for x in ISSUES if x["id"] == "audit2026")
+    MEMBERS = ["손동규", "한효임", "이미옥", "김민규", "이명진", "이루라"]
+    allowed = {m + " 의원" for m in MEMBERS}
+    counts = {m: 0 for m in MEMBERS}
+    bad_tags, tagged, head_tagged = [], 0, 0
+    for tt in audit["timeline"]:
+        tags = re.findall(r"\[발언자: ([^\]]+)\]", tt["text"])
+        for tag in tags:
+            if tag not in allowed:
+                bad_tags.append(tag)
+        if tags:
+            tagged += 1
+            if tt["text"].lstrip().startswith("[발언자: "):
+                head_tagged += 1
+        for m in MEMBERS:
+            counts[m] += tt["text"].count(f"[발언자: {m} 의원]")
+    t.ok(not bad_tags, f"발언자 표기는 '[발언자: ○○○ 의원]' 형식만 ({bad_tags[:3]})")
+    t.ok(tagged >= 13, f"발언자 표기 타임라인 항목 {tagged}건 (≥13)")
+    t.ok(head_tagged >= 10, f"본문 앞머리 [발언자: …] 표기 {head_tagged}건 (≥10)")
+    for m in MEMBERS:
+        t.ok(counts[m] >= 1, f"[audit2026] {m} 의원 발언 표기 {counts[m]}건 (≥1)")
+    t.ok(max(counts.values()) - min(counts.values()) <= 2,
+         f"[audit2026] 위원별 발언 표기 균형 (최다 {max(counts.values())} · 최소 {min(counts.values())}): {counts}")
+    for it in ISSUES:
+        if it["id"] != "audit2026":
+            t.ok(not any("[발언자: " in tt["text"] for tt in it["timeline"]), f"[{it['id']}] 기존 현안 타임라인 불변(발언자 표기 없음)")
+    t.ok("발언자: ○○○ 의원" in audit["summary"] and "확인된 것만" in audit["summary"], "summary에 발언자 표기·확인된 발언만 수록 명시")
+    t.ok("발언자 표기" in [f["label"] for f in audit["facts"]], "facts에 발언자 표기 항목")
+    t.ok(all(k in audit["timeline"][-1]["text"] for k in ["회의록", "확인된 것만", "466건 전체"]),
+         "최신(12.27) 항목에 미확인 한계 메모")
+    t.ok(any("회의록" in f["value"] and "미확인" in f["value"] for f in audit["facts"]), "facts 자료 범위에 회의록 미확인 명시")
+
+    # ── 1-2. data/live.json ─────────────────────────────────────────
+    print("== 1-2. data/live.json (의회방송 상태)")
+    live_p = os.path.join(ROOT, "data", "live.json")
+    t.ok(os.path.exists(live_p), "data/live.json 존재")
+    lj = json.load(open(live_p, encoding="utf-8"))
+    for k in ("live", "live_title", "status_text", "next_session", "checked_at", "sources"):
+        t.ok(k in lj, f"live.json 필드 {k}")
+    t.ok(isinstance(lj["live"], bool), "live.json live 는 bool")
+    t.ok(lj["status_text"] == "다음 일정: 미정" or lj["status_text"].startswith("다음 회기: ") or lj["status_text"].startswith("지금 방송 중"),
+         f"live.json status_text 형식 ({lj['status_text']!r})")
+    if lj["live"]:
+        t.ok(lj["status_text"].startswith("지금 방송 중"), "live=true 면 status_text '지금 방송 중…'")
+    elif lj["next_session"]:
+        t.ok(lj["status_text"] == lj["next_session"]["text"], "다음 회기 있으면 status_text = next_session.text")
+    else:
+        t.ok(lj["status_text"] == "다음 일정: 미정", "다음 회기 없으면 status_text '다음 일정: 미정'")
+    srcs = lj.get("sources", {})
+    t.ok(set(srcs.keys()) == {"live", "notice", "year_plan"}, f"live.json sources 3곳 ({sorted(srcs.keys())})")
+    t.ok(srcs["live"]["url"] == "https://livecouncil.jinan.go.kr/", "live 출처 URL")
+    t.ok(srcs["notice"]["url"] == "https://council.jinan.go.kr/kr/noticeBBS.do", "notice 출처 URL")
+    t.ok(srcs["year_plan"]["url"] == "https://council.jinan.go.kr/kr/activity/yearPlanCnts.do", "year_plan 출처 URL")
+    t.ok(bool(re.match(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\+09:00$", lj.get("checked_at", ""))), f"checked_at KST ISO ({lj.get('checked_at')})")
 
     srv = serve()
     with sync_playwright() as pw:
@@ -249,11 +307,81 @@ def main():
         nfs = nb.evaluate("e => parseFloat(getComputedStyle(e).fontSize)")
         t.ok(nfs <= 13, f"작은 글자 ({nfs}px)")
 
+        # ── 2-2. 의회방송 버튼 · 다음 일정 한 줄 ──────────────────
+        print("== 2-2. 의회방송 버튼 + 다음 일정 한 줄")
+        lbx = page.locator("#liveBox"); lbtn = page.locator("#liveBtn"); ls = page.locator("#liveStatus")
+        t.ok(lbx.count() == 1 and lbtn.count() == 1 and lbtn.is_visible(), "의회방송 버튼 존재·보임")
+        t.ok(lbtn.get_attribute("href") == "https://livecouncil.jinan.go.kr/", f"href https://livecouncil.jinan.go.kr/ ({lbtn.get_attribute('href')})")
+        t.ok(lbtn.get_attribute("target") == "_blank", "target=_blank")
+        lrel2 = (lbtn.get_attribute("rel") or "").split()
+        t.ok("noopener" in lrel2 and "noreferrer" in lrel2, f"rel=noopener noreferrer ({lbtn.get_attribute('rel')})")
+        t.ok("의회방송" in lbtn.inner_text() and "↗" in lbtn.inner_text(), f"버튼 문구 '의회방송 ↗' ({lbtn.inner_text()!r})")
+        lj2 = json.load(open(os.path.join(ROOT, "data", "live.json"), encoding="utf-8"))
+        hxb = page.locator(".hero h1").bounding_box(); btnb = lbtn.bounding_box(); wrapb = page.locator(".wrap").bounding_box()
+        t.ok(btnb and hxb and btnb["x"] >= hxb["x"] + hxb["width"] - 1, "버튼은 타이틀 행 우측(제목 오른쪽)")
+        t.ok(btnb and abs((btnb["x"] + btnb["width"]) - (wrapb["x"] + wrapb["width"] - 16)) <= 2.5, "버튼 우측 정렬")
+        t.ok(btnb and hxb and abs((btnb["y"] + btnb["height"] / 2) - (hxb["y"] + hxb["height"] / 2)) <= 14, "버튼은 타이틀 행 안(세로 가운데 근처)")
+        t.ok(ls.count() == 1 and ls.is_visible(), "버튼 밑 상태 한 줄 보임")
+        t.ok(ls.inner_text().strip() == lj2["status_text"], f"상태 줄 = data/live.json status_text ({ls.inner_text()!r})")
+        lsb = ls.bounding_box()
+        t.ok(lsb and btnb and lsb["y"] >= btnb["y"] + btnb["height"] - 1, "상태 줄은 버튼 아래")
+        t.ok(lsb and lsb["x"] >= 0 and lsb["x"] + lsb["width"] <= 390, f"상태 줄 화면 안 ({round(lsb['width']) if lsb else None}px)")
+        t.ok(ls.evaluate("e => e.scrollWidth - e.clientWidth") <= 1, "상태 줄 말줄임 없음")
+        t.ok(page.locator(".banner").count() == 1, "상단 배너는 중립성 배너 1개뿐(라이브 띠·배너 없음)")
+        t.ok("is-live" not in (lbx.get_attribute("class") or ""), "평소에는 is-live 아님")
+        t.ok(lbx.locator(".live-dot").is_hidden(), "평소에는 빨간 점 숨김")
+
+        # ── 2-3. 하단 문구: 제보·정정 요청은 카드에만 · 푸터 중복 제거 · 줄바꿈 ──
+        print("== 2-3. 제보·정정 요청 줄바꿈 · 푸터 중복 제거")
+        contact = DATA["meta"]["contact"]
+        ccard = page.locator(".info-card").filter(has_text="제보 · 정정 요청")
+        t.ok(ccard.count() == 1, "제보·정정 요청 카드 1개")
+        cpt = ccard.locator("p").first
+        t.ok(contact.split(" 확인 후")[0] in cpt.inner_text(), "제보·정정 요청 카드 안내 문장 유지")
+        t.ok("<br>확인 후 반영합니다." in cpt.inner_html(), "카드: '확인 후' 앞 <br> 줄바꿈")
+        clines = [l.strip() for l in cpt.inner_text().split("\n") if l.strip()]
+        t.ok(len(clines) == 2 and clines[0].endswith("알려 주세요.") and clines[1] == "확인 후 반영합니다.", f"카드 2줄: 첫 줄 '…알려 주세요.' / 둘째 줄 '확인 후 반영합니다.' ({clines})")
+        foot_txt = page.locator("footer").inner_text()
+        t.ok(contact.split(" 확인 후")[0].strip() not in foot_txt, "푸터에 제보·정정 문장 중복 없음")
+        t.ok(page.locator("#footNotice").count() == 0, "푸터 중복 문구 요소(#footNotice) 없음")
+        t.ok("진안 현안 따라가기 · issue.jin-an.kr" in foot_txt and "마지막 정리" in foot_txt, "푸터 제목·마지막 정리 유지")
+        t.ok("해볼락 홈페이지" in foot_txt and "↗" in foot_txt, "푸터 해볼락 홈페이지 링크 유지")
+        page.evaluate("() => window.scrollTo(0, document.body.scrollHeight)")
+        page.wait_for_timeout(200)
+        shot(page, "local_bottom_contact_mobile.png")
+        page.evaluate("() => window.scrollTo(0, 0)")
+        page.wait_for_timeout(150)
+
         t.ok(overflow(page) <= 0, f"모바일 목록 가로 넘침 0px ({overflow(page)})")
         t.ok(not errors, f"모바일 목록 콘솔 오류 0 ({errors[:2]})")
         shot(page, "local_list_mobile.png")
         t.ok(page.locator("#installBar").is_visible(), "하단 홈 화면에 추가 배너 표시")
         t.ok(page.locator("#backBtn").is_hidden(), "목록에서는 뒤로 버튼 숨김")
+
+        # ── 2-4. 라이브 방송 중(모의 data/live.json) — 빨간 점 + LIVE 의회방송 ──
+        print("== 2-4. 라이브 방송 중 상태(모의 live.json)")
+        ctxl = browser.new_context(viewport={"width": 390, "height": 844}, color_scheme="light", device_scale_factor=2)
+        plv = ctxl.new_page()
+        plv_err = []
+        plv.on("console", lambda m: plv_err.append(m.text) if m.type == "error" else None)
+        plv.on("pageerror", lambda e: plv_err.append(str(e)))
+        mock_live = {"live": True, "live_title": "본회의", "status_text": "지금 방송 중 · 본회의", "next_session": None,
+                     "checked_at": "2026-12-27T10:00:00+09:00", "degraded": False, "sources": {}}
+        plv.route("**/data/live.json", lambda route: route.fulfill(status=200, content_type="application/json",
+                                                                   body=json.dumps(mock_live, ensure_ascii=False)))
+        plv.goto(BASE + "/", wait_until="networkidle"); plv.wait_for_selector(".issue-card"); plv.wait_for_timeout(200)
+        t.ok("is-live" in (plv.locator("#liveBox").get_attribute("class") or ""), "라이브: #liveBox.is-live")
+        t.ok("LIVE 의회방송" in plv.locator("#liveBtn").inner_text(), f"라이브: 버튼 'LIVE 의회방송' ({plv.locator('#liveBtn').inner_text()!r})")
+        t.ok(plv.locator("#liveStatus").inner_text().strip() == "지금 방송 중 · 본회의", f"라이브: 상태 줄 ({plv.locator('#liveStatus').inner_text()!r})")
+        t.ok(plv.locator(".live-dot").is_visible(), "라이브: 빨간 점 표시")
+        dotc = plv.locator(".live-dot").evaluate("e => getComputedStyle(e).backgroundColor")
+        t.ok(dotc == "rgb(229, 72, 77)", f"라이브: 빨간 점 #E5484D ({dotc})")
+        lvc = plv.locator("#liveStatus").evaluate("e => getComputedStyle(e).color")
+        t.ok(lvc == "rgb(180, 35, 24)", f"라이브: 상태 줄 빨강 (#B42318) ({lvc})")
+        t.ok(overflow(plv) <= 0, f"라이브 모의 목록 넘침 0 ({overflow(plv)})")
+        plv.screenshot(path=os.path.join(PREVIEW, "local_live_state_mobile.png"))
+        t.ok(not plv_err, f"라이브 모의 콘솔 오류 0 ({plv_err[:2]})")
+        ctxl.close()
 
         # ── 3. 상세: 타임라인 (모바일 라이트) ───────────────────
         print("== 3. 상세 타임라인 390×844 라이트")
@@ -368,6 +496,27 @@ def main():
                 p2.locator('#tab-timeline').click(); p2.wait_for_selector(".tl-item")
                 t.ok(p2.locator(".badge.paid").count() >= 1, "진안신문 [구독자 전용] 배지 표시")
                 shot(p2, "local_detail_transmission.png")
+            if it["id"] == "audit2026":
+                p2.locator('#tab-timeline').click(); p2.wait_for_selector(".tl-item"); p2.wait_for_timeout(200)
+                sp = p2.locator(".tl-speaker")
+                exp_sp = sum(len(re.findall(r"\[발언자: [^\]]+\]", tt["text"])) for tt in it["timeline"])
+                t.ok(sp.count() == exp_sp and exp_sp >= 16, f"[audit2026] 발언자 강조 배지 {sp.count()}개 (== 표기 {exp_sp}개)")
+                sptxt = [x.inner_text().strip() for x in sp.all()]
+                for m in ["손동규", "한효임", "이미옥", "김민규", "이명진", "이루라"]:
+                    t.ok(f"[발언자: {m} 의원]" in sptxt, f"[audit2026] 화면에 '[발언자: {m} 의원]' 표기")
+                sbc = sp.first.evaluate("e => getComputedStyle(e).backgroundColor")
+                t.ok(sbc == "rgb(238, 240, 254)", f"[audit2026] 발언자 배지 배경 인디고 소프트 #EEF0FE ({sbc})")
+                t.ok(sp.first.evaluate("e => e.scrollWidth - e.clientWidth") <= 1, "[audit2026] 발언자 배지 말줄임 없음")
+                t.ok(p2.locator(".tl-item .tl-text .tl-speaker").count() == exp_sp, "[audit2026] 타임라인 본문 안 발언자 배지")
+                # 5분 자유발언에도 발언자 표기
+                sp_speech = [x for x in sptxt if x in ["[발언자: 이미옥 의원]", "[발언자: 김민규 의원]", "[발언자: 이루라 의원]", "[발언자: 한효임 의원]", "[발언자: 손동규 의원]", "[발언자: 이명진 의원]"]]
+                t.ok(len(sp_speech) >= 8, f"[audit2026] 6명 모두 발언자 배지 포함 ({len(sp_speech)})")
+                p2.locator('#tab-stances').click(); p2.wait_for_selector(".stance-card"); p2.wait_for_timeout(150)
+                t.ok(p2.locator(".stance-item .tl-speaker").count() >= 2, "[audit2026] 입장 정리에 발언자 표기 유지")
+                p2.locator('#tab-timeline').click(); p2.wait_for_selector(".tl-item"); p2.wait_for_timeout(200)
+                p2.evaluate("() => { const el = document.querySelector('.tl-item .tl-speaker'); window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 150); }")
+                p2.wait_for_timeout(200)
+                shot(p2, "local_audit_speakers_mobile.png")
             ctx2.close()
 
         # ── 5-1. one_liner 없는 현안 → summary 1줄 말줄임 폴백 ──────
@@ -556,7 +705,7 @@ def main():
         t.ok(mf["name"] == "진안 현안 따라가기" and mf["display"] == "standalone", "manifest 이름·standalone")
         t.ok(len(mf["icons"]) == 3, "manifest 아이콘 3종(any 2 + maskable)")
         swtxt = page.request.get(BASE + "/sw.js").text()
-        t.ok("jinan-issue-v7" in swtxt and "jinan-issue-v6" not in swtxt, "서비스워커 캐시 버전 v7 (v6 문자열 없음)")
+        t.ok("jinan-issue-v8" in swtxt and "jinan-issue-v7" not in swtxt, "서비스워커 캐시 버전 v8 (v7 문자열 없음)")
         page.wait_for_timeout(1200)
         sw_state = page.evaluate("""async () => {
             const reg = await navigator.serviceWorker.getRegistration();
