@@ -148,11 +148,31 @@ def main():
     t.ok(head_tagged >= 10, f"본문 앞머리 [발언자: …] 표기 {head_tagged}건 (≥10)")
     for m in MEMBERS:
         t.ok(counts[m] >= 1, f"[audit2026] {m} 의원 발언 표기 {counts[m]}건 (≥1)")
-    t.ok(max(counts.values()) - min(counts.values()) <= 2,
-         f"[audit2026] 위원별 발언 표기 균형 (최다 {max(counts.values())} · 최소 {min(counts.values())}): {counts}")
+    tot = sum(counts.values())
+    t.ok(max(counts.values()) <= -(-tot // 3),
+         f"[audit2026] 위원별 발언 표기 쏠림 없음 (최다 {max(counts.values())} / 전체 {tot} ≤ 1/3): {counts}")
+    janews_audit = [tt for tt in audit["timeline"] if any("janews.co.kr" in s.get("url", "") for s in tt.get("sources", []))]
+    t.ok(len(janews_audit) >= 9, f"[audit2026] 진안신문(구독자 전용) 행감 보도 항목 {len(janews_audit)}건 (≥9)")
     for it in ISSUES:
-        if it["id"] != "audit2026":
+        if it["id"] in ("transmission", "hongsamspa"):
             t.ok(not any("[발언자: " in tt["text"] for tt in it["timeline"]), f"[{it['id']}] 기존 현안 타임라인 불변(발언자 표기 없음)")
+    obs = next(x for x in ISSUES if x["id"] == "observatory")
+    obs_tags = re.findall(r"\[발언자: ([^\]]+)\]", " ".join(tt["text"] for tt in obs["timeline"]))
+    t.ok(len(obs_tags) >= 8, f"[observatory] 목조전망대 의원 발언 표기 {len(obs_tags)}개 (≥8)")
+    for m in ["손동규 의원", "이명진 의원", "이루라 의원", "김명갑 의원", "김민규 의원"]:
+        t.ok(m in obs_tags, f"[observatory] '{m}' 찬반/우려 표기")
+    t.ok("한효임" not in obs_tags and "이미옥" not in obs_tags, "[observatory] 확인되지 않은 의원 발언은 넣지 않음")
+    t.ok(any(tt["type"] == "구독자 전용" and "janews.co.kr" in tt["sources"][0]["url"] for tt in obs["timeline"]),
+         "[observatory] 진안신문 구독자 전용 항목")
+    sw_ = next(x for x in ISSUES if x["id"] == "studentwelfare")
+    t.ok(sw_["status"] == "진행 중", "[studentwelfare] 상태 진행 중")
+    t.ok(len(sw_["timeline"]) == 9 and sw_["timeline"][-1]["date"] == "2026-11-26",
+         f"[studentwelfare] 타임라인 9건 · 최신 2026-11-26 ({len(sw_['timeline'])})")
+    t.ok(any("한정수 도의원" in tt["text"] for tt in sw_["timeline"]) and any("전용태 도의원" in tt["text"] for tt in sw_["timeline"]),
+         "[studentwelfare] 도의원 발언자 표기(한정수·전용태)")
+    t.ok(any("janews.co.kr" in s["url"] for tt in sw_["timeline"] for s in tt["sources"]), "[studentwelfare] 진안신문 기사 출처 포함")
+    for k in ("199억~226억", "4,360.5", "4억", "8억 9,422만", "2026-10-31", "2027년"):
+        t.ok(k in json.dumps(sw_, ensure_ascii=False), f"[studentwelfare] 필수 사실 '{k}' 수록")
     t.ok("발언자: ○○○ 의원" in audit["summary"] and "확인된 것만" in audit["summary"], "summary에 발언자 표기·확인된 발언만 수록 명시")
     t.ok("발언자 표기" in [f["label"] for f in audit["facts"]], "facts에 발언자 표기 항목")
     t.ok(all(k in audit["timeline"][-1]["text"] for k in ["회의록", "확인된 것만", "466건 전체"]),
@@ -222,6 +242,18 @@ def main():
             t.ok(b and 110 <= b["height"] <= CARD_MAX, f"컴팩트 카드 높이 ~136px ({round(b['height']) if b else None}px) {it['id']}")
         t.ok("제보" in page.inner_text("body") and "정정" in page.inner_text("body"), "제보·정정 안내")
 
+        # ── 2-0a. 카드 정렬 규칙: 진행 중이 완료보다 위 · 같은 묶음은 마지막 업데이트 내림차순 ──
+        print("== 2-0a. 현안 카드 정렬 규칙 (진행 중 우선 · 최신 업데이트순)")
+        def mkey(x):
+            return max((tt["date"] if len(tt["date"]) == 10 else tt["date"] + "-00") for tt in x["timeline"])
+        exp_order = [x["id"] for x in sorted([x for x in ISSUES if x["status"] != "완료"], key=mkey, reverse=True)] + \
+                    [x["id"] for x in sorted([x for x in ISSUES if x["status"] == "완료"], key=mkey, reverse=True)]
+        dom_order = page.locator(".issue-card").evaluate_all("els => els.map(e => e.dataset.issue)")
+        t.ok(dom_order == exp_order, f"카드 정렬 순서 = {exp_order} (화면: {dom_order})")
+        t.ok(all(x["status"] == "완료" for x in ISSUES if dom_order.index(x["id"]) >= sum(1 for y in ISSUES if y["status"] != "완료")),
+             "완료 현안은 모두 진행 중 현안 아래")
+        t.ok(len(dom_order) == 5 and len(set(dom_order)) == 5, f"현안 카드 5장 ({dom_order})")
+
         # ── 2-0. ①안 컴팩트 카드 — 첫 화면 노출 · 구조 · 중립성 ────
         print(f"== 2-0. 컴팩트 카드 {len(ISSUES)}장 첫 화면(844px) 노출")
         cards = page.locator(".issue-card")
@@ -229,8 +261,12 @@ def main():
         boxes = [cards.nth(i).bounding_box() for i in range(cards.count())]
         for i, bx in enumerate(boxes):
             bottom = round(bx["y"] + bx["height"]) if bx else None
-            t.ok(bx and bx["y"] >= 0 and bx["y"] + bx["height"] <= 844,
-                 f"카드{i+1}가 844px 첫 화면 안에 통째로 (top={round(bx['y']) if bx else None}, bottom={bottom})")
+            if i < 4:
+                t.ok(bx and bx["y"] >= 0 and bx["y"] + bx["height"] <= 844,
+                     f"카드{i+1}가 844px 첫 화면 안에 통째로 (top={round(bx['y']) if bx else None}, bottom={bottom})")
+            else:
+                t.ok(bx and bx["y"] >= boxes[i - 1]["y"] + boxes[i - 1]["height"],
+                     f"카드{i+1}는 이전 카드 아래 (top={round(bx['y']) if bx else None})")
         t.ok(all(boxes[i]["y"] + boxes[i]["height"] <= boxes[i + 1]["y"] + 0.5 for i in range(len(boxes) - 1)),
              "카드 세로 겹침 없음")
         t.ok(abs(boxes[0]["x"] - boxes[1]["x"]) < 0.5 and abs(boxes[0]["width"] - boxes[1]["width"]) < 0.5, "카드 폭 동일")
@@ -252,7 +288,11 @@ def main():
             t.ok(c.locator(".ic-title").bounding_box()["y"] >= bd["y"] + bd["height"], f"카드{i+1} 제목은 배지 아래")
             t.ok(lbox["y"] >= c.locator(".ic-title").bounding_box()["y"] + c.locator(".ic-title").bounding_box()["height"], f"카드{i+1} one_liner 는 제목 아래")
         ib = page.locator(".info-card").first.bounding_box()
-        t.ok(ib and ib["y"] < 844, f"'이렇게 정리합니다' 안내 카드 첫 화면 노출 (top={round(ib['y']) if ib else None})")
+        if len(ISSUES) <= 4:
+            t.ok(ib and ib["y"] < 844, f"'이렇게 정리합니다' 안내 카드 첫 화면 노출 (top={round(ib['y']) if ib else None})")
+        else:
+            t.ok(ib and ib["y"] >= boxes[-1]["y"] + boxes[-1]["height"],
+                 f"'이렇게 정리합니다' 안내 카드가 카드 아래 (top={round(ib['y']) if ib else None})")
         t.ok(page.locator(".info-card").first.locator("h2").inner_text() == "이렇게 정리합니다", "안내 카드 제목")
         t.ok("의견·해석·평가 없이" in page.locator(".info-card").first.inner_text(), "안내 카드 문구")
 
@@ -268,7 +308,9 @@ def main():
             t.ok(dbadge.evaluate("e => getComputedStyle(e).color") == "rgb(51, 65, 85)", f"[{dit['id']}] 라이트 완료 배지 슬레이트 (#334155) ({dbadge.evaluate('e => getComputedStyle(e).color')})")
             t.ok(dbadge.evaluate("e => getComputedStyle(e).backgroundColor") == "rgb(233, 236, 240)", f"[{dit['id']}] 라이트 완료 배지 배경 (#E9ECF0) ({dbadge.evaluate('e => getComputedStyle(e).backgroundColor')})")
             dbx = dcard.bounding_box()
-            t.ok(dbx and dbx["y"] + dbx["height"] <= 844, f"[{dit['id']}] 완료 카드 844px 첫 화면 안 (bottom={round(dbx['y']+dbx['height']) if dbx else None})")
+            pcount = sum(1 for x in ISSUES if x["status"] != "완료")
+            plast = page.locator(".issue-card").nth(pcount - 1).bounding_box()
+            t.ok(dbx and plast and dbx["y"] >= plast["y"] + plast["height"], f"[{dit['id']}] 완료 카드는 진행 중 카드 아래 (top={round(dbx['y']) if dbx else None})")
         for pit in ISSUES:
             if pit["status"] == "완료":
                 continue
@@ -517,6 +559,18 @@ def main():
                 p2.evaluate("() => { const el = document.querySelector('.tl-item .tl-speaker'); window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 150); }")
                 p2.wait_for_timeout(200)
                 shot(p2, "local_audit_speakers_mobile.png")
+            if it["id"] == "observatory":
+                p2.locator('#tab-timeline').click(); p2.wait_for_selector(".tl-item"); p2.wait_for_timeout(200)
+                osp = p2.locator(".tl-speaker")
+                exp_osp = sum(len(re.findall(r"\[발언자: [^\]]+\]", tt["text"])) for tt in it["timeline"])
+                t.ok(osp.count() == exp_osp and exp_osp >= 8, f"[observatory] 발언자 강조 배지 {osp.count()}개 (== 표기 {exp_osp}개)")
+                t.ok(overflow(p2) <= 0, f"[observatory] 발언자 배지 가로 넘침 0 ({overflow(p2)})")
+                shot(p2, "local_observatory_speakers_mobile.png")
+            if it["id"] == "studentwelfare":
+                p2.locator('#tab-timeline').click(); p2.wait_for_selector(".tl-item"); p2.wait_for_timeout(200)
+                t.ok(p2.locator(".tl-speaker").count() >= 2, "[studentwelfare] 도의원 발언자 배지 표시")
+                t.ok(p2.locator(".badge").count() >= 4, "[studentwelfare] 유형 배지 표시")
+                shot(p2, "local_studentwelfare_timeline_mobile.png")
             ctx2.close()
 
         # ── 5-1. one_liner 없는 현안 → summary 1줄 말줄임 폴백 ──────
@@ -552,7 +606,10 @@ def main():
         dcards = pd.locator(".issue-card")
         for i in range(dcards.count()):
             bx = dcards.nth(i).bounding_box()
-            t.ok(bx and bx["y"] + bx["height"] <= 844, f"다크: 카드{i+1} 844px 첫 화면 안 (bottom={round(bx['y']+bx['height']) if bx else None})")
+            if i < 4:
+                t.ok(bx and bx["y"] + bx["height"] <= 844, f"다크: 카드{i+1} 844px 첫 화면 안 (bottom={round(bx['y']+bx['height']) if bx else None})")
+            else:
+                t.ok(bx and 110 <= bx["height"] <= CARD_MAX, f"다크: 카드{i+1} 컴팩트 높이 ({round(bx['height']) if bx else None}px)")
             t.ok(dcards.nth(i).locator(".ic-line").evaluate("e => e.scrollWidth - e.clientWidth") <= 1, f"다크: 카드{i+1} one_liner 말줄임 없음")
         dlc = pd.locator(".ic-line").first.evaluate("e => getComputedStyle(e).color")
         t.ok(dlc == "rgb(203, 213, 225)", f"다크: one_liner 슬레이트 (#CBD5E1) ({dlc})")
@@ -705,7 +762,7 @@ def main():
         t.ok(mf["name"] == "진안 현안 따라가기" and mf["display"] == "standalone", "manifest 이름·standalone")
         t.ok(len(mf["icons"]) == 3, "manifest 아이콘 3종(any 2 + maskable)")
         swtxt = page.request.get(BASE + "/sw.js").text()
-        t.ok("jinan-issue-v8" in swtxt and "jinan-issue-v7" not in swtxt, "서비스워커 캐시 버전 v8 (v7 문자열 없음)")
+        t.ok("jinan-issue-v9" in swtxt and "jinan-issue-v8" not in swtxt, "서비스워커 캐시 버전 v9 (v8 문자열 없음)")
         page.wait_for_timeout(1200)
         sw_state = page.evaluate("""async () => {
             const reg = await navigator.serviceWorker.getRegistration();

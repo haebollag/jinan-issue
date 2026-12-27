@@ -11,7 +11,7 @@
   5-0b. 완료 상태 배지 — 2026년 진안군의회 행정사무감사(audit2026) 카드·상세의 `완료` 배지(is-done · 진행 중과 다른 색),
        스크린샷 live_issue_audit_list_mobile.png · live_issue_audit_detail_mobile.png · live_issue_audit_timeline_mobile.png · (desktop)
   5-1. 상단 진안신문 링크 — 문구·href·target·rel, 1줄, 배너 바로 아래
-  5-2. 새 이름 — 헤더 제목 '진안 현안 따라가기' 1줄·말줄임 없음(390), manifest name, sw 캐시 v8, 스크린샷 live_issue_renamed_mobile.png
+  5-2. 새 이름 — 헤더 제목 '진안 현안 따라가기' 1줄·말줄임 없음(390), manifest name, sw 캐시 v9, 스크린샷 live_issue_renamed_mobile.png
   6. 증거 스크린샷: preview/live_issue_compact_mobile.png(· _dark) · live_issue_spa_hyatt_mobile.png · live_issue_spa_hyatt_detail.png · live_issue_mobile.png · live_issue_timeline.png · live_issue_desktop.png · live_issue_janews_bar.png
 """
 BANNED = ["졸속", "강행", "무책임", "파행", "날치기", "밀실", "꼼수", "혈세", "먹튀", "무법천지"]
@@ -174,7 +174,7 @@ def main():
     mj = json.loads(curl(BASE + "/manifest.json")[2].decode("utf-8"))
     t.ok(mj.get("name") == "진안 현안 따라가기" and mj.get("short_name") == "진안 현안", f"라이브 manifest name·short_name ({mj.get('name')} / {mj.get('short_name')})")
     swb = curl(BASE + "/sw.js")[2]
-    t.ok(b"jinan-issue-v8" in swb and b"jinan-issue-v7" not in swb, "라이브 sw.js 캐시 v8")
+    t.ok(b"jinan-issue-v9" in swb and b"jinan-issue-v8" not in swb, "라이브 sw.js 캐시 v9")
 
     print("== 5. Playwright 라이브")
     with sync_playwright() as pw:

@@ -473,6 +473,18 @@ footer .ghost-btn:hover{background:var(--surface-2); border-color:var(--line-2)}
     return ds.length ? ds[ds.length - 1] : '';
   }
 
+  // 카드 배치: ① 진행 중 현안이 완료 현안보다 위 ② 같은 묶음 안에서는 마지막 업데이트(타임라인 최신일) 내림차순
+  function sortedIssues(issues) {
+    return issues.map(function (it, i) { return { it: it, i: i, latest: latestDate(it) }; })
+      .sort(function (a, b) {
+        var ac = a.it.status === '완료' ? 1 : 0, bc = b.it.status === '완료' ? 1 : 0;
+        if (ac !== bc) return ac - bc;
+        if (a.latest !== b.latest) return a.latest < b.latest ? 1 : -1;
+        return a.i - b.i;
+      })
+      .map(function (x) { return x.it; });
+  }
+
   function srcLinks(sources) {
     return (sources || []).map(function (s) {
       return '<a class="src-link" href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">' +
@@ -483,7 +495,7 @@ footer .ghost-btn:hover{background:var(--surface-2); border-color:var(--line-2)}
 
   /* ───────────────────────── 목록 화면 ───────────────────────── */
   function renderList() {
-    var meta = state.data.meta, issues = state.data.issues;
+    var meta = state.data.meta, issues = sortedIssues(state.data.issues);
     var html = '';
     html += '<section class="overview" aria-label="요약"><span>현안 <b>' + issues.length + '</b>건</span><span class="ov-upd">마지막 정리 ' + esc(fmtDate(meta.updated_at)) + '</span></section>';
     html += '<div class="cards">';

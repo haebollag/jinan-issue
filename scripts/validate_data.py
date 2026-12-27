@@ -83,8 +83,11 @@ def main():
                 urls.add(u)
             if t.get("type") == "구독자 전용":
                 # 진안신문(페이월) — 제목·날짜·링크만. 본문 문장은 짧은 사실 서술 1줄로 제한.
-                if len(t.get("text", "")) > 90:
-                    warnings.append(f"{tag} 구독자 전용 항목 문장이 김({len(t['text'])}자)")
+                # 한 기사에 여러 의원이 나오면 [발언자: …] 표기만큼은 길이에서 제외한다.
+                n_tags = t.get("text", "").count("[발언자: ")
+                limit = 90 + 16 * max(0, n_tags - 1)
+                if len(t.get("text", "")) > limit:
+                    warnings.append(f"{tag} 구독자 전용 항목 문장이 김({len(t['text'])}자 > {limit})")
                 for s in srcs:
                     if "janews.co.kr" not in s.get("url", ""):
                         errors.append(f"{tag} 구독자 전용 배지인데 진안신문 링크가 아님")
