@@ -1,0 +1,68 @@
+name: Council live status
+
+# 진안군의회 인터넷방송 생방송 상태 · 다음 회기 → data/live.json 자동 갱신 (0원)
+# - 평일 09:00~18:00 KST(= 00:00~09:00 UTC) 동안 15분 간격
+# - 실제 상태값(live · live_title · status_text · next_session)이 바뀔 때만 커밋·푸시
+#   → checked_at 만 바뀐 실행은 커밋하지 않아 Azure 배포가 도배되지 않는다.
+
+on:
+  schedule:
+    - cron: '*/15 0-8 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: council-live
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check council live and next session
+        run: python3 scripts/check_council_live.py
+
+      - name: Commit data/live.json only when the state changed
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet -- data/live.json; then
+            echo "data/live.json 변경 없음"
+            exit 0
+          fi
+          set +e
+          python3 - <<'PY'
+          import json, subprocess, sys
+          KEYS = ("live", "live_title", "status_text", "next_session")
+          def state(obj):
+              return {k: obj.get(k) for k in KEYS} if isinstance(obj, dict) else None
+          try:
+              head = json.loads(subprocess.check_output(["git", "show", "HEAD:data/live.json"], text=True))
+          except Exception:
+              head = None
+          new = json.load(open("data/live.json", encoding="utf-8"))
+          if state(head) == state(new):
+              print("상태값(live·status_text·next_session) 변화 없음 — checked_at만 갱신, 커밋 생략")
+              sys.exit(7)
+          print("상태값 변화:", json.dumps(state(new), ensure_ascii=False))
+          sys.exit(0)
+          PY
+          rc=$?
+          set -e
+          if [ "$rc" -eq 7 ]; then
+            git checkout -- data/live.json
+            exit 0
+          elif [ "$rc" -ne 0 ]; then
+            echo "상태 비교 실패 (rc=$rc)"
+            exit "$rc"
+          fi
+          MSG="$(python3 -c 'import json; d=json.load(open("data/live.json", encoding="utf-8")); print(d.get("status_text") or "")')"
+          git add data/live.json
+          git commit -m "chore(live): 의회방송 상태 갱신 — ${MSG}"
+          git push
