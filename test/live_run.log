@@ -1,1 +1,10 @@
-165 PASS / 0 FAIL
+== 1. TLS · HTTP
+   cert CN=issue.jin-an.kr SAN=['issue.jin-an.kr'] 유효 Dec 25 00:00:00 2026 GMT~Jun 25 23:59:59 2027 GMT / 발급 DigiCert Inc GeoTrust TLS RSA CA G1
+== 2. index.html = 로컬 배포본
+== 3. data/issues.json
+   observatory: 타임라인 17건 / transmission: 타임라인 18건 / hongsamspa: 타임라인 17건 / audit2026: 타임라인 36건 / studentwelfare: 타임라인 9건
+== 3-1. data/live.json (의회방송 상태)
+== 4. 정적 자산
+== 5. Playwright 라이브
+
+결과: 176 PASS / 0 FAIL

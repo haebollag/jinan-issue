@@ -254,9 +254,18 @@ def main():
         lb = [lcards.nth(i).bounding_box() for i in range(lcards.count())]
         for i, bx in enumerate(lb):
             bottom = round(bx["y"] + bx["height"]) if bx else None
-            t.ok(bx and bx["y"] >= 0 and bx["y"] + bx["height"] <= 844,
-                 f"라이브: 카드{i+1} 844px 첫 화면 안에 통째로 (top={round(bx['y']) if bx else None}, bottom={bottom})")
+            if i < 4:
+                t.ok(bx and bx["y"] >= 0 and bx["y"] + bx["height"] <= 844,
+                     f"라이브: 카드{i+1} 844px 첫 화면 안에 통째로 (top={round(bx['y']) if bx else None}, bottom={bottom})")
+            else:
+                t.ok(bx and bx["y"] >= lb[i - 1]["y"] + lb[i - 1]["height"], f"라이브: 카드{i+1}는 이전 카드 아래 (top={round(bx['y']) if bx else None})")
             t.ok(bx and 110 <= bx["height"] <= CARD_MAX, f"라이브: 카드{i+1} 컴팩트 높이 ({round(bx['height']) if bx else None}px)")
+        dom_order = lcards.evaluate_all("els => els.map(e => e.dataset.issue)")
+        def _mk(x):
+            return max((tt["date"] if len(tt["date"]) == 10 else tt["date"] + "-00") for tt in x["timeline"])
+        exp_order = [x["id"] for x in sorted([x for x in issues if x["status"] != "완료"], key=_mk, reverse=True)] + \
+                    [x["id"] for x in sorted([x for x in issues if x["status"] == "완료"], key=_mk, reverse=True)]
+        t.ok(dom_order == exp_order, f"라이브: 카드 정렬 진행 중 우선·최신 업데이트순 ({dom_order})")
         for it in issues:
             c = page.locator(f'.issue-card[data-issue="{it["id"]}"]')
             l = c.locator(".ic-line")
@@ -265,7 +274,10 @@ def main():
             t.ok(f"기록 {len(it['timeline'])}건" in c.inner_text(), f"라이브: [{it['id']}] 기록 {len(it['timeline'])}건")
             t.ok(c.locator(".ic-go").count() == 1, f"라이브: [{it['id']}] 원형 › 버튼")
         lib = page.locator(".info-card").first.bounding_box()
-        t.ok(lib and lib["y"] < 844, f"라이브: '이렇게 정리합니다' 첫 화면 노출 (top={round(lib['y']) if lib else None})")
+        if len(issues) <= 4:
+            t.ok(lib and lib["y"] < 844, f"라이브: '이렇게 정리합니다' 첫 화면 노출 (top={round(lib['y']) if lib else None})")
+        else:
+            t.ok(lib and lib["y"] >= lb[-1]["y"] + lb[-1]["height"], f"라이브: '이렇게 정리합니다' 안내 카드가 카드 아래 (top={round(lib['y']) if lib else None})")
         lhits = [w for w in BANNED if w in page.inner_text("body")]
         t.ok(not lhits, f"라이브: 금지 가치판단 표현 0건 ({lhits})")
 
@@ -280,7 +292,9 @@ def main():
             t.ok(dbadge.evaluate("e => getComputedStyle(e).color") == "rgb(51, 65, 85)", f"라이브: [{dit['id']}] 완료 배지 슬레이트 (#334155)")
             t.ok(dbadge.evaluate("e => getComputedStyle(e).backgroundColor") == "rgb(233, 236, 240)", f"라이브: [{dit['id']}] 완료 배지 배경 (#E9ECF0)")
             dbx = dcard.bounding_box()
-            t.ok(dbx and dbx["y"] + dbx["height"] <= 844, f"라이브: [{dit['id']}] 완료 카드 844px 첫 화면 안 (bottom={round(dbx['y']+dbx['height']) if dbx else None})")
+            pcount = sum(1 for x in issues if x["status"] != "완료")
+            plast = lcards.nth(pcount - 1).bounding_box()
+            t.ok(dbx and plast and dbx["y"] >= plast["y"] + plast["height"], f"라이브: [{dit['id']}] 완료 카드는 진행 중 카드 아래 (top={round(dbx['y']) if dbx else None})")
         t.ok(page.locator('.issue-card[data-issue="observatory"] .status-badge').evaluate("e => getComputedStyle(e).color") == "rgb(28, 107, 68)", "라이브: 진행 중 배지 초록 (#1C6B44)")
         page.screenshot(path=os.path.join(PREVIEW, "live_issue_audit_list_mobile.png"))
 
@@ -366,7 +380,10 @@ def main():
         dcards = page.locator(".issue-card")
         for i in range(dcards.count()):
             bx = dcards.nth(i).bounding_box()
-            t.ok(bx and bx["y"] + bx["height"] <= 844, f"라이브 다크: 카드{i+1} 844px 첫 화면 안 (bottom={round(bx['y']+bx['height']) if bx else None})")
+            if i < 4:
+                t.ok(bx and bx["y"] + bx["height"] <= 844, f"라이브 다크: 카드{i+1} 844px 첫 화면 안 (bottom={round(bx['y']+bx['height']) if bx else None})")
+            else:
+                t.ok(bx and 110 <= bx["height"] <= CARD_MAX, f"라이브 다크: 카드{i+1} 컴팩트 높이 ({round(bx['height']) if bx else None}px)")
             t.ok(dcards.nth(i).locator(".ic-line").evaluate("e => e.scrollWidth - e.clientWidth") <= 1, f"라이브 다크: 카드{i+1} one_liner 말줄임 없음")
         t.ok(page.locator(".ic-line").first.inner_text() == issues[0]["one_liner"], "라이브 다크: one_liner 원문 그대로")
         for dit in [x for x in issues if x["status"] == "완료"]:
