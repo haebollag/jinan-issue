@@ -1,15 +1,22 @@
 {
   "live": false,
   "live_title": null,
-  "status_text": "다음 일정: 미정",
-  "next_session": null,
-  "checked_at": "2026-12-27T08:43:56+09:00",
-  "degraded": false,
+  "status_text": "다음 회기: 1.25~1.29",
+  "next_session": {
+    "start": "2027-01-25",
+    "end": "2027-01-29",
+    "label": "1.25~1.29",
+    "text": "다음 회기: 1.25~1.29",
+    "source": "year_plan",
+    "title": "제311회 임시회"
+  },
+  "checked_at": "2026-12-28T11:50:05+09:00",
+  "degraded": true,
   "sources": {
     "live": {
       "url": "https://livecouncil.jinan.go.kr/",
-      "ok": true,
-      "note": "2026년 12월 27일 일 · 오늘의 생방송 일정 없음"
+      "ok": false,
+      "note": "조회·파싱 실패: URLError: <urlopen error timed out> · 직전 값 유지"
     },
     "notice": {
       "url": "https://council.jinan.go.kr/kr/noticeBBS.do",
@@ -19,7 +26,7 @@
     "year_plan": {
       "url": "https://council.jinan.go.kr/kr/activity/yearPlanCnts.do",
       "ok": true,
-      "note": "2026년도 연간 회기 일정표 · 전체 7개 회기 · 향후 0건"
+      "note": "2027년도 연간 회기 일정표 · 전체 7개 회기 · 향후 7건"
     }
   }
 }
