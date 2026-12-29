@@ -166,8 +166,13 @@ def main():
          "[observatory] 진안신문 구독자 전용 항목")
     sw_ = next(x for x in ISSUES if x["id"] == "studentwelfare")
     t.ok(sw_["status"] == "진행 중", "[studentwelfare] 상태 진행 중")
-    t.ok(len(sw_["timeline"]) == 9 and sw_["timeline"][-1]["date"] == "2026-11-26",
-         f"[studentwelfare] 타임라인 9건 · 최신 2026-11-26 ({len(sw_['timeline'])})")
+    t.ok(len(sw_["timeline"]) == 12 and sw_["timeline"][-1]["date"] == "2026-12-07",
+         f"[studentwelfare] 타임라인 12건 · 최신 2026-12-07 ({len(sw_['timeline'])})")
+    sw_urls = [s["url"] for tt in sw_["timeline"] for s in tt["sources"]]
+    for idx in ("51146", "54814", "54836"):
+        t.ok(any(u.endswith("idxno=" + idx) for u in sw_urls), f"[studentwelfare] 진안신문 {idx} 수록")
+    sw_types = {tt["type"] for tt in sw_["timeline"]}
+    t.ok("구독자 전용" in sw_types, "[studentwelfare] 진안신문 구독자 전용 배지 사용")
     t.ok(any("한정수 도의원" in tt["text"] for tt in sw_["timeline"]) and any("전용태 도의원" in tt["text"] for tt in sw_["timeline"]),
          "[studentwelfare] 도의원 발언자 표기(한정수·전용태)")
     t.ok(any("janews.co.kr" in s["url"] for tt in sw_["timeline"] for s in tt["sources"]), "[studentwelfare] 진안신문 기사 출처 포함")
@@ -762,7 +767,7 @@ def main():
         t.ok(mf["name"] == "진안 현안 따라가기" and mf["display"] == "standalone", "manifest 이름·standalone")
         t.ok(len(mf["icons"]) == 3, "manifest 아이콘 3종(any 2 + maskable)")
         swtxt = page.request.get(BASE + "/sw.js").text()
-        t.ok("jinan-issue-v9" in swtxt and "jinan-issue-v8" not in swtxt, "서비스워커 캐시 버전 v9 (v8 문자열 없음)")
+        t.ok("jinan-issue-v10" in swtxt and "jinan-issue-v9" not in swtxt, "서비스워커 캐시 버전 v10 (v9 문자열 없음)")
         page.wait_for_timeout(1200)
         sw_state = page.evaluate("""async () => {
             const reg = await navigator.serviceWorker.getRegistration();
