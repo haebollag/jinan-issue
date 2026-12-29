@@ -817,7 +817,7 @@ def main():
         t.ok(mf["name"] == "진안 현안 따라가기" and mf["display"] == "standalone", "manifest 이름·standalone")
         t.ok(len(mf["icons"]) == 3, "manifest 아이콘 3종(any 2 + maskable)")
         swtxt = page.request.get(BASE + "/sw.js").text()
-        t.ok("jinan-issue-v12" in swtxt and "jinan-issue-v11" not in swtxt, "서비스워커 캐시 버전 v12 (v11 문자열 없음)")
+        t.ok("jinan-issue-v13" in swtxt and "jinan-issue-v12" not in swtxt, "서비스워커 캐시 버전 v13 (v12 문자열 없음)")
         page.wait_for_timeout(1200)
         sw_state = page.evaluate("""async () => {
             const reg = await navigator.serviceWorker.getRegistration();
