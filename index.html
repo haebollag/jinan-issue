@@ -22,6 +22,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="진안 현안">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="stylesheet" href="/assets/leaflet/leaflet.css">
 <style>
 :root{
   color-scheme:light;
@@ -333,6 +334,42 @@ footer .ghost-btn:hover{background:var(--surface-2); border-color:var(--line-2)}
 .is-note{margin:0 0 12px; font-size:11.5px; color:var(--muted); line-height:1.55}
 .install-close{appearance:none; border:0; width:100%; min-height:48px; border-radius:13px; background:var(--tab-on); color:var(--tab-on-ink); font-size:15px; font-weight:800; cursor:pointer}
 @media (prefers-color-scheme: dark){ .is-steps .is-num{color:#101216; background:#A5B4FC} }
+
+/* ── 위치 지도 카드 (Leaflet + OpenStreetMap, 상세 화면 상단) ─────────────── */
+.map-card{margin:14px 0 0; background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:12px 12px 11px; box-shadow:var(--card-shadow)}
+.map-head{display:flex; align-items:center; gap:7px; flex-wrap:wrap; margin:0 1px 8px}
+.map-badge{display:inline-flex; align-items:center; padding:3px 9px; border-radius:999px; font-size:11px; font-weight:800; letter-spacing:-.01em; line-height:1.35; white-space:nowrap}
+.map-badge.confirmed{background:var(--b-status-bg); color:var(--b-status-ink)}
+.map-badge.planned{background:var(--b-public-bg); color:var(--b-public-ink)}
+.map-badge.pending{background:var(--b-paid-bg); color:var(--b-paid-ink)}
+.map-title{margin:0; font-size:13px; font-weight:800; letter-spacing:-.02em; line-height:1.4}
+.map-wrap{position:relative}
+.map-canvas{position:relative; z-index:0; width:100%; height:230px; border-radius:12px; overflow:hidden; border:1px solid var(--line); background:var(--surface-2)}
+@media (min-width:720px){ .map-canvas{height:290px} }
+.map-canvas .leaflet-control-attribution{font-size:9px; background:rgba(255,255,255,.82); color:#334155}
+.map-canvas .leaflet-control-attribution a{color:#3B34C4}
+.map-canvas .leaflet-bar a{color:#191F28}
+.map-fallback{margin:0; padding:26px 14px; border:1px dashed var(--line-2); border-radius:12px; background:var(--surface-2); color:var(--muted); font-size:12px; line-height:1.55; text-align:center}
+.map-tile-warn{margin:7px 1px 0; padding:7px 10px; border-radius:10px; background:var(--b-paid-bg); color:var(--b-paid-ink); font-size:11px; font-weight:700; line-height:1.45}
+.map-note{margin:8px 1px 0; font-size:11.5px; color:var(--muted); line-height:1.55}
+.map-note b{color:var(--ink); font-weight:800}
+.map-legend{list-style:none; margin:8px 0 0; padding:0; display:flex; flex-direction:column; gap:5px}
+.map-legend-item{display:flex; align-items:flex-start; gap:7px; font-size:11.5px; line-height:1.45; padding:0 1px}
+.map-legend-item b{font-weight:800; color:var(--ink)}
+.map-legend-item small{display:block; color:var(--muted); font-weight:500; font-size:11px; line-height:1.45}
+.map-swatch{flex:none; width:10px; height:10px; border-radius:50%; margin-top:3px}
+.map-swatch.hollow{background:transparent; border:1.5px dashed #64748B}
+.map-links{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px}
+.map-link{display:inline-flex; align-items:center; gap:3px; min-height:32px; padding:0 11px; border-radius:999px; border:1px solid var(--line-2); background:var(--surface-2); color:var(--indigo-ink); font-size:11.5px; font-weight:800; text-decoration:none; letter-spacing:-.01em}
+.map-link:hover{background:var(--indigo-soft); border-color:var(--indigo-line)}
+.map-link:focus-visible{outline:none; box-shadow:0 0 0 3px var(--focus)}
+.map-src{margin:8px 1px 0; font-size:10.5px; color:var(--muted); line-height:1.5; word-break:keep-all}
+.map-pin-wrap{background:transparent; border:0}
+.map-pin{display:block; border-radius:50%; border:2.5px solid #FFFFFF; box-shadow:0 1px 5px rgba(16,24,40,.45)}
+.map-pin.site{width:18px; height:18px; background:#3B34C4; box-shadow:0 0 0 3px rgba(59,52,196,.22), 0 1px 5px rgba(16,24,40,.45)}
+.map-pin.ref{width:11px; height:11px; background:#64748B}
+.map-pop b{display:block; font-size:12px; line-height:1.4}
+.map-pop span{display:block; margin-top:2px; font-size:11px; color:#475467; line-height:1.45}
 </style>
 <meta name="naver-site-verification" content="44131d1f32a50ae791506a4a5bd81e58464933a2" />
 <!-- Google tag (gtag.js) -->
@@ -407,6 +444,7 @@ footer .ghost-btn:hover{background:var(--surface-2); border-color:var(--line-2)}
   </div>
 </div>
 
+<script src="/assets/leaflet/leaflet.js"></script>
 <script>
 (function () {
   'use strict';
@@ -501,8 +539,108 @@ footer .ghost-btn:hover{background:var(--surface-2); border-color:var(--line-2)}
     }).join('');
   }
 
+  /* ───────────────────────── 위치 지도 카드 (Leaflet + OSM) ───────────────────────── */
+  // 좌표 출처는 data/issues.json 각 현안의 map.source 에 적는다.
+  // - studentwelfare: Kakao/Google 장소·지오코딩 (마이종합학습장 35.783688,127.413027; 진안읍 전진로 3203-30)
+  // - observatory: Kakao 지오코딩 (군하리 253-8 35.787195,127.425125 · 단양리 252-1 35.786483,127.425090 두 필지 중심)
+  // - transmission: Kakao 지오코딩(리·읍·면명 중심) · 노선(선)은 그리지 않음
+  function renderMapCard(it) {
+    var m = it.map;
+    if (!m) return '';
+    var kind = m.badge_kind || 'planned';
+    var html = '<section class="map-card" data-map="' + esc(it.id) + '" aria-label="위치 지도">' +
+      '<div class="map-head"><span class="map-badge ' + esc(kind) + '">' + esc(m.badge || '위치') + '</span>' +
+      '<h2 class="map-title">' + esc(m.title || '위치 지도') + '</h2></div>' +
+      '<div class="map-wrap"><div class="map-canvas" id="issueMap" role="region" aria-label="' + esc((m.title || '위치') + ' 지도') + '"></div>' +
+      '<p class="map-fallback" id="mapFallback" hidden>' + esc(m.fallback || '지도를 불러오지 못했습니다. 아래 카카오맵·네이버지도에서 크게 보기 링크를 이용해 주세요.') + '</p>' +
+      '<p class="map-tile-warn" id="mapTileWarn" hidden>일부 지도 타일을 불러오지 못했습니다. 외부 지도 타일이 차단되었을 수 있습니다. 아래 ‘크게 보기’ 링크로 확인해 주세요.</p></div>';
+    if (m.note) html += '<p class="map-note"><b>주의</b> ' + esc(m.note) + '</p>';
+    if (m.legend && m.legend.length) {
+      html += '<ul class="map-legend">' + m.legend.map(function (g) {
+        var sw = g.solid === false
+          ? '<span class="map-swatch hollow" style="border-color:' + esc(g.color || '#64748B') + '"></span>'
+          : '<span class="map-swatch" style="background:' + esc(g.color || '#64748B') + '"></span>';
+        return '<li class="map-legend-item">' + sw + '<span><b>' + esc(g.label) + '</b>' + (g.detail ? '<small>' + esc(g.detail) + '</small>' : '') + '</span></li>';
+      }).join('') + '</ul>';
+    }
+    if (m.links && m.links.length) {
+      html += '<div class="map-links">' + m.links.map(function (l) {
+        return '<a class="map-link" href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer">' + esc(l.name) + ' 크게 보기 <span aria-hidden="true">↗</span></a>';
+      }).join('') + '</div>';
+    }
+    if (m.source) html += '<p class="map-src">' + esc(m.source) + '</p>';
+    html += '</section>';
+    return html;
+  }
+
+  function destroyIssueMap() {
+    if (state.map) { try { state.map.remove(); } catch (e) {} state.map = null; }
+    window.__issueMapDebug = null;
+  }
+
+  function initIssueMap(it) {
+    var el = document.getElementById('issueMap');
+    if (!el || !it.map) return;
+    var fb = document.getElementById('mapFallback');
+    var m = it.map;
+    if (!window.L || typeof window.L.map !== 'function') {
+      el.hidden = true; if (fb) fb.hidden = false;
+      window.__issueMapDebug = { id: it.id, ready: false, reason: 'leaflet-missing' };
+      return;
+    }
+    try {
+      var map = L.map(el, { scrollWheelZoom: false, zoomControl: true, attributionControl: true, minZoom: 8 });
+      state.map = map;
+      var dbg = { id: it.id, ready: true, markers: 0, circles: 0, tileLoaded: 0, tileErrors: 0 };
+      window.__issueMapDebug = dbg;
+      var osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'
+      });
+      osm.on('tileload', function () { dbg.tileLoaded += 1; });
+      osm.on('tileerror', function () { dbg.tileErrors += 1; if (dbg.tileErrors >= 3) { var w = document.getElementById('mapTileWarn'); if (w) w.hidden = false; } });
+      osm.addTo(map);
+      var bounds = [];
+      (m.markers || []).forEach(function (pt) {
+        var isSite = pt.kind === 'site';
+        var icon = L.divIcon({
+          className: 'map-pin-wrap',
+          html: '<span class="map-pin ' + esc(pt.kind || 'ref') + '"></span>',
+          iconSize: isSite ? [20, 20] : [12, 12],
+          iconAnchor: isSite ? [10, 10] : [6, 6],
+          popupAnchor: [0, -10]
+        });
+        var mk = L.marker([pt.lat, pt.lng], { icon: icon, title: pt.label, alt: pt.label, keyboard: true }).addTo(map);
+        mk.bindPopup('<div class="map-pop"><b>' + esc(pt.label) + '</b>' + (pt.sub ? '<span>' + esc(pt.sub) + '</span>' : '') + '</div>');
+        dbg.markers += 1;
+        bounds.push(L.latLng(pt.lat, pt.lng));
+      });
+      (m.groups || []).forEach(function (g) {
+        (g.areas || []).forEach(function (a) {
+          var c = L.circle([a.lat, a.lng], {
+            radius: a.radius || 2500, color: g.color || '#4F46E5', weight: 1.5, opacity: 0.85,
+            fillColor: g.color || '#4F46E5', fillOpacity: 0.13
+          }).addTo(map);
+          c.bindPopup('<div class="map-pop"><b>' + esc(a.label) + '</b><span>' + esc(g.label) + ' · 개략 원</span></div>');
+          dbg.circles += 1;
+          var b = L.latLng(a.lat, a.lng).toBounds((a.radius || 2500) * 2); bounds.push(b.getSouthWest(), b.getNorthEast());
+        });
+      });
+      if (m.fit !== false && bounds.length) {
+        map.fitBounds(L.latLngBounds(bounds), { padding: [16, 16], maxZoom: m.maxZoom || 15 });
+      } else if (m.center) {
+        map.setView(m.center, m.zoom || 13);
+      }
+      setTimeout(function () { try { map.invalidateSize(); } catch (e) {} }, 120);
+    } catch (err) {
+      el.hidden = true; if (fb) fb.hidden = false;
+      window.__issueMapDebug = { id: it.id, ready: false, reason: String((err && err.message) || err) };
+    }
+  }
+
   /* ───────────────────────── 목록 화면 ───────────────────────── */
   function renderList() {
+    destroyIssueMap();
     var meta = state.data.meta, issues = sortedIssues(state.data.issues);
     var html = '';
     html += '<section class="overview" aria-label="요약"><span>현안 <b>' + issues.length + '</b>건</span><span class="ov-upd">마지막 정리 ' + esc(fmtDate(meta.updated_at)) + '</span></section>';
@@ -545,6 +683,7 @@ footer .ghost-btn:hover{background:var(--surface-2); border-color:var(--line-2)}
     var it = null;
     state.data.issues.forEach(function (x) { if (x.id === issueId) it = x; });
     if (!it) { renderList(); return; }
+    destroyIssueMap();
     var srcs = sourcesOfIssue(it);
     var html = '';
 
@@ -558,6 +697,8 @@ footer .ghost-btn:hover{background:var(--surface-2); border-color:var(--line-2)}
         return '<div class="fact"><span class="f-label">' + esc(f.label) + '</span><span class="f-value">' + esc(f.value) + '</span></div>';
       }).join('') + '</div>' +
       '</section>';
+
+    html += renderMapCard(it);
 
     html += '<div class="tabs-bar" id="tabsBar"><div class="tabs" role="tablist" aria-label="현안 상세 보기">' +
       '<button type="button" class="tab" role="tab" id="tab-timeline" data-tab="timeline" aria-selected="' + (tab === 'timeline') + '" aria-controls="panel">타임라인 <span class="n">' + it.timeline.length + '</span></button>' +
@@ -574,6 +715,7 @@ footer .ghost-btn:hover{background:var(--surface-2); border-color:var(--line-2)}
     html += '<p class="notice"><b>안내</b> 이 페이지는 공개된 공식 기록과 보도를 시간순으로 정리한 것입니다. 각 문장은 표시된 출처의 내용을 따르며, 확인되지 않은 내용은 포함하지 않았습니다.</p>';
 
     app.innerHTML = html;
+    initIssueMap(it);
     document.getElementById('backBtn').hidden = false;
     document.title = it.title + ' · 진안 현안 따라가기';
   }

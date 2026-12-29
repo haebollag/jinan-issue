@@ -531,6 +531,41 @@ def main():
             t.ok(p2.locator(".detail-status .status-badge").inner_text().strip() == it["status"], f"[{it['id']}] 상세 상태 배지 {it['status']}")
             if it["status"] == "완료":
                 t.ok("is-done" in (p2.locator(".detail-status .status-badge").get_attribute("class") or ""), f"[{it['id']}] 상세 완료 배지 is-done")
+            if it.get("map"):
+                p2.wait_for_selector(".map-card .leaflet-container", timeout=10000)
+                p2.wait_for_timeout(300)
+                t.ok(p2.locator(".map-card").count() == 1, f"[{it['id']}] 지도 카드 존재")
+                t.ok(p2.locator(".map-card .leaflet-container").is_visible(), f"[{it['id']}] Leaflet 지도 렌더")
+                dbg = p2.evaluate("() => window.__issueMapDebug || null")
+                t.ok(bool(dbg) and dbg.get("ready") is True and dbg.get("id") == it["id"], f"[{it['id']}] 지도 초기화 ready ({dbg})")
+                exp_m = len(it["map"].get("markers", []))
+                exp_c = sum(len(g.get("areas", [])) for g in it["map"].get("groups", []))
+                t.ok(bool(dbg) and dbg.get("markers") == exp_m and dbg.get("circles") == exp_c,
+                     f"[{it['id']}] 지도 마커 {exp_m}·원 {exp_c} ({dbg})")
+                mb = p2.locator(".map-card").bounding_box(); tb = p2.locator(".tabs-bar").bounding_box()
+                t.ok(mb and tb and mb["y"] < tb["y"], f"[{it['id']}] 지도 카드는 탭 위(상단)")
+                t.ok(p2.locator(".map-card .map-badge").inner_text().strip() == it["map"]["badge"], f"[{it['id']}] 지도 배지 '{it['map']['badge']}'")
+                t.ok("주의" in p2.locator(".map-card .map-note").inner_text(), f"[{it['id']}] 지도 주의 문구")
+                ml = p2.locator(".map-card .map-link")
+                t.ok(ml.count() == 2, f"[{it['id']}] 카카오맵·네이버지도 링크 2개")
+                mlinks = ml.evaluate_all("els => els.map(e => ({href:e.getAttribute('href'), target:e.getAttribute('target'), rel:e.getAttribute('rel')}))")
+                t.ok(all(x["target"] == "_blank" and "noopener" in (x["rel"] or "") and "noreferrer" in (x["rel"] or "") for x in mlinks), f"[{it['id']}] 지도 링크 새 창·rel")
+                t.ok(all(x["href"].startswith("https://map.") for x in mlinks), f"[{it['id']}] 지도 링크 도메인")
+                t.ok(p2.locator(".map-card .map-src").count() == 1 and p2.locator(".map-card .map-src").inner_text().strip().startswith("좌표:"), f"[{it['id']}] 좌표 출처 표기")
+                t.ok(p2.locator(".map-card .map-fallback").is_hidden(), f"[{it['id']}] 지도 fallback 숨김(정상 렌더)")
+                if it["id"] == "studentwelfare":
+                    t.ok(p2.locator(".map-card .map-pin.site").count() == 1, "[studentwelfare] 예정 부지 핀 1개")
+                    t.ok(p2.locator(".map-card .leaflet-marker-icon").count() == 4, "[studentwelfare] 비교 기준점 포함 마커 4개")
+                    t.ok("3203-30" in p2.locator(".map-card .map-note").inner_text(), "[studentwelfare] 공공데이터 주소 3203-30 표기")
+                if it["id"] == "observatory":
+                    t.ok(p2.locator(".map-card .leaflet-overlay-pane path").count() == 1, "[observatory] 사업 대지 원 1개")
+                    t.ok("253-8" in p2.locator(".map-card").inner_text(), "[observatory] 군하리 253-8 지번 표기")
+                if it["id"] == "transmission":
+                    t.ok(p2.locator(".map-card .leaflet-overlay-pane path").count() == 11, "[transmission] 검토 대역 원 11개")
+                    t.ok("노선(선)은 그리지 않았" in p2.locator(".map-card .map-note").inner_text(), "[transmission] 노선 미표시 주의 문구")
+                    t.ok("신임실-신계룡" in p2.locator(".map-card .map-legend").inner_text(), "[transmission] 신임실-신계룡 범례 안내")
+            else:
+                t.ok(p2.locator(".map-card").count() == 0, f"[{it['id']}] 지도 카드 없음")
             t.ok(p2.locator(".tl-item").count() == len(it["timeline"]), f"[{it['id']}] 타임라인 {len(it['timeline'])}개")
             p2.locator('#tab-stances').click(); p2.wait_for_selector(".stance-card"); p2.wait_for_timeout(120)
             t.ok(p2.locator(".stance-card").count() == 3, f"[{it['id']}] 입장 카드 3장")
@@ -576,6 +611,11 @@ def main():
                 t.ok(p2.locator(".tl-speaker").count() >= 2, "[studentwelfare] 도의원 발언자 배지 표시")
                 t.ok(p2.locator(".badge").count() >= 4, "[studentwelfare] 유형 배지 표시")
                 shot(p2, "local_studentwelfare_timeline_mobile.png")
+            if it.get("map"):
+                if it["id"] != "studentwelfare":
+                    p2.locator('#tab-timeline').click(); p2.wait_for_selector(".tl-item"); p2.wait_for_timeout(150)
+                p2.locator(".map-card").scroll_into_view_if_needed(); p2.wait_for_timeout(250)
+                shot(p2, f"local_map_{it['id']}_mobile.png")
             ctx2.close()
 
         # ── 5-1. one_liner 없는 현안 → summary 1줄 말줄임 폴백 ──────
@@ -636,6 +676,11 @@ def main():
         shot(pd, "local_list_mobile_dark.png")
         pd.goto(BASE + "/#issue=observatory", wait_until="networkidle"); pd.wait_for_selector(".tl-item"); pd.wait_for_timeout(200)
         t.ok(overflow(pd) <= 0, f"다크 상세 넘침 0 ({overflow(pd)})")
+        pd.wait_for_selector(".map-card .leaflet-container", timeout=10000); pd.wait_for_timeout(200)
+        t.ok(pd.locator(".map-card .leaflet-container").is_visible(), "다크: 지도 렌더")
+        t.ok(pd.locator(".map-badge").evaluate("e => getComputedStyle(e).backgroundColor") == "rgb(20, 38, 27)", "다크: 확정 부지 배지 배경 (#14261B)")
+        pd.locator(".map-card").scroll_into_view_if_needed(); pd.wait_for_timeout(200)
+        shot(pd, "local_map_observatory_dark.png")
         shot(pd, "local_detail_mobile_dark.png")
         t.ok(not errd, f"다크 콘솔 오류 0 ({errd[:2]})")
         ctxd.close()
@@ -767,7 +812,7 @@ def main():
         t.ok(mf["name"] == "진안 현안 따라가기" and mf["display"] == "standalone", "manifest 이름·standalone")
         t.ok(len(mf["icons"]) == 3, "manifest 아이콘 3종(any 2 + maskable)")
         swtxt = page.request.get(BASE + "/sw.js").text()
-        t.ok("jinan-issue-v10" in swtxt and "jinan-issue-v9" not in swtxt, "서비스워커 캐시 버전 v10 (v9 문자열 없음)")
+        t.ok("jinan-issue-v11" in swtxt and "jinan-issue-v10" not in swtxt, "서비스워커 캐시 버전 v11 (v10 문자열 없음)")
         page.wait_for_timeout(1200)
         sw_state = page.evaluate("""async () => {
             const reg = await navigator.serviceWorker.getRegistration();
