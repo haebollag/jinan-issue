@@ -631,7 +631,10 @@ footer .ghost-btn:hover{background:var(--surface-2); border-color:var(--line-2)}
       } else if (m.center) {
         map.setView(m.center, m.zoom || 13);
       }
-      setTimeout(function () { try { map.invalidateSize(); } catch (e) {} }, 120);
+      setTimeout(function () {
+        try { map.invalidateSize(); } catch (e) {}
+        try { dbg.zoom = map.getZoom(); var cc = map.getCenter(); dbg.center = [cc.lat, cc.lng]; } catch (e) {}
+      }, 120);
     } catch (err) {
       el.hidden = true; if (fb) fb.hidden = false;
       window.__issueMapDebug = { id: it.id, ready: false, reason: String((err && err.message) || err) };

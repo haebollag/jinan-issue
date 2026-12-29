@@ -174,7 +174,7 @@ def main():
     mj = json.loads(curl(BASE + "/manifest.json")[2].decode("utf-8"))
     t.ok(mj.get("name") == "진안 현안 따라가기" and mj.get("short_name") == "진안 현안", f"라이브 manifest name·short_name ({mj.get('name')} / {mj.get('short_name')})")
     swb = curl(BASE + "/sw.js")[2]
-    t.ok(b"jinan-issue-v11" in swb and b"jinan-issue-v10" not in swb, "라이브 sw.js 캐시 v11")
+    t.ok(b"jinan-issue-v12" in swb and b"jinan-issue-v11" not in swb, "라이브 sw.js 캐시 v12")
 
     print("== 5. Playwright 라이브")
     with sync_playwright() as pw:

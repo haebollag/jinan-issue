@@ -538,6 +538,11 @@ def main():
                 t.ok(p2.locator(".map-card .leaflet-container").is_visible(), f"[{it['id']}] Leaflet 지도 렌더")
                 dbg = p2.evaluate("() => window.__issueMapDebug || null")
                 t.ok(bool(dbg) and dbg.get("ready") is True and dbg.get("id") == it["id"], f"[{it['id']}] 지도 초기화 ready ({dbg})")
+                t.ok(bool(dbg) and isinstance(dbg.get("zoom"), int), f"[{it['id']}] 지도 렌더 줌 기록 ({dbg.get('zoom') if dbg else None})")
+                if it["id"] == "observatory":
+                    t.ok(dbg.get("zoom") == 15, f"[observatory] 지도 줌 15 — 기존 17에서 2단계 줌아웃 ({dbg.get('zoom')})")
+                    t.ok(dbg.get("center") and abs(dbg["center"][0] - it["map"]["center"][0]) < 5e-5 and abs(dbg["center"][1] - it["map"]["center"][1]) < 5e-5,
+                         f"[observatory] 지도 중심 좌표 유지 ({dbg.get('center')})")
                 exp_m = len(it["map"].get("markers", []))
                 exp_c = sum(len(g.get("areas", [])) for g in it["map"].get("groups", []))
                 t.ok(bool(dbg) and dbg.get("markers") == exp_m and dbg.get("circles") == exp_c,
@@ -812,7 +817,7 @@ def main():
         t.ok(mf["name"] == "진안 현안 따라가기" and mf["display"] == "standalone", "manifest 이름·standalone")
         t.ok(len(mf["icons"]) == 3, "manifest 아이콘 3종(any 2 + maskable)")
         swtxt = page.request.get(BASE + "/sw.js").text()
-        t.ok("jinan-issue-v11" in swtxt and "jinan-issue-v10" not in swtxt, "서비스워커 캐시 버전 v11 (v10 문자열 없음)")
+        t.ok("jinan-issue-v12" in swtxt and "jinan-issue-v11" not in swtxt, "서비스워커 캐시 버전 v12 (v11 문자열 없음)")
         page.wait_for_timeout(1200)
         sw_state = page.evaluate("""async () => {
             const reg = await navigator.serviceWorker.getRegistration();

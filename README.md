@@ -48,7 +48,7 @@
 
 ```
 index.html                 단일 페이지 앱 (인라인 CSS/JS, 외부 의존성 0)
-manifest.json · sw.js      PWA (네트워크 우선, data/*.json 은 no-store, 캐시 jinan-issue-v11)
+manifest.json · sw.js      PWA (네트워크 우선, data/*.json 은 no-store, 캐시 jinan-issue-v12)
 data/live.json             의회방송 상태 (live · status_text · next_session · checked_at · sources 3곳)
 scripts/check_council_live.py  0원 자동 감지 — livecouncil.jinan.go.kr(오늘의 생방송) · council.jinan.go.kr 공지(최신 회기 공고) · 연간 회기 일정표 → data/live.json
 .github/workflows/council-live.yml  평일 09:00~18:00 KST 15분 간격 실행 · 상태값이 바뀔 때만 커밋·푸시
@@ -131,6 +131,8 @@ python3 test/verify_live.py          # https://issue.jin-an.kr 라이브 검증
 ```
 
 ## 검증 결과 (2026-12-30)
+
+- **목조전망대 지도 줌아웃(2026-12-30)**: `observatory.map` 은 `fit: true`+`maxZoom: 17`이라 `zoom: 16` 필드가 안 쓰이고 fitBounds가 **실제 줌 17**에 붙어 있었음(390·1280 동일). 사용자 지시로 `fit: false`·`zoom: 15`·중심 `[35.786839,127.425108]` 유지 → **실제 렌더 줌 17→15**(요청 1단계 아웃 16 반영 후 추가로 15; 좌표·대지 원(반경 80m)·주의 문구·범례·링크 그대로). `index.html` `window.__issueMapDebug`에 `zoom`·`center` 추가, `test_verify.py`에 observatory 줌 15·중심 유지 단언 추가, sw 캐시 v11→v12. 로컬 `test_verify.py` **544 PASS / 0 FAIL** · `validate_data.py` ok · `check_duplicates.py` 중복 0건. 송전탑(`transmission`) 지도 카드는 사용자 확정 전까지 기존 자체 원 지도(11개 원) 유지.
 
 - **위치 지도 카드 3개 현안 추가(2026-12-30)**: `studentwelfare`·`observatory`·`transmission` 상세 상단에 Leaflet+OSM 지도 카드(로컬 `assets/leaflet/`, CSP `img-src https://tile.openstreetmap.org`). 로컬 `test_verify.py` **539 PASS / 0 FAIL** — 지도 카드 존재·Leaflet 초기화 ready·마커/원 개수(studentwelfare 마커 4, observatory 원 1, transmission 원 11)·탭 위 배치·확정/예정/미확정 배지·주의 문구·카카오맵/네이버지도 링크 2개(target=_blank·rel)·좌표 출처 표기·fallback 숨김·다크 모드 확인 포함. feat `3681a49` · Actions `52626823167` 성공(Cloudflare Pages 배포) · 라이브 `verify_live.py` **176 PASS / 0 FAIL** · 라이브 지도 렌더 검증(studentwelfare 마커 4·타일 6, observatory 마커 1·원 1·타일 4, transmission 원 11·타일 4, 셋 다 tileErrors 0·콘솔 오류 0·가로 넘침 0·링크 2개·`#mapTileWarn`/`#mapFallback` 숨김) · 스크린샷 `preview/live_map_studentwelfare_mobile.png` · `preview/live_map_observatory_mobile.png` · `preview/live_map_transmission_mobile.png` (+ `_full` · `live_map_observatory_mobile_dark.png`).
 - **진안신문 칼럼·기고 3건 반영(2026-12-30)**: `studentwelfare` 9→**12건**·출처 14→**17곳**·최신 2026-12-07 (진안신문 구독자 전용 3건: 51146·54814·54836). 입장 정리 8→**11항목** — 찬성에 이성미 독자기고(54814) 1건 추가·54724 발췌 보강, 우려에 이상훈 칼럼(54836) 1건 추가, 행정에 2024-10-14 진안교육지원청 보도(51146) 1건 추가. `validate_data.py` ok · `check_duplicates.py` 5개 현안 100개 항목 real_duplicates 0건(공유 출처 26쌍+1쌍 유지) · 로컬 `test_verify.py` **491 PASS / 0 FAIL**.

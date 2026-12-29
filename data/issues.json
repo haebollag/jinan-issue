@@ -606,8 +606,8 @@
           35.786839,
           127.425108
         ],
-        "zoom": 16,
-        "fit": true,
+        "zoom": 15,
+        "fit": false,
         "maxZoom": 17,
         "markers": [
           {
