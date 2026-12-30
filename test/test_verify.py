@@ -565,10 +565,6 @@ def main():
                 if it["id"] == "observatory":
                     t.ok(p2.locator(".map-card .leaflet-overlay-pane path").count() == 1, "[observatory] 사업 대지 원 1개")
                     t.ok("253-8" in p2.locator(".map-card").inner_text(), "[observatory] 군하리 253-8 지번 표기")
-                if it["id"] == "transmission":
-                    t.ok(p2.locator(".map-card .leaflet-overlay-pane path").count() == 11, "[transmission] 검토 대역 원 11개")
-                    t.ok("노선(선)은 그리지 않았" in p2.locator(".map-card .map-note").inner_text(), "[transmission] 노선 미표시 주의 문구")
-                    t.ok("신임실-신계룡" in p2.locator(".map-card .map-legend").inner_text(), "[transmission] 신임실-신계룡 범례 안내")
             else:
                 t.ok(p2.locator(".map-card").count() == 0, f"[{it['id']}] 지도 카드 없음")
             t.ok(p2.locator(".tl-item").count() == len(it["timeline"]), f"[{it['id']}] 타임라인 {len(it['timeline'])}개")
@@ -580,9 +576,178 @@ def main():
             t.ok(overflow(p2) <= 0, f"[{it['id']}] 출처 탭 넘침 0 ({overflow(p2)})")
             t.ok(not err2, f"[{it['id']}] 콘솔 오류 0 ({err2[:2]})")
             if it["id"] == "transmission":
-                p2.locator('#tab-timeline').click(); p2.wait_for_selector(".tl-item")
+                # ── 5-2. 송전탑 대개편: 한 줄 요약 · 4개 노선 현황판 · 공식 지도/회의록 · 용어 토글 · 노선 필터 ──
+                print("== 5-2. 송전탑 개편 (요약·현황판·공식 링크·용어·필터)")
+                ovd = it["overview"]
+                norm = lambda s: " ".join(s.split())
+                t.ok("map" not in it, "[transmission] 자체 반투명 원 지도 데이터(map) 제거")
+                t.ok(p2.locator(".map-card").count() == 0 and p2.locator(".leaflet-container").count() == 0,
+                     "[transmission] 상단 자체 Leaflet 지도 0")
+                p2.evaluate("() => window.scrollTo(0, 0)"); p2.wait_for_timeout(200)
+                shot(p2, "local_transmission_top_mobile.png")
+
+                # ① 한 줄 요약
+                hl = p2.locator(".tl-headline")
+                t.ok(hl.count() == 1 and hl.inner_text().strip() == ovd["headline"], f"[transmission] 한 줄 요약 문구 ({hl.inner_text().strip()[:30]!r})")
+                t.ok("신설 3개" in hl.inner_text() and "증설 1개" in hl.inner_text(), "[transmission] 한 줄 요약 = 신설 3 + 증설 1")
+                hb = hl.bounding_box(); h1b = p2.locator(".detail-head h1").bounding_box(); bb = p2.locator(".route-board").bounding_box()
+                t.ok(hb and h1b and bb and h1b["y"] < hb["y"] < bb["y"], "[transmission] 순서: 제목 → 한 줄 요약 → 현황판")
+                t.ok(hb and hb["y"] + hb["height"] <= 844, f"[transmission] 한 줄 요약이 첫 화면 안 (bottom={round(hb['y']+hb['height']) if hb else None})")
+
+                # ② 4개 노선 현황판
+                cards = p2.locator(".route-board .rb-card")
+                t.ok(cards.count() == 4, f"[transmission] 노선 현황판 카드 4장 ({cards.count()})")
+                t.ok(all(c.evaluate("e => e.tagName") == "BUTTON" for c in cards.all()), "[transmission] 노선 카드는 버튼(탭 가능)")
+                names = [norm(x) for x in p2.locator(".rb-name").all_inner_texts()]
+                t.ok(names == ["신정읍-신계룡 345kV", "신임실-신계룡 345kV", "신장수-무주영동 345kV", "신장수-신옥천 345kV"], f"[transmission] 카드 노선명 4개 ({names})")
+                flags = [norm(x) for x in p2.locator(".rb-flag").all_inner_texts()]
+                t.ok(flags == ["9차 전기본 · 가장 빠름", "10차 전기본 · 진행 중", "10차 전기본 · 진행 중", "11차 전기본 · 증설"], f"[transmission] 전기본 차수·구분 배지 ({flags})")
+                targets = [norm(x) for x in p2.locator(".rb-target").all_inner_texts()]
+                t.ok(targets == ["목표 2029", "목표 2030", "목표 2031", "목표 2031"], f"[transmission] 목표 연도 ({targets})")
+                rb = lambda i: p2.locator(".rb-card").nth(i)
+                steps0 = [norm(x) for x in rb(0).locator(".rb-step").all_inner_texts()]
+                t.ok(len(steps0) == 4 and all(k in steps0[0] for k in ["대역"]) and "후보노선" in steps0[1] and "최적경과지(안)" in steps0[2] and "착공" in steps0[3], f"[transmission] 신정읍-신계룡 단계 ({steps0})")
+                st_cls = lambda i: [s.get_attribute("class") for s in rb(i).locator(".rb-step").all()]
+                t.ok(st_cls(0) == ["rb-step done", "rb-step done", "rb-step current", "rb-step todo"], f"[transmission] 신정읍-신계룡 진도(● ● ◉ ○) ({st_cls(0)})")
+                t.ok("◉" in rb(0).locator(".rb-steps").inner_text() and "○" in rb(0).locator(".rb-steps").inner_text() and "●" in rb(0).locator(".rb-steps").inner_text(), "[transmission] 진도 기호 ● ◉ ○ 표시")
+                steps1 = [norm(x) for x in rb(1).locator(".rb-step").all_inner_texts()]
+                t.ok(len(steps1) == 4 and "후보경과대역" in steps1[1] and st_cls(1) == ["rb-step done", "rb-step current", "rb-step todo", "rb-step todo"], f"[transmission] 신임실-신계룡 단계·진도 ({steps1} / {st_cls(1)})")
+                steps2 = [norm(x) for x in rb(2).locator(".rb-step").all_inner_texts()]
+                t.ok(len(steps2) == 4 and "최적경과대역" in steps2[1] and "후보경과지" in steps2[2] and st_cls(2) == ["rb-step done", "rb-step current", "rb-step todo", "rb-step todo"], f"[transmission] 신장수-무주영동 단계·진도 ({steps2} / {st_cls(2)})")
+                t.ok(rb(3).locator(".rb-step").count() == 0 and "기존 선로 용량 증대" in rb(3).locator(".rb-desc").inner_text() and "신규 철탑 신설 아님" in rb(3).locator(".rb-desc").inner_text(), "[transmission] 신장수-신옥천 증설 설명")
+                l0, l1, l2, l3 = [norm(rb(i).locator(".rb-local").inner_text()) for i in range(4)]
+                t.ok("부귀" in l0 and "주천" in l0 and "10/27" in l0, f"[transmission] 신정읍-신계룡 진안 관련 ({l0})")
+                t.ok("11개 읍·면 전역" in l1 and "12/24" in l1, f"[transmission] 신임실-신계룡 진안 관련 ({l1})")
+                t.ok("동향" in l2 and "안천" in l2 and "진안읍" in l2 and "세부 리" in l2, f"[transmission] 신장수-무주영동 진안 관련 ({l2})")
+                t.ok("진안" in l3 and "안천" in l3 and "동향" in l3, f"[transmission] 신장수-신옥천 진안 관련 ({l3})")
+
+                # ③ 공식 지도 · 회의록 바로가기
+                off = p2.locator(".official")
+                t.ok(off.count() == 1 and off.locator(".off-group").count() == 2, "[transmission] 공식 카드 · 두 소그룹")
+                gm = off.locator('.off-group[data-group="map"]')
+                gn = off.locator('.off-group[data-group="minutes"]')
+                t.ok("지도" in gm.locator(".off-glabel").inner_text() and "사업자료" in gm.locator(".off-glabel").inner_text(), f"[transmission] 그룹1 라벨 ({norm(gm.locator('.off-glabel').inner_text())})")
+                t.ok("회의록" in gn.locator(".off-glabel").inner_text() and "결과" in gn.locator(".off-glabel").inner_text(), f"[transmission] 그룹2 라벨 ({norm(gn.locator('.off-glabel').inner_text())})")
+                exp_links = sum(len(g["items"]) for g in ovd["official"]["groups"])
+                links = off.locator(".off-link")
+                t.ok(exp_links == 8 and links.count() == exp_links, f"[transmission] 공식 링크 {exp_links}개")
+                t.ok(gm.locator(".off-tag.map").count() == gm.locator(".off-link").count() and gn.locator(".off-tag.minutes").count() == gn.locator(".off-link").count(), "[transmission] 그룹별 다른 배지 색(지도=인디고 / 회의록=블루)")
+                t.ok(gm.locator(".off-tag.map").first.evaluate("e => getComputedStyle(e).color") != gn.locator(".off-tag.minutes").first.evaluate("e => getComputedStyle(e).color"), "[transmission] 지도·회의록 배지 색 구분")
+                linfo = links.evaluate_all("els => els.map(e => ({href: e.getAttribute('href'), target: e.getAttribute('target'), rel: e.getAttribute('rel') || ''}))")
+                t.ok(all(x["target"] == "_blank" and "noopener" in x["rel"] and "noreferrer" in x["rel"] for x in linfo), "[transmission] 공식 링크 새 창 · rel=noopener noreferrer")
+                t.ok(all(x["href"].startswith("https://") for x in linfo), "[transmission] 공식 링크 https")
+                hrefs = [x["href"] for x in linfo]
+                for must, lab in [("dataSid=217300", "진안군청 11/06 최적경과지(안) 결정 결과"), ("dataSid=216279", "진안군청 09/30 주민보고회 자료 PDF"),
+                                  ("k-gridinfo.kr", "한전 전력망 계통도"), ("geumsan.go.kr/kr/html/sub05/050413.html", "금산군청 송전선로 게시판"),
+                                  ("wanju.go.kr", "완주군청 9차 회의 결과 알림"), ("BBS_0000235", "진안군청 송전선로 게시판")]:
+                    t.ok(any(must in u for u in hrefs), f"[transmission] 공식 링크 포함: {lab}")
+                maptxt = gm.inner_text()
+                t.ok("최적경과지(안)" in maptxt and "주민보고회" in maptxt and "계통도" in maptxt, "[transmission] 지도·사업자료 3개 항목")
+                mntxt = gn.inner_text()
+                t.ok("31쪽" in mntxt and "금산군청" in mntxt, "[transmission] 금산군청 회의록 31쪽 안내")
+                t.ok("28건" in mntxt and "회의록 첨부 0건" in mntxt, "[transmission] 진안군청 게시판 사실 표기(28건 확인 · 회의록 첨부 0건)")
+                t.ok("HTTP 416" in mntxt and "직접 확인" in mntxt, "[transmission] 완주군청 접근 제한 안내")
+                t.ok("9차 회의 결과" in mntxt and "2026.12.24" in mntxt, "[transmission] 완주군청 9차 회의 결과 알림(12/24)")
+                nt = norm(off.locator(".off-notice").inner_text())
+                t.ok("자유이용 불가" in nt and "복제하지 않고" in nt and "공식 원문 링크" in nt, f"[transmission] 저작권 안내 문구 ({nt})")
+                t.ok(off.locator("img, iframe, embed, object").count() == 0, "[transmission] 공식 지도·PDF 원문 임베드·복제 없음(링크만)")
+                t.ok(p2.locator(".official").count() == 1, "[transmission] 공식 카드 1개")
+
+                # ④ 쉬운 용어 3줄 (접이식 · 기본 닫힘)
+                gl = p2.locator("#glossary")
+                t.ok(gl.count() == 1 and gl.evaluate("e => e.tagName") == "DETAILS", "[transmission] 용어 토글 details")
+                t.ok(gl.evaluate("e => e.open") is False, "[transmission] 용어 토글 기본 닫힘")
+                t.ok(gl.locator("li").first.is_hidden(), "[transmission] 닫힘 상태에서 용어 본문 숨김")
+                gsum = norm(gl.locator("summary").inner_text())
+                t.ok("9·10·11차" in gsum and "경과대역" in gsum and "경과지" in gsum and "뭔가요" in gsum, f"[transmission] 용어 토글 버튼 문구 ({gsum})")
+                gl.locator("summary").click(); p2.wait_for_timeout(200)
+                t.ok(gl.evaluate("e => e.open") is True, "[transmission] 용어 토글 클릭 → 열림")
+                gitems = [norm(x) for x in gl.locator("li").all_inner_texts()]
+                t.ok(len(gitems) == 3 and all(gl.locator("li").nth(i).is_visible() for i in range(3)), f"[transmission] 용어 3줄 ({len(gitems)})")
+                t.ok("전력수급기본계획" in gitems[0] and "전기본" in gitems[0], "[transmission] 용어1: 9·10·11차 = 전기본 회차")
+                t.ok("대역" in gitems[1] and "경과지" in gitems[1], "[transmission] 용어2: 경과대역 → 경과지")
+                t.ok("입지선정위" in gitems[2] and "회의체" in gitems[2], "[transmission] 용어3: 입지선정위")
+
+                # ⑤ 탭 & 노선별 필터 칩 (타임라인)
+                p2.locator('#tab-timeline').click(); p2.wait_for_selector(".tl-item"); p2.wait_for_timeout(200)
+                chips = p2.locator(".line-chips .line-chip")
+                t.ok(chips.count() == 6, f"[transmission] 필터 칩 6개 ({chips.count()})")
+                ctexts = [norm(x) for x in chips.all_inner_texts()]
+                t.ok(ctexts == ["전체 20", "신정읍-신계룡 6", "신임실-신계룡 2", "신장수-무주영동 3", "증설 1", "공통/대책위 11"], f"[transmission] 필터 칩 이름·건수 ({ctexts})")
+                lines_data = [tt.get("lines", []) for tt in it["timeline"]]
+                t.ok(all(len(x) >= 1 for x in lines_data), "[transmission] 모든 타임라인 항목에 노선 태그 ≥1")
+                keys = {"sinjeongeup", "sinimsil", "sinjangsu", "increase", "common"}
+                t.ok(all(set(x) <= keys for x in lines_data), "[transmission] 노선 태그는 정해진 키만")
+                t.ok(sum(1 for x in lines_data if "sinjeongeup" in x) == 6 and sum(1 for x in lines_data if "sinimsil" in x) == 2 and sum(1 for x in lines_data if "sinjangsu" in x) == 3 and sum(1 for x in lines_data if "increase" in x) == 1 and sum(1 for x in lines_data if "common" in x) == 11, "[transmission] 노선 태그 데이터 건수 일치")
+                t.ok(p2.locator(".tl-item").count() == 20 and "기록 20건" in norm(p2.locator(".tl-count").inner_text()), "[transmission] 전체 20건")
+                t.ok(p2.locator(".tl-item .badge.line").count() >= 20, f"[transmission] 타임라인 카드 노선 배지 ({p2.locator('.tl-item .badge.line').count()})")
+                t.ok(chips.nth(0).get_attribute("aria-pressed") == "true", "[transmission] 기본 선택 = 전체")
+                p2.evaluate("() => { const el = document.querySelector('#tabsBar'); window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 2); }")
+                p2.wait_for_timeout(200)
+
+                # 칩 클릭 → 신정읍-신계룡 6건
+                p2.locator('.line-chip[data-line="sinjeongeup"]').click(); p2.wait_for_timeout(200)
+                t.ok(p2.locator(".tl-item").count() == 6, f"[transmission] 칩 신정읍-신계룡 → 6건 ({p2.locator('.tl-item').count()})")
+                t.ok(all("sinjeongeup" in (x.get_attribute("data-line") or "") for x in p2.locator(".tl-item").all()), "[transmission] 필터된 항목 모두 신정읍-신계룡 태그")
+                tcount = norm(p2.locator(".tl-count").inner_text())
+                t.ok("기록 6건" in tcount and "전체 20건" in tcount, f"[transmission] 필터 건수 표시 ({tcount})")
+                t.ok(p2.locator('.line-chip[data-line="sinjeongeup"]').get_attribute("aria-pressed") == "true" and p2.locator('.line-chip[data-line="all"]').get_attribute("aria-pressed") == "false", "[transmission] 선택 칩 aria-pressed 전환")
+                t.ok("is-active" in (p2.locator('.rb-card[data-route="sinjeongeup"]').get_attribute("class") or "") and p2.locator(".rb-card.is-active").count() == 1, "[transmission] 선택 노선 카드 하이라이트")
+                shot(p2, "local_transmission_filter_mobile.png")
+
+                # 노선 카드 탭 → 타임라인 필터 자동 전환 + 부드럽게 스크롤
+                p2.evaluate("() => window.scrollTo(0, 0)"); p2.wait_for_timeout(150)
+                p2.locator('.rb-card[data-route="sinjangsu"]').click(); p2.wait_for_timeout(900)
+                t.ok(p2.locator(".tl-item").count() == 3, f"[transmission] 노선 카드 탭 → 신장수-무주영동 3건 ({p2.locator('.tl-item').count()})")
+                t.ok(p2.locator('.line-chip[data-line="sinjangsu"]').get_attribute("aria-pressed") == "true", "[transmission] 카드 탭 → 칩 자동 전환")
+                t.ok("is-active" in (p2.locator('.rb-card[data-route="sinjangsu"]').get_attribute("class") or "") and p2.locator(".rb-card.is-active").count() == 1, "[transmission] 카드 탭 → 카드 하이라이트 전환")
+                t.ok(p2.evaluate("window.scrollY") > 500, f"[transmission] 카드 탭 → 타임라인으로 스크롤 ({round(p2.evaluate('window.scrollY'))})")
+                tb = p2.locator("#tabsBar").bounding_box()
+                t.ok(tb and abs(tb["y"]) <= 6, f"[transmission] 스크롤 후 탭 바가 화면 맨 위 ({round(tb['y']) if tb else None})")
+
+                # 증설 1건 · 공통/대책위 11건 · 전체 복귀
+                p2.locator('.line-chip[data-line="increase"]').click(); p2.wait_for_timeout(200)
+                t.ok(p2.locator(".tl-item").count() == 1 and "2026.09.29" in p2.locator(".tl-item .tl-date").first.inner_text(), "[transmission] 증설 1건(2026.09.29 주민보고회)")
+                t.ok(p2.locator(".rb-card.is-active").count() == 1 and "increase" in (p2.locator(".rb-card.is-active").get_attribute("data-route") or ""), "[transmission] 증설 칩 → 증설 카드 하이라이트")
+                p2.locator('.line-chip[data-line="common"]').click(); p2.wait_for_timeout(200)
+                t.ok(p2.locator(".tl-item").count() == 11, f"[transmission] 공통/대책위 11건 ({p2.locator('.tl-item').count()})")
+                t.ok(p2.locator(".rb-card.is-active").count() == 0, "[transmission] 공통/대책위는 노선 카드 하이라이트 없음")
+                p2.locator('.line-chip[data-line="all"]').click(); p2.wait_for_timeout(200)
+                t.ok(p2.locator(".tl-item").count() == 20 and "기록 20건" in norm(p2.locator(".tl-count").inner_text()), "[transmission] 전체 복귀 20건")
                 t.ok(p2.locator(".badge.paid").count() >= 1, "진안신문 [구독자 전용] 배지 표시")
+                t.ok(overflow(p2) <= 0, f"[transmission] 타임라인 가로 넘침 0 ({overflow(p2)})")
                 shot(p2, "local_detail_transmission.png")
+
+                # 출처 모아보기에도 노선 필터 적용
+                p2.locator('#tab-sources').click(); p2.wait_for_selector(".src-row"); p2.wait_for_timeout(200)
+                t.ok(p2.locator(".line-chips .line-chip").count() == 6, "[transmission] 출처 탭에도 노선 필터 칩")
+                t.ok(p2.locator(".src-row").count() == 29 and "29" in p2.locator(".src-filter-count").inner_text(), f"[transmission] 출처 전체 29곳 ({p2.locator('.src-row').count()})")
+                p2.locator('.line-chip[data-line="sinjeongeup"]').click(); p2.wait_for_timeout(200)
+                exp_src = len(set(s["url"] for tt in it["timeline"] if "sinjeongeup" in tt.get("lines", []) for s in tt["sources"]))
+                sfc = norm(p2.locator(".src-filter-count").inner_text())
+                t.ok(p2.locator(".src-row").count() == exp_src, f"[transmission] 출처 필터 신정읍-신계룡 {exp_src}곳 ({p2.locator('.src-row').count()})")
+                t.ok(f"{exp_src}" in sfc and "전체 29곳" in sfc, f"[transmission] 출처 필터 건수 표시 ({sfc})")
+                t.ok(overflow(p2) <= 0, f"[transmission] 출처 탭(필터) 가로 넘침 0 ({overflow(p2)})")
+                p2.locator('#tab-timeline').click(); p2.wait_for_selector(".tl-item"); p2.wait_for_timeout(150)
+                t.ok(p2.locator(".tl-item").count() == 6, "[transmission] 출처에서 되돌아온 타임라인 필터 유지")
+                t.ok(not err2, f"[transmission] 콘솔 오류 0 ({err2[:2]})")
+                # 중간 화면 스크린샷: 용어 토글 펼침 + 필터 칩 + 타임라인(신정읍-신계룡)
+                p2.locator("#glossary summary").click(); p2.wait_for_timeout(200)
+                t.ok(p2.locator("#glossary").evaluate("e => e.open") is True, "[transmission] 타임라인 탭에서 용어 토글 열림(재확인)")
+                p2.evaluate("() => { const el = document.querySelector('#glossary'); window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 8); }")
+                p2.wait_for_timeout(250)
+                shot(p2, "local_transmission_mid_mobile.png")
+                t.ok(overflow(p2) <= 0, f"[transmission] 중간 화면 넘침 0 ({overflow(p2)})")
+
+                # 다른 현안은 기존 화면 유지(요약·핵심사실·지도)
+                for oid in ("studentwelfare", "observatory"):
+                    _, po, eo = open_page(browser, 390, 844, "light", url=BASE + "/#issue=" + oid)
+                    t.ok(po.locator(".tl-headline").count() == 0 and po.locator(".route-board").count() == 0 and po.locator(".official").count() == 0 and po.locator(".line-chips").count() == 0, f"[{oid}] 송전탑 전용 블록 없음(기존 화면 유지)")
+                    t.ok(po.locator(".detail-sum").is_visible() and po.locator(".facts").is_visible(), f"[{oid}] 요약·핵심사실 유지")
+                    po.wait_for_selector(".map-card .leaflet-container", timeout=10000); po.wait_for_timeout(200)
+                    t.ok(po.locator(".map-card .leaflet-container").is_visible(), f"[{oid}] 위치 지도 유지")
+                    t.ok(not eo, f"[{oid}] 콘솔 오류 0")
+                    po.context.close()
             if it["id"] == "audit2026":
                 p2.locator('#tab-timeline').click(); p2.wait_for_selector(".tl-item"); p2.wait_for_timeout(200)
                 sp = p2.locator(".tl-speaker")
@@ -817,7 +982,7 @@ def main():
         t.ok(mf["name"] == "진안 현안 따라가기" and mf["display"] == "standalone", "manifest 이름·standalone")
         t.ok(len(mf["icons"]) == 3, "manifest 아이콘 3종(any 2 + maskable)")
         swtxt = page.request.get(BASE + "/sw.js").text()
-        t.ok("jinan-issue-v13" in swtxt and "jinan-issue-v12" not in swtxt, "서비스워커 캐시 버전 v13 (v12 문자열 없음)")
+        t.ok("jinan-issue-v14" in swtxt and "jinan-issue-v13" not in swtxt, "서비스워커 캐시 버전 v14 (v13 문자열 없음)")
         page.wait_for_timeout(1200)
         sw_state = page.evaluate("""async () => {
             const reg = await navigator.serviceWorker.getRegistration();

@@ -174,7 +174,7 @@ def main():
     mj = json.loads(curl(BASE + "/manifest.json")[2].decode("utf-8"))
     t.ok(mj.get("name") == "진안 현안 따라가기" and mj.get("short_name") == "진안 현안", f"라이브 manifest name·short_name ({mj.get('name')} / {mj.get('short_name')})")
     swb = curl(BASE + "/sw.js")[2]
-    t.ok(b"jinan-issue-v13" in swb and b"jinan-issue-v12" not in swb, "라이브 sw.js 캐시 v13")
+    t.ok(b"jinan-issue-v14" in swb and b"jinan-issue-v13" not in swb, "라이브 sw.js 캐시 v14")
 
     print("== 5. Playwright 라이브")
     with sync_playwright() as pw:
@@ -432,6 +432,32 @@ def main():
         t.ok(page.locator(".tl-item").count() == len(issues[1]["timeline"]), "라이브 데스크톱: 송전선로 타임라인")
         page.screenshot(path=os.path.join(PREVIEW, "live_issue_desktop_timeline.png"))
         t.ok(not errs, f"라이브 데스크톱 콘솔 오류 0 ({errs[:2]})")
+        ctx.close()
+
+        # 송전탑 개편 — 라이브 모바일 390×844 (상단 · 중간 스크린샷)
+        tr = next(x for x in issues if x["id"] == "transmission")
+        ovd = tr["overview"]
+        ctx, page, errs = open_page(390, 844, "light", url=BASE + "/#issue=transmission")
+        page.wait_for_timeout(300)
+        t.ok(page.locator(".tl-headline").inner_text().strip() == ovd["headline"], "라이브: 송전탑 한 줄 요약")
+        t.ok(page.locator(".rb-card").count() == 4, f"라이브: 노선 현황판 카드 4장 ({page.locator('.rb-card').count()})")
+        t.ok(page.locator(".map-card").count() == 0 and page.locator(".off-link").count() == 8, "라이브: 자체 지도 0 · 공식 지도·회의록 링크 8")
+        t.ok(page.locator(".off-group").count() == 2, "라이브: 지도·회의록 두 그룹")
+        page.screenshot(path=os.path.join(PREVIEW, "live_transmission_top_mobile.png"))
+        page.screenshot(path=os.path.join(PREVIEW, "live_transmission_top_mobile_full.png"), full_page=True)
+        t.ok(page.locator(".line-chip").count() == 6 and page.locator(".tl-item").count() == 20, "라이브: 필터 칩 6 · 타임라인 20건")
+        page.locator('.rb-card[data-route="sinjeongeup"]').click(); page.wait_for_timeout(900)
+        t.ok(page.locator(".tl-item").count() == 6, f"라이브: 노선 카드 탭 → 신정읍-신계룡 6건 ({page.locator('.tl-item').count()})")
+        t.ok("is-active" in (page.locator('.rb-card[data-route="sinjeongeup"]').get_attribute("class") or ""), "라이브: 선택 노선 카드 하이라이트")
+        page.evaluate("() => window.scrollTo(0, 0)"); page.wait_for_timeout(200)
+        if page.locator("#glossary").evaluate("e => e.open") is False:
+            page.locator("#glossary summary").click(); page.wait_for_timeout(250)
+        t.ok(page.locator("#glossary li").count() == 3, "라이브: 용어 토글 3줄 펼침")
+        page.evaluate("() => { const el = document.querySelector('#glossary'); window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 8); }")
+        page.wait_for_timeout(300)
+        page.screenshot(path=os.path.join(PREVIEW, "live_transmission_mid_mobile.png"))
+        t.ok(overflow(page) <= 0, f"라이브: 송전탑 모바일 넘침 0 ({overflow(page)})")
+        t.ok(not errs, f"라이브: 송전탑 콘솔 오류 0 ({errs[:2]})")
         ctx.close()
 
         # 서비스워커

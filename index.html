@@ -370,6 +370,92 @@ footer .ghost-btn:hover{background:var(--surface-2); border-color:var(--line-2)}
 .map-pin.ref{width:11px; height:11px; background:#64748B}
 .map-pop b{display:block; font-size:12px; line-height:1.4}
 .map-pop span{display:block; margin-top:2px; font-size:11px; color:#475467; line-height:1.45}
+
+/* ── 송전탑 개편: 한 줄 요약 · 4개 노선 현황판 · 공식 링크 · 쉬운 용어 · 노선 필터 ── */
+.tl-headline{margin:0 0 12px; padding:12px 14px; border-radius:14px; background:var(--indigo-soft); border:1px solid var(--indigo-line); color:var(--ink);
+  font-size:15px; font-weight:800; letter-spacing:-.02em; line-height:1.5; word-break:keep-all}
+@media (min-width:720px){ .tl-headline{font-size:16.5px; padding:13px 16px} }
+.route-board{margin:0 0 4px}
+.rb-title{margin:0 2px 4px; font-size:15px; font-weight:800; letter-spacing:-.02em; line-height:1.35}
+.rb-hint{margin:0 2px 8px; font-size:11.5px; color:var(--muted); line-height:1.5}
+.rb-cards{display:flex; flex-direction:column; gap:8px}
+.rb-card{appearance:none; display:block; width:100%; text-align:left; background:var(--surface); border:1px solid var(--line); border-radius:16px;
+  padding:10px 13px 11px; box-shadow:var(--card-shadow); cursor:pointer; position:relative;
+  transition:border-color .15s ease, box-shadow .15s ease, background .15s ease, transform .12s ease}
+.rb-card:hover{border-color:var(--indigo-line)}
+.rb-card:active{transform:scale(.995)}
+.rb-card.is-active{border-color:var(--indigo); box-shadow:0 0 0 2px var(--indigo-soft), var(--card-shadow)}
+.rb-card.is-active .rb-name{color:var(--indigo-ink)}
+.rb-top{display:flex; align-items:center; gap:6px; margin-bottom:4px; min-width:0}
+.rb-flag{display:inline-flex; align-items:center; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:800; letter-spacing:-.01em; line-height:1.45; white-space:nowrap}
+.rb-flag.fast{background:var(--b-status-bg); color:var(--b-status-ink)}
+.rb-flag.progress{background:var(--b-public-bg); color:var(--b-public-ink)}
+.rb-flag.increase{background:var(--b-paid-bg); color:var(--b-paid-ink)}
+.rb-target{margin-left:auto; font-size:11.5px; font-weight:700; color:var(--muted); white-space:nowrap; font-variant-numeric:tabular-nums}
+.rb-name{display:block; font-size:15.5px; font-weight:800; letter-spacing:-.025em; line-height:1.32}
+.rb-steps{display:flex; flex-wrap:wrap; align-items:center; gap:3px 0; margin:7px 0 0; padding:0}
+.rb-step{display:inline-flex; align-items:center; gap:3px; font-size:11.5px; font-weight:700; letter-spacing:-.01em; line-height:1.45; color:var(--muted); white-space:nowrap}
+.rb-step + .rb-step::before{content:"→"; margin:0 4px; color:var(--line-2); font-weight:700}
+.rb-step .rb-dot{font-size:9px; line-height:1; font-style:normal}
+.rb-step.done{color:var(--slate-ink)}
+.rb-step.current{color:var(--indigo-ink); font-weight:800}
+.rb-step.todo{opacity:.62}
+.rb-desc{display:block; margin:7px 0 0; font-size:12.5px; font-weight:800; letter-spacing:-.01em; line-height:1.45; color:var(--slate-ink)}
+.rb-local{display:block; margin:5px 0 0; font-size:12px; font-weight:600; line-height:1.5; color:var(--ink)}
+.rb-local b{display:inline-block; margin-right:5px; padding:1px 6px; border-radius:6px; background:var(--chip); color:var(--muted); font-size:10.5px; font-weight:800; vertical-align:1px}
+
+.official{margin:12px 0 0; background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:12px 12px 11px; box-shadow:var(--card-shadow)}
+.off-title{margin:0 1px 4px; font-size:14px; font-weight:800; letter-spacing:-.02em; line-height:1.35}
+.off-group{margin-top:10px}
+.off-glabel{display:flex; align-items:center; gap:5px; margin:0 1px 6px; font-size:12px; font-weight:800; letter-spacing:-.01em; line-height:1.4}
+.off-glabel .ico{font-size:13px; line-height:1}
+.off-glabel.map{color:var(--indigo-ink)}
+.off-glabel.minutes{color:var(--b-council-ink)}
+.off-list{list-style:none; margin:0; padding:0; border:1px solid var(--line); border-radius:12px; overflow:hidden; background:var(--surface-2)}
+.off-row{border-top:1px solid var(--line)}
+.off-row:first-child{border-top:0}
+.off-link{display:flex; align-items:flex-start; gap:8px; padding:9px 11px; text-decoration:none; color:inherit}
+.off-link:hover{background:var(--indigo-soft)}
+.off-link:focus-visible{outline:none; box-shadow:inset 0 0 0 2px var(--focus)}
+.off-main{flex:1 1 auto; min-width:0}
+.off-t{display:block; font-size:12.5px; font-weight:800; line-height:1.42; letter-spacing:-.01em; color:var(--ink); word-break:keep-all}
+.off-meta{display:flex; flex-wrap:wrap; align-items:center; gap:3px 5px; margin-top:3px; font-size:11px; font-weight:600; color:var(--muted); line-height:1.45}
+.off-tag{display:inline-flex; align-items:center; padding:1px 7px; border-radius:999px; font-size:10.5px; font-weight:800; letter-spacing:-.01em; line-height:1.45; white-space:nowrap}
+.off-tag.map{background:var(--b-public-bg); color:var(--b-public-ink)}
+.off-tag.minutes{background:var(--b-council-bg); color:var(--b-council-ink)}
+.off-note{display:block; margin-top:2px; font-size:11px; font-weight:500; color:var(--muted); line-height:1.5; word-break:keep-all}
+.off-go{flex:none; color:var(--indigo-ink); font-weight:800; font-size:12.5px; line-height:1.5}
+.off-notice{margin:10px 1px 0; font-size:10.5px; color:var(--muted); line-height:1.5; word-break:keep-all}
+
+.glossary{margin:10px 0 0; background:var(--surface); border:1px solid var(--line); border-radius:14px; box-shadow:var(--card-shadow); overflow:hidden}
+.glossary summary{list-style:none; cursor:pointer; display:flex; align-items:center; gap:6px; padding:11px 13px; min-height:44px;
+  font-size:12.5px; font-weight:800; letter-spacing:-.01em; line-height:1.4}
+.glossary summary::-webkit-details-marker{display:none}
+.glossary summary::marker{content:""}
+.glossary summary .chev{margin-left:auto; flex:none; color:var(--muted); font-size:10px; transition:transform .15s ease}
+.glossary[open] summary .chev{transform:rotate(180deg)}
+.glossary summary:focus-visible{outline:none; box-shadow:inset 0 0 0 2px var(--focus); border-radius:14px}
+.glossary ul{list-style:none; margin:0; padding:0 13px 12px; display:flex; flex-direction:column; gap:7px}
+.glossary li{font-size:12.5px; line-height:1.55; color:var(--slate-ink); padding-top:8px; border-top:1px dashed var(--line)}
+.glossary li b{display:block; margin-bottom:1px; color:var(--ink); font-weight:800}
+
+.line-chips{display:flex; flex-wrap:wrap; gap:6px; margin:12px 2px 0}
+.line-chip{appearance:none; display:inline-flex; align-items:center; gap:4px; min-height:32px; padding:0 11px; border-radius:999px;
+  border:1px solid var(--line-2); background:var(--surface); color:var(--slate-ink); font-size:12px; font-weight:700; letter-spacing:-.01em; cursor:pointer; white-space:nowrap;
+  transition:background .15s ease, border-color .15s ease, color .15s ease}
+.line-chip .n{font-size:10.5px; font-weight:700; opacity:.7; font-variant-numeric:tabular-nums}
+.line-chip:hover{border-color:var(--indigo-line); color:var(--ink)}
+.line-chip[aria-pressed="true"]{background:var(--indigo); border-color:var(--indigo); color:#FFFFFF}
+.line-chip[aria-pressed="true"] .n{opacity:.88}
+@media (prefers-color-scheme: dark){ .line-chip[aria-pressed="true"]{color:#101216} }
+.tl-of{font-weight:600; color:var(--muted)}
+.src-filter-count{margin:10px 2px 0; font-size:12px; font-weight:600; color:var(--muted)}
+.src-filter-count b{color:var(--ink); font-weight:800}
+.badge.line{background:var(--chip); color:var(--slate-ink); border:1px solid var(--line)}
+@media (min-width:720px){
+  .rb-cards{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px}
+  .rb-card{padding:12px 15px 13px}
+}
 </style>
 <meta name="naver-site-verification" content="44131d1f32a50ae791506a4a5bd81e58464933a2" />
 <!-- Google tag (gtag.js) -->
@@ -452,7 +538,7 @@ footer .ghost-btn:hover{background:var(--surface-2); border-color:var(--line-2)}
   var DATA_URL = '/data/issues.json';
   var SORT_KEY = 'jinan-issue-sort';
   var INSTALL_DISMISS_KEY = 'jinan-issue-install-dismissed';
-  var state = { data: null, sort: 'desc' };
+  var state = { data: null, sort: 'desc', lineFilters: {}, scrollAfterRender: false };
   var app = document.getElementById('app');
 
   var TYPE_CLASS = { '공공': 'public', '의회': 'council', '언론': 'media', '구독자 전용': 'paid' };
@@ -537,6 +623,120 @@ footer .ghost-btn:hover{background:var(--surface-2); border-color:var(--line-2)}
         '<span class="pub">' + esc(s.publisher) + '</span>원문 보기<span class="go" aria-hidden="true">↗</span>' +
         '<span class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">' + esc(s.title) + '</span></a>';
     }).join('');
+  }
+
+  /* ───────────────────────── 송전탑 개편: 노선 현황판 · 공식 링크 · 쉬운 용어 · 노선 필터 ───────────────────────── */
+  function issueById(id) {
+    var r = null;
+    (state.data ? state.data.issues : []).forEach(function (x) { if (x.id === id) r = x; });
+    return r;
+  }
+  function currentLine(id) { return (state.lineFilters && state.lineFilters[id]) || 'all'; }
+  function lineItems(it, key) {
+    if (key === 'all') return it.timeline;
+    return it.timeline.filter(function (t) { return (t.lines || []).indexOf(key) >= 0; });
+  }
+  function lineLabel(it, key) {
+    var lab = key;
+    if (it.overview && it.overview.filters) {
+      it.overview.filters.forEach(function (f) { if (f.key === key) lab = f.label; });
+    }
+    return lab;
+  }
+
+  function renderOverviewHead(it) {
+    var ov = it.overview;
+    var cur = currentLine(it.id);
+    var html = '<p class="tl-headline" id="tlHeadline">' + esc(ov.headline) + '</p>';
+    html += '<section class="route-board" aria-labelledby="rbTitle">' +
+      '<h2 class="rb-title" id="rbTitle">' + esc(ov.board_title) + '</h2>' +
+      '<p class="rb-hint">' + esc(ov.board_hint) + '</p><div class="rb-cards">';
+    ov.routes.forEach(function (r) {
+      var on = cur !== 'all' && cur === r.line;
+      html += '<button type="button" class="rb-card' + (on ? ' is-active' : '') + '" data-route="' + esc(r.line) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+        '<span class="rb-top"><span class="rb-flag ' + esc(r.flag_kind || 'progress') + '">' + esc(r.plan) + ' · ' + esc(r.flag) + '</span>' +
+        '<span class="rb-target">' + esc(r.target) + '</span></span>' +
+        '<span class="rb-name">' + esc(r.name) + '</span>';
+      if (r.steps && r.steps.length) {
+        html += '<span class="rb-steps" role="list" aria-label="진행 단계">' + r.steps.map(function (s) {
+          var g = s.state === 'done' ? '●' : (s.state === 'current' ? '◉' : '○');
+          return '<span class="rb-step ' + esc(s.state) + '" role="listitem"><i class="rb-dot" aria-hidden="true">' + g + '</i>' + esc(s.label) + '</span>';
+        }).join('') + '</span>';
+      }
+      if (r.desc) html += '<span class="rb-desc">' + esc(r.desc) + '</span>';
+      if (r.local) html += '<span class="rb-local"><b>진안</b>' + esc(r.local) + '</span>';
+      html += '</button>';
+    });
+    html += '</div></section>';
+    return html;
+  }
+
+  function renderOfficial(it) {
+    var off = it.overview.official;
+    if (!off) return '';
+    var html = '<section class="official" aria-label="' + esc(off.title) + '">' +
+      '<h2 class="off-title">' + esc(off.title) + '</h2>';
+    (off.groups || []).forEach(function (g) {
+      html += '<div class="off-group" data-group="' + esc(g.key) + '">' +
+        '<h3 class="off-glabel ' + esc(g.key) + '"><span class="ico" aria-hidden="true">' + esc(g.icon || '') + '</span>' + esc(g.label) + '</h3>' +
+        '<ul class="off-list">' + (g.items || []).map(function (x) {
+          return '<li class="off-row"><a class="off-link" href="' + esc(x.url) + '" target="_blank" rel="noopener noreferrer">' +
+            '<span class="off-main"><span class="off-t">' + esc(x.title) + '</span>' +
+            '<span class="off-meta"><span class="off-tag ' + esc(g.key) + '">' + esc(x.tag) + '</span>' +
+            '<span>' + esc(x.publisher) + (x.date ? ' · ' + esc(fmtDate(x.date)) : '') + '</span></span>' +
+            (x.note ? '<span class="off-note">' + esc(x.note) + '</span>' : '') +
+            '</span><span class="off-go" aria-hidden="true">↗</span></a></li>';
+        }).join('') + '</ul></div>';
+    });
+    if (off.notice) html += '<p class="off-notice">' + esc(off.notice) + '</p>';
+    html += '</section>';
+    return html;
+  }
+
+  function renderGlossary(it) {
+    var g = it.overview.glossary;
+    if (!g) return '';
+    return '<details class="glossary" id="glossary"><summary><span aria-hidden="true">❓</span>' + esc(g.title) +
+      '<span class="chev" aria-hidden="true">▼</span></summary><ul>' +
+      (g.items || []).map(function (x) { return '<li><b>' + esc(x.term) + '</b>' + esc(x.text) + '</li>'; }).join('') +
+      '</ul></details>';
+  }
+
+  function renderLineChips(it, cur) {
+    var out = '<div class="line-chips" role="group" aria-label="노선별 필터">';
+    (it.overview.filters || []).forEach(function (f) {
+      var n = f.key === 'all' ? it.timeline.length : lineItems(it, f.key).length;
+      out += '<button type="button" class="line-chip" data-line="' + esc(f.key) + '" aria-pressed="' + (cur === f.key ? 'true' : 'false') + '">' +
+        esc(f.label) + '<span class="n">' + n + '</span></button>';
+    });
+    return out + '</div>';
+  }
+
+  function syncRouteCards(it) {
+    if (!it || !it.overview) return;
+    var cur = currentLine(it.id);
+    var cards = document.querySelectorAll('.rb-card[data-route]');
+    for (var i = 0; i < cards.length; i++) {
+      var on = cur !== 'all' && cur === cards[i].getAttribute('data-route');
+      cards[i].classList.toggle('is-active', on);
+      cards[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+
+  function scrollToTabs() {
+    var bar = document.getElementById('tabsBar');
+    if (!bar) return;
+    var y = bar.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0) - 2;
+    try { window.scrollTo({ top: y, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, y); }
+  }
+
+  function refreshPanel(it, tab) {
+    var panel = document.getElementById('panel');
+    if (!panel || !it) return;
+    var srcs = sourcesOfIssue(it);
+    panel.innerHTML = tab === 'stances' ? renderStances(it)
+      : (tab === 'sources' ? renderSources(srcs, it) : renderTimeline(it));
+    syncRouteCards(it);
   }
 
   /* ───────────────────────── 위치 지도 카드 (Leaflet + OSM) ───────────────────────── */
@@ -695,11 +895,18 @@ footer .ghost-btn:hover{background:var(--surface-2); border-color:var(--line-2)}
       '<span class="ic-upd" style="margin-left:0">업데이트 ' + esc(fmtDate(latestDate(it))) + '</span></div>' +
       '<h1>' + esc(it.title) + '</h1>' +
       '<p class="detail-sub">' + esc(it.subtitle) + '</p>' +
-      '<p class="detail-sum">' + esc(it.summary) + '</p>' +
-      '<div class="facts">' + (it.facts || []).map(function (f) {
-        return '<div class="fact"><span class="f-label">' + esc(f.label) + '</span><span class="f-value">' + esc(f.value) + '</span></div>';
-      }).join('') + '</div>' +
+      (it.overview ? '' :
+        '<p class="detail-sum">' + esc(it.summary) + '</p>' +
+        '<div class="facts">' + (it.facts || []).map(function (f) {
+          return '<div class="fact"><span class="f-label">' + esc(f.label) + '</span><span class="f-value">' + esc(f.value) + '</span></div>';
+        }).join('') + '</div>') +
       '</section>';
+
+    if (it.overview) {
+      html += renderOverviewHead(it);
+      html += renderOfficial(it);
+      html += renderGlossary(it);
+    }
 
     html += renderMapCard(it);
 
@@ -711,7 +918,7 @@ footer .ghost-btn:hover{background:var(--surface-2); border-color:var(--line-2)}
 
     html += '<div id="panel" role="tabpanel" aria-labelledby="tab-' + tab + '">';
     if (tab === 'stances') html += renderStances(it);
-    else if (tab === 'sources') html += renderSources(srcs);
+    else if (tab === 'sources') html += renderSources(srcs, it);
     else html += renderTimeline(it);
     html += '</div>';
 
@@ -724,13 +931,21 @@ footer .ghost-btn:hover{background:var(--surface-2); border-color:var(--line-2)}
   }
 
   function renderTimeline(it) {
-    var list = it.timeline.slice().sort(function (a, b) {
+    var hasOv = !!it.overview;
+    var cur = hasOv ? currentLine(it.id) : 'all';
+    var items = hasOv ? lineItems(it, cur) : it.timeline;
+    var list = items.slice().sort(function (a, b) {
       var ka = dateKey(a.date), kb = dateKey(b.date);
       if (ka === kb) return 0;
       return state.sort === 'asc' ? (ka < kb ? -1 : 1) : (ka > kb ? -1 : 1);
     });
     var maxKey = it.timeline.map(function (t) { return dateKey(t.date); }).sort().slice(-1)[0];
-    var html = '<div class="tl-tools"><span class="tl-count">기록 <b>' + it.timeline.length + '</b>건</span>' +
+    var html = '';
+    if (hasOv) html += renderLineChips(it, cur);
+    var countHtml = (hasOv && cur !== 'all')
+      ? '기록 <b>' + items.length + '</b>건 <span class="tl-of">/ 전체 ' + it.timeline.length + '건</span>'
+      : '기록 <b>' + it.timeline.length + '</b>건';
+    html += '<div class="tl-tools"><span class="tl-count">' + countHtml + '</span>' +
       '<div class="seg" role="group" aria-label="정렬"><button type="button" data-sort="desc" aria-pressed="' + (state.sort === 'desc') + '">최신순</button>' +
       '<button type="button" data-sort="asc" aria-pressed="' + (state.sort === 'asc') + '">과거순</button></div></div>';
     html += '<ol class="tl">';
@@ -740,10 +955,13 @@ footer .ghost-btn:hover{background:var(--surface-2); border-color:var(--line-2)}
       var badge = t.type === '구독자 전용'
         ? '<span class="badge paid" title="진안신문 구독자 전용 — 제목·날짜·원문 링크만 표시">구독자 전용</span>'
         : '<span class="badge ' + cls + '">' + esc(t.type) + '</span>';
-      html += '<li class="tl-item' + (isLatest ? ' is-latest' : '') + '">' +
+      var lineBadges = hasOv ? (t.lines || []).map(function (k) {
+        return '<span class="badge line" title="노선 구분">' + esc(lineLabel(it, k)) + '</span>';
+      }).join('') : '';
+      html += '<li class="tl-item' + (isLatest ? ' is-latest' : '') + '" data-line="' + esc((t.lines || []).join(' ')) + '">' +
         '<time class="tl-date" datetime="' + esc(t.date) + '">' + esc(t.label || fmtDate(t.date)) + '</time>' +
         '<div class="tl-card">' +
-        '<div class="tl-meta">' + badge + (isLatest ? '<span class="badge latest">최신</span>' : '') + '</div>' +
+        '<div class="tl-meta">' + badge + lineBadges + (isLatest ? '<span class="badge latest">최신</span>' : '') + '</div>' +
         '<p class="tl-text">' + markSpeaker(t.text) + '</p>' +
         '<div class="tl-src">' + srcLinks(t.sources) + '</div>' +
         '</div></li>';
@@ -767,10 +985,24 @@ footer .ghost-btn:hover{background:var(--surface-2); border-color:var(--line-2)}
     return html;
   }
 
-  function renderSources(srcs) {
+  function renderSources(srcs, it) {
+    var hasOv = !!(it && it.overview);
+    var cur = hasOv ? currentLine(it.id) : 'all';
+    var shown = srcs;
+    var html = '';
+    if (hasOv) {
+      html += renderLineChips(it, cur);
+      if (cur !== 'all') {
+        var allowed = {};
+        lineItems(it, cur).forEach(function (t) { (t.sources || []).forEach(function (s) { allowed[s.url] = true; }); });
+        shown = srcs.filter(function (s) { return allowed[s.url]; });
+      }
+      html += '<p class="src-filter-count">출처 <b>' + shown.length + '</b>곳' +
+        (cur !== 'all' ? ' <span class="tl-of">/ 전체 ' + srcs.length + '곳 (선택한 노선 기록의 출처만)</span>' : '') + '</p>';
+    }
     var groups = {};
-    srcs.forEach(function (s) { (groups[s.type] = groups[s.type] || []).push(s); });
-    var html = '<div class="sources">';
+    shown.forEach(function (s) { (groups[s.type] = groups[s.type] || []).push(s); });
+    html += '<div class="sources">';
     GROUP_ORDER.forEach(function (g) {
       var arr = groups[g];
       if (!arr || !arr.length) return;
@@ -790,11 +1022,36 @@ footer .ghost-btn:hover{background:var(--surface-2); border-color:var(--line-2)}
     if (!state.data) return;
     var h = parseHash();
     if (h.id) renderDetail(h.id, h.tab);
-    else renderList();
+    else { state.lineFilters = {}; renderList(); }
   }
 
   /* ───────────────────────── 이벤트 ───────────────────────── */
   document.addEventListener('click', function (e) {
+    var routeBtn = e.target.closest ? e.target.closest('.rb-card[data-route]') : null;
+    if (routeBtn) {
+      var hr = parseHash();
+      var itr = hr.id ? issueById(hr.id) : null;
+      if (!itr || !itr.overview) return;
+      var key = routeBtn.getAttribute('data-route');
+      state.lineFilters[hr.id] = (currentLine(hr.id) === key) ? 'all' : key;
+      if (hr.tab !== 'timeline') {
+        state.scrollAfterRender = true;
+        location.hash = issueHref(hr.id, 'timeline');
+      } else {
+        refreshPanel(itr, 'timeline');
+        scrollToTabs();
+      }
+      return;
+    }
+    var chipBtn = e.target.closest ? e.target.closest('.line-chip[data-line]') : null;
+    if (chipBtn) {
+      var hc = parseHash();
+      var itc = hc.id ? issueById(hc.id) : null;
+      if (!itc || !itc.overview) return;
+      state.lineFilters[hc.id] = chipBtn.getAttribute('data-line');
+      refreshPanel(itc, hc.tab);
+      return;
+    }
     var tabBtn = e.target.closest ? e.target.closest('.tab[data-tab]') : null;
     if (tabBtn) {
       var h = parseHash();
@@ -819,7 +1076,12 @@ footer .ghost-btn:hover{background:var(--surface-2); border-color:var(--line-2)}
       return;
     }
   });
-  window.addEventListener('hashchange', function () { render(); window.scrollTo(0, 0); });
+  window.addEventListener('hashchange', function () {
+    var h = parseHash();
+    render();
+    if (state.scrollAfterRender && h.id) { state.scrollAfterRender = false; scrollToTabs(); }
+    else window.scrollTo(0, 0);
+  });
 
   // 스크롤 시 탭 바 아래 경계선 (진안 달력 패밀리 룩)
   window.addEventListener('scroll', function () {

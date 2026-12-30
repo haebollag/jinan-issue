@@ -690,6 +690,9 @@
               "date": "2024-08-29",
               "url": "https://www.jjan.kr/article/20240829580290"
             }
+          ],
+          "lines": [
+            "sinjeongeup"
           ]
         },
         {
@@ -704,6 +707,9 @@
               "date": "2024-09-20",
               "url": "http://www.jbsori.com/news/articleView.html?idxno=14446"
             }
+          ],
+          "lines": [
+            "common"
           ]
         },
         {
@@ -718,6 +724,10 @@
               "date": "2024-09-23",
               "url": "https://www.pressian.com/pages/articles/2024092310555817614"
             }
+          ],
+          "lines": [
+            "sinjeongeup",
+            "common"
           ]
         },
         {
@@ -732,6 +742,9 @@
               "date": "2025-04-06",
               "url": "https://www.jjan.kr/article/20250406580244"
             }
+          ],
+          "lines": [
+            "common"
           ]
         },
         {
@@ -746,6 +759,9 @@
               "date": "2024-11-27",
               "url": "https://www.jjan.kr/article/20241127580187"
             }
+          ],
+          "lines": [
+            "sinjangsu"
           ]
         },
         {
@@ -760,6 +776,9 @@
               "date": "2025-04-06",
               "url": "https://www.jjan.kr/article/20250406580244"
             }
+          ],
+          "lines": [
+            "common"
           ]
         },
         {
@@ -780,6 +799,9 @@
               "date": "2025-05-08",
               "url": "https://news.kbs.co.kr/news/pc/view/view.do?ncd=8247908"
             }
+          ],
+          "lines": [
+            "common"
           ]
         },
         {
@@ -794,6 +816,10 @@
               "date": "2025-08-21",
               "url": "http://www.jeollailbo.com/news/articleView.html?idxno=776242"
             }
+          ],
+          "lines": [
+            "sinjeongeup",
+            "common"
           ]
         },
         {
@@ -808,6 +834,9 @@
               "date": "2025-12-18",
               "url": "https://www.pressian.com/pages/articles/2025121810202358473"
             }
+          ],
+          "lines": [
+            "common"
           ]
         },
         {
@@ -822,6 +851,9 @@
               "date": "2026-03-17",
               "url": "http://jinan.council.or.kr/CLRecords/Retrieval2/index.php?daesu=9&hfile=9J0140305012.html"
             }
+          ],
+          "lines": [
+            "common"
           ]
         },
         {
@@ -842,6 +874,9 @@
               "date": "2026-08-05",
               "url": "https://www.mujupaper.com/news/articleView.html?idxno=2485"
             }
+          ],
+          "lines": [
+            "common"
           ]
         },
         {
@@ -856,6 +891,9 @@
               "date": "2026-08-18",
               "url": "https://www.janews.co.kr/news/articleView.html?idxno=54320"
             }
+          ],
+          "lines": [
+            "common"
           ]
         },
         {
@@ -870,6 +908,9 @@
               "date": "2026-09-15",
               "url": "https://www.yna.co.kr/view/AKR20260915127200055"
             }
+          ],
+          "lines": [
+            "sinjeongeup"
           ]
         },
         {
@@ -896,6 +937,9 @@
               "date": "2026-09-17",
               "url": "https://www.todayan.com/news/articleView.html?idxno=630368"
             }
+          ],
+          "lines": [
+            "sinjeongeup"
           ]
         },
         {
@@ -916,6 +960,10 @@
               "date": "2026-09-29",
               "url": "https://www.jmbc.co.kr/news/view/68336"
             }
+          ],
+          "lines": [
+            "common",
+            "increase"
           ]
         },
         {
@@ -936,6 +984,9 @@
               "date": "2026-10-20",
               "url": "https://www.inews24.com/view/2017009"
             }
+          ],
+          "lines": [
+            "sinimsil"
           ]
         },
         {
@@ -950,6 +1001,9 @@
               "date": "2026-11-06",
               "url": "https://www.jinan.go.kr/board/view.jinan?boardId=BBS_0000235&paging=ok&startPage=1&dataSid=217300"
             }
+          ],
+          "lines": [
+            "sinjeongeup"
           ]
         },
         {
@@ -970,6 +1024,9 @@
               "date": "2026-11-20",
               "url": "https://www.gyeryong.go.kr/kr/html/sub03/030101.html?code=kr_030101&group_at=kr_030101&mode=V&no=fc54bd0e6fc40067c546be497138466a"
             }
+          ],
+          "lines": [
+            "sinimsil"
           ]
         },
         {
@@ -984,6 +1041,9 @@
               "date": "2026-11-13",
               "url": "https://www.mujupaper.com/news/articleView.html?idxno=2812"
             }
+          ],
+          "lines": [
+            "sinjangsu"
           ]
         },
         {
@@ -1004,6 +1064,9 @@
               "date": "2026-12-17",
               "url": "https://www.news1.kr/local/sejong-chungbuk/6390304"
             }
+          ],
+          "lines": [
+            "sinjangsu"
           ]
         }
       ],
@@ -1208,144 +1271,228 @@
           ]
         }
       ],
-      "map": {
-        "title": "노선별 검토 대역 — 읍·면·리 중심 개략 원",
-        "badge": "미확정 · 입지선정 검토 대역",
-        "badge_kind": "pending",
-        "note": "실제 철탑 위치와 노선은 미확정입니다. 노선(선)은 그리지 않았고, 각 리·면 중심 좌표 기준 반투명 원(반경 약 2.5km)으로만 표시하며 실제 행정경계나 경과지가 아닙니다.",
-        "center": [
-          35.895,
-          127.45
+      "overview": {
+        "headline": "진안엔 송전선로 1개가 아니라 신설 3개 + 증설 1개가 동시에 진행 중이에요.",
+        "board_title": "4개 노선 한눈 현황판",
+        "board_hint": "노선 카드를 누르면 아래 타임라인이 그 노선 소식만 걸러 보여 줍니다.",
+        "routes": [
+          {
+            "line": "sinjeongeup",
+            "name": "신정읍-신계룡 345kV",
+            "plan": "9차 전기본",
+            "flag": "가장 빠름",
+            "flag_kind": "fast",
+            "target": "목표 2029",
+            "steps": [
+              {
+                "label": "대역",
+                "state": "done"
+              },
+              {
+                "label": "후보노선",
+                "state": "done"
+              },
+              {
+                "label": "최적경과지(안)",
+                "state": "current"
+              },
+              {
+                "label": "착공",
+                "state": "todo"
+              }
+            ],
+            "local": "부귀·주천 (10/27 2구간 최적경과지(안) 제1안 결정)"
+          },
+          {
+            "line": "sinimsil",
+            "name": "신임실-신계룡 345kV",
+            "plan": "10차 전기본",
+            "flag": "진행 중",
+            "flag_kind": "progress",
+            "target": "목표 2030",
+            "steps": [
+              {
+                "label": "대역",
+                "state": "done"
+              },
+              {
+                "label": "후보경과대역",
+                "state": "current"
+              },
+              {
+                "label": "경과지",
+                "state": "todo"
+              },
+              {
+                "label": "착공",
+                "state": "todo"
+              }
+            ],
+            "local": "11개 읍·면 전역 포함 (12/24 완주 9차 회의 결과 알림 — 원문 확인 대기)"
+          },
+          {
+            "line": "sinjangsu",
+            "name": "신장수-무주영동 345kV",
+            "plan": "10차 전기본",
+            "flag": "진행 중",
+            "flag_kind": "progress",
+            "target": "목표 2031",
+            "steps": [
+              {
+                "label": "대역",
+                "state": "done"
+              },
+              {
+                "label": "최적경과대역",
+                "state": "current"
+              },
+              {
+                "label": "후보경과지",
+                "state": "todo"
+              },
+              {
+                "label": "착공",
+                "state": "todo"
+              }
+            ],
+            "local": "동향·안천·진안읍 3개 읍면 10개 리 (세부 리 목록은 원문 확인 필요)"
+          },
+          {
+            "line": "increase",
+            "name": "신장수-신옥천 345kV",
+            "plan": "11차 전기본",
+            "flag": "증설",
+            "flag_kind": "increase",
+            "target": "목표 2031",
+            "steps": [],
+            "desc": "기존 선로 용량 증대 (신규 철탑 신설 아님)",
+            "local": "진안·안천·동향 3개 읍면 (기설 선로)"
+          }
         ],
-        "zoom": 10,
-        "fit": true,
-        "maxZoom": 11,
-        "groups": [
+        "filters": [
+          {
+            "key": "all",
+            "label": "전체"
+          },
           {
             "key": "sinjeongeup",
-            "color": "#4F46E5",
-            "label": "신정읍-신계룡 345kV",
-            "detail": "진안 구간(2024-08-29 한전 주민설명회 기준): 부귀면 5개 리(오룡·궁항·봉암·황금·거석) · 정천면 봉학리 · 주천면 대불·무릉리",
-            "areas": [
-              {
-                "label": "부귀면 오룡리",
-                "lat": 35.8207,
-                "lng": 127.342185,
-                "radius": 2500,
-                "source": "Kakao 지오코딩 리명"
-              },
-              {
-                "label": "부귀면 궁항리",
-                "lat": 35.88169,
-                "lng": 127.340653,
-                "radius": 2500,
-                "source": "Kakao 지오코딩 리명"
-              },
-              {
-                "label": "부귀면 봉암리",
-                "lat": 35.849943,
-                "lng": 127.335956,
-                "radius": 2500,
-                "source": "Kakao 지오코딩 리명"
-              },
-              {
-                "label": "부귀면 황금리",
-                "lat": 35.881046,
-                "lng": 127.386564,
-                "radius": 2500,
-                "source": "Kakao 지오코딩 리명"
-              },
-              {
-                "label": "부귀면 거석리",
-                "lat": 35.834837,
-                "lng": 127.370544,
-                "radius": 2500,
-                "source": "Kakao 지오코딩 리명"
-              },
-              {
-                "label": "정천면 봉학리",
-                "lat": 35.893691,
-                "lng": 127.403315,
-                "radius": 2500,
-                "source": "Kakao 지오코딩 리명"
-              },
-              {
-                "label": "주천면 대불리",
-                "lat": 35.951732,
-                "lng": 127.377682,
-                "radius": 2500,
-                "source": "Kakao 지오코딩 리명"
-              },
-              {
-                "label": "주천면 무릉리",
-                "lat": 36.003785,
-                "lng": 127.387402,
-                "radius": 2500,
-                "source": "Kakao 지오코딩 리명"
-              }
-            ]
+            "label": "신정읍-신계룡"
+          },
+          {
+            "key": "sinimsil",
+            "label": "신임실-신계룡"
           },
           {
             "key": "sinjangsu",
-            "color": "#B45309",
-            "label": "신장수-무주영동 345kV (최적경과대역 '장수-금산안')",
-            "detail": "2026-12-17 입지선정위원회 확정: 진안군 동향면·안천면·진안읍 3개 읍면 10개 리 포함(보도에는 '안천읍'으로 표기) · 세부 리 미공개 — 읍면 중심으로 표시",
-            "areas": [
-              {
-                "label": "동향면",
-                "lat": 35.838215,
-                "lng": 127.567287,
-                "radius": 3000,
-                "source": "Kakao 지오코딩 면명"
-              },
-              {
-                "label": "안천면",
-                "lat": 35.897119,
-                "lng": 127.552922,
-                "radius": 3000,
-                "source": "Kakao 지오코딩 면명(안천면행정복지센터)"
-              },
-              {
-                "label": "진안읍",
-                "lat": 35.789273,
-                "lng": 127.423193,
-                "radius": 3000,
-                "source": "Kakao 지오코딩 읍명(진안읍행정복지센터)"
-              }
-            ]
-          }
-        ],
-        "legend": [
-          {
-            "color": "#4F46E5",
-            "solid": true,
-            "label": "신정읍-신계룡 345kV",
-            "detail": "부귀면 오룡·궁항·봉암·황금·거석 · 정천면 봉학 · 주천면 대불·무릉 (8개 리)"
+            "label": "신장수-무주영동"
           },
           {
-            "color": "#B45309",
-            "solid": true,
-            "label": "신장수-무주영동 345kV",
-            "detail": "최적경과대역 '장수-금산안' · 동향면·안천면·진안읍 3개 읍면 10개 리 (세부 리 미공개)"
+            "key": "increase",
+            "label": "증설"
           },
           {
-            "color": "#64748B",
-            "solid": false,
-            "label": "신임실-신계룡 345kV",
-            "detail": "2026-10 기준 최적경과대역 6개 안에 진안군 전역 포함 · 통과 마을 미정 (지도에 영역을 표시하지 않음)"
+            "key": "common",
+            "label": "공통/대책위"
           }
         ],
-        "links": [
-          {
-            "name": "카카오맵",
-            "url": "https://map.kakao.com/link/map/%EC%A7%84%EC%95%88%20%EC%86%A1%EC%A0%84%EC%84%A0%EB%A1%9C%20%EA%B2%80%ED%86%A0%20%EB%8C%80%EC%97%AD%20%28%EB%AF%B8%ED%99%95%EC%A0%95%29,35.895,127.45"
-          },
-          {
-            "name": "네이버지도",
-            "url": "https://map.naver.com/p/search/%EC%A0%84%EB%B6%81%ED%8A%B9%EB%B3%84%EC%9E%90%EC%B9%98%EB%8F%84%20%EC%A7%84%EC%95%88%EA%B5%B0"
-          }
-        ],
-        "source": "좌표: 각 리·면 중심은 Kakao 지오코딩(읍·면·리명) · 노선·읍면·리 목록은 한전 주민설명회 보도(전북일보 2024-08-29) 및 입지선정위원회 8차 회의 보도(뉴시스·뉴스1 2026-12-17) 기준 · 지도에 노선(선)은 표시하지 않음."
+        "official": {
+          "title": "공식 지도 · 회의록 바로가기",
+          "groups": [
+            {
+              "key": "map",
+              "label": "지도 · 사업자료",
+              "icon": "🗺️",
+              "items": [
+                {
+                  "title": "345kV 신정읍-신계룡 송전선로 2구간 최적경과지(안) 결정 결과",
+                  "publisher": "진안군청",
+                  "date": "2026-11-06",
+                  "tag": "지도",
+                  "note": "붙임 후보경과지(안) 지도 — 후보 3개 안 중 제1안 결정",
+                  "url": "https://www.jinan.go.kr/board/view.jinan?boardId=BBS_0000235&paging=ok&startPage=1&dataSid=217300"
+                },
+                {
+                  "title": "진안군 대상 송전선로 건설사업 진행상황 주민보고회 자료",
+                  "publisher": "진안군청",
+                  "date": "2026-09-30",
+                  "tag": "PDF",
+                  "note": "2026.9.29. 주민보고회 자료 — 4개 노선 현황과 검토 대역 지도",
+                  "url": "https://www.jinan.go.kr/board/view.jinan?boardId=BBS_0000235&paging=ok&startPage=1&dataSid=216279"
+                },
+                {
+                  "title": "국가기간전력망 종합정보시스템 — 전력망 계통도",
+                  "publisher": "한국전력공사",
+                  "tag": "계통도",
+                  "note": "전국 송변전 계통도와 사업 정보",
+                  "url": "https://www.k-gridinfo.kr/power-grid/index.do"
+                }
+              ]
+            },
+            {
+              "key": "minutes",
+              "label": "입지선정위원회 회의록 · 결과",
+              "icon": "📋",
+              "items": [
+                {
+                  "title": "금산군청 송전선로 건설사업 게시판",
+                  "publisher": "금산군청",
+                  "tag": "회의록",
+                  "note": "입지선정위원회 회의록 PDF와 확대 지도를 게시물별로 공개 중",
+                  "url": "https://www.geumsan.go.kr/kr/html/sub05/050413.html"
+                },
+                {
+                  "title": "345kV 신정읍-신계룡 송전선로 건설사업 — 회의록(31쪽)·2구간 확대지도",
+                  "publisher": "금산군청",
+                  "date": "2026-10-14",
+                  "tag": "회의록",
+                  "note": "입지선정위원회 회의록('26.10.6 기준) PDF · 2구간 확대지도 첨부",
+                  "url": "https://www.geumsan.go.kr/kr/html/sub05/050413.html?mode=V&no=8d55aae7d9ab11ebc02f96496cd96b81"
+                },
+                {
+                  "title": "345kV 신임실-신계룡 송전선로 건설사업 — 회의록·후보경과대역 지도",
+                  "publisher": "금산군청",
+                  "date": "2026-10-14",
+                  "tag": "회의록",
+                  "note": "1차~ 입지선정위원회 회의록 PDF · 후보경과대역 지도 · 8차 사전협의회 자료(10월 게시 기준)",
+                  "url": "https://www.geumsan.go.kr/kr/html/sub05/050413.html?mode=V&no=2e765b6698976874b2e0590842830ffc"
+                },
+                {
+                  "title": "345㎸ 신임실-신계룡 송전선로 건설사업 입지선정위원회 9차 회의 결과 알림",
+                  "publisher": "완주군청",
+                  "date": "2026-12-24",
+                  "tag": "회의 결과",
+                  "note": "외부 확인 과정에서 접속 제한(HTTP 416) 응답 — PC·모바일 브라우저에서 직접 확인 필요",
+                  "url": "https://www.wanju.go.kr/planweb/board/view.9is?dataUid=4028a602a27c5bb301a2a55bcaa76241&boardUid=ff8080818a49961a018ab011af3543bc&contentUid=ff8080818b024d8e018b274f40802ae9&categoryUid1=ff8080818bc7fa7c018bd69c596z9029"
+                },
+                {
+                  "title": "진안군청 송전선로 게시판",
+                  "publisher": "진안군청",
+                  "tag": "게시판",
+                  "note": "공지 28건 확인 기준 회의록 첨부 0건(결과 요약·공고만 게시)",
+                  "url": "https://www.jinan.go.kr/board/list.jinan?boardId=BBS_0000235&paging=ok&startPage=1"
+                }
+              ]
+            }
+          ],
+          "notice": "공식 자료에 자유이용 불가 표시가 있거나 원문 출처가 한전·지자체이므로, 파일을 복제하지 않고 공식 원문 링크로 연결합니다."
+        },
+        "glossary": {
+          "title": "9·10·11차, 경과대역·경과지가 뭔가요?",
+          "items": [
+            {
+              "term": "9·10·11차",
+              "text": "2년마다 수립하는 국가 전력수급기본계획(전기본) 회차입니다. 앞 회차일수록 공사 시기가 더 가깝습니다."
+            },
+            {
+              "term": "경과대역 → 경과지",
+              "text": "넓은 구역(대역)을 먼저 고른 뒤, 그 안에서 실제 선로가 지날 좁은 구간(경과지)을 정합니다."
+            },
+            {
+              "term": "입지선정위",
+              "text": "주민·지자체·전문가 등이 모여 노선과 후보 구역을 논의·결정하는 회의체입니다."
+            }
+          ]
+        }
       }
     },
     {
